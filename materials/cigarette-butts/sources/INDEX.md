@@ -24,7 +24,7 @@
 | `fr3066128a1-pre-grant` | [283 KB](<fr3066128a1-pre-grant/document.pdf>) | [text.md](<fr3066128a1-pre-grant/text.md>) | 17 |
 | `fr3102180a1` | [1.4 MB](<fr3102180a1/document.pdf>) | [text.md](<fr3102180a1/text.md>) | 5 |
 | `fr3110470a1` | [653 KB](<fr3110470a1/document.pdf>) | [text.md](<fr3110470a1/text.md>) | 4 |
-| `friuli-2025-wastemgmt-ca-recovery` | — (original pending push; live URL in SOURCE.md) | [text.md](<friuli-2025-wastemgmt-ca-recovery/text.md>) | — |
+| `friuli-2025-wastemgmt-ca-recovery` | [4.3 MB](<friuli-2025-wastemgmt-ca-recovery/document.pdf>) | [text.md](<friuli-2025-wastemgmt-ca-recovery/text.md>) | — |
 | `generations-sans-tabac-2025` | [423 KB](<generations-sans-tabac-2025/document.pdf>) | [text.md](<generations-sans-tabac-2025/text.md>) | 1 |
 | `george-2022-iop` | [1.1 MB](<george-2022-iop/document.pdf>) | [text.md](<george-2022-iop/text.md>) | 8 |
 | `globalnews-2013-vancouver` | [306 KB](<globalnews-2013-vancouver/document.html>) | [text.md](<globalnews-2013-vancouver/text.md>) | — |
@@ -66,7 +66,7 @@
 | `recig-iso-14001` | [823 KB](<recig-iso-14001/document.pdf>) | [text.md](<recig-iso-14001/text.md>) | 2 |
 | `recig-iso-45001` | [843 KB](<recig-iso-45001/document.pdf>) | [text.md](<recig-iso-45001/text.md>) | 2 |
 | `reynolds-2018-sfntc-milestone` | [65 KB](<reynolds-2018-sfntc-milestone/document.html>) | [text.md](<reynolds-2018-sfntc-milestone/text.md>) | — |
-| `roselli-2021-hg-release` | — (original pending push; live URL in SOURCE.md) | [text.md](<roselli-2021-hg-release/text.md>) | — |
+| `roselli-2021-hg-release` | [825 KB](<roselli-2021-hg-release/document.pdf>) | [text.md](<roselli-2021-hg-release/text.md>) | — |
 | `royalpurple-2016-conditional-gamma` | [51 KB](<royalpurple-2016-conditional-gamma/document.html>) | [text.md](<royalpurple-2016-conditional-gamma/text.md>) | — |
 | `santos-echeandia-2021-jhazmat` | — (abstract-verified; see SOURCE.md) | — | — |
 | `sec-1a-2017-terracycle` | [563 KB](<sec-1a-2017-terracycle/document.html>) | [text.md](<sec-1a-2017-terracycle/text.md>) | — |
@@ -105,17 +105,17 @@
 | `terracycle-unsmoke-canada-2026` | [119 KB](<terracycle-unsmoke-canada-2026/document.html>) | [text.md](<terracycle-unsmoke-canada-2026/text.md>) | — |
 | `torkashvand-2019-review` | [733 KB](<torkashvand-2019-review/document.pdf>) | [text.md](<torkashvand-2019-review/text.md>) | 3 |
 | `torkashvand-2021-leachate` | — (abstract-verified; see SOURCE.md) | — | — |
-| `terracycle-ca-accepted-waste-v5` | — (original pending push; live URL in SOURCE.md) | [text.md](<terracycle-ca-accepted-waste-v5/text.md>) | — |
-| `terracycle-ca-brigade-2016` | — (original on Wayback; URL in SOURCE.md) | [text.md](<terracycle-ca-brigade-2016/text.md>) | — |
-| `terracycle-ca-brigade-2017-fr` | — (original on Wayback; URL in SOURCE.md) | [text.md](<terracycle-ca-brigade-2017-fr/text.md>) | — |
-| `terracycle-ca-brigade-faqs-2012` | — (original on Wayback; URL in SOURCE.md) | [text.md](<terracycle-ca-brigade-faqs-2012/text.md>) | — |
-| `terracycle-ca-brigade-faqs-2012-fr` | — (original on Wayback; URL in SOURCE.md) | [text.md](<terracycle-ca-brigade-faqs-2012-fr/text.md>) | — |
-| `terracycle-ca-brigade-faqs-2017` | — (original on Wayback; URL in SOURCE.md) | [text.md](<terracycle-ca-brigade-faqs-2017/text.md>) | — |
-| `terracycle-ca-businesses-poster` | — (original pending push; live URL in SOURCE.md) | [text.md](<terracycle-ca-businesses-poster/text.md>) | — |
-| `terracycle-ca-how-butts-recycled-v3` | — (original pending push; live URL in SOURCE.md) | [text.md](<terracycle-ca-how-butts-recycled-v3/text.md>) | — |
-| `terracycle-ca-municipalities-poster` | — (original pending push; live URL in SOURCE.md) | [text.md](<terracycle-ca-municipalities-poster/text.md>) | — |
-| `terracycle-ca-program-instructions-2024` | — (original pending push; live URL in SOURCE.md) | [text.md](<terracycle-ca-program-instructions-2024/text.md>) | — |
-| `terracycle-ca-unsmoke-2024` | — (original on Wayback; URL in SOURCE.md) | [text.md](<terracycle-ca-unsmoke-2024/text.md>) | — |
+| `terracycle-ca-accepted-waste-v5` | [641 KB](<terracycle-ca-accepted-waste-v5/document.pdf>) | [text.md](<terracycle-ca-accepted-waste-v5/text.md>) | — |
+| `terracycle-ca-brigade-2016` | [1.4 MB](<terracycle-ca-brigade-2016/document.html>) | [text.md](<terracycle-ca-brigade-2016/text.md>) | — |
+| `terracycle-ca-brigade-2017-fr` | [1.6 MB](<terracycle-ca-brigade-2017-fr/document.html>) | [text.md](<terracycle-ca-brigade-2017-fr/text.md>) | — |
+| `terracycle-ca-brigade-faqs-2012` | [318 KB](<terracycle-ca-brigade-faqs-2012/document.html>) | [text.md](<terracycle-ca-brigade-faqs-2012/text.md>) | — |
+| `terracycle-ca-brigade-faqs-2012-fr` | [322 KB](<terracycle-ca-brigade-faqs-2012-fr/document.html>) | [text.md](<terracycle-ca-brigade-faqs-2012-fr/text.md>) | — |
+| `terracycle-ca-brigade-faqs-2017` | [1.5 MB](<terracycle-ca-brigade-faqs-2017/document.html>) | [text.md](<terracycle-ca-brigade-faqs-2017/text.md>) | — |
+| `terracycle-ca-businesses-poster` | [375 KB](<terracycle-ca-businesses-poster/document.pdf>) | [text.md](<terracycle-ca-businesses-poster/text.md>) | — |
+| `terracycle-ca-how-butts-recycled-v3` | [1.2 MB](<terracycle-ca-how-butts-recycled-v3/document.pdf>) | [text.md](<terracycle-ca-how-butts-recycled-v3/text.md>) | — |
+| `terracycle-ca-municipalities-poster` | [471 KB](<terracycle-ca-municipalities-poster/document.pdf>) | [text.md](<terracycle-ca-municipalities-poster/text.md>) | — |
+| `terracycle-ca-program-instructions-2024` | [30.5 MB](<terracycle-ca-program-instructions-2024/document.pdf>) | [text.md](<terracycle-ca-program-instructions-2024/text.md>) | — |
+| `terracycle-ca-unsmoke-2024` | [3.5 MB](<terracycle-ca-unsmoke-2024/document.html>) | [text.md](<terracycle-ca-unsmoke-2024/text.md>) | — |
 | `toxicants-released-tobacco-waste` | [2.3 MB](<toxicants-released-tobacco-waste/document.pdf>) | [text.md](<toxicants-released-tobacco-waste/text.md>) | 7 |
 | `trentonian-2012-zakes-gamma` | [48 KB](<trentonian-2012-zakes-gamma/document.html>) | [text.md](<trentonian-2012-zakes-gamma/text.md>) | — |
 | `us-costs-simulation-2020` | [1.3 MB](<us-costs-simulation-2020/document.pdf>) | [text.md](<us-costs-simulation-2020/text.md>) | 5 |
@@ -134,4 +134,4 @@ _Session 11 (migration, 2026-11-26): 3 stale folder links corrected (ese-2021-ch
 
 _Session 17 (2026-11-29): +15 rows — the TerraCycle S3 key-mining haul (staged 2026-11-28; self-pushed from the sandbox 2026-11-29). 30 resource keys recovered from held captures; 10 previously-unknown files fetched live; the operator's 7 uploaded PDFs verified byte-identical to live S3 (sha256 7/7). Heavy originals live in the butt-lab frozen archive; site pages link there. Multi-file folders kept as sets, deviating from one-folder-one-document: `terracycle-brigade-captures-2016-2017` (2 Wayback captures) and `terracycle-posters-current` (3 numbered posters). Count 82 -> 97._
 
-_Session 18 (2026-11-29): +20 rows — round-1 desk hunt returned + arbitrated; CA-locale TerraCycle set + metals-literature haul ingested. (a) CA set: 5 ca-locale resource keys discovered in the 2024 UNSMOKE en-CA capture's download dropdown and fetched LIVE (accepted-waste v5 14251 / program instructions 17132 / how-butts-recycled v3 17131 / municipalities 17032 + businesses 17033 posters — CA twins of the US current set) + 6 operator Wayback captures of terracycle.ca/.com-en-CA pages (brigade 2016, FAQs 2012 en+fr, brigade 2017 fr, FAQs 2017, UNSMOKE 2024). (b) Literature: 8 metals/mass papers — Dobaradaran 2017 (Cd/As) + 2018 (Hg/Pb), Moerman & Potts 2011 (leaching, OA full text), Roselli 2021 (Hg in smoked filters, OA PDF), Santos-Echeandía 2021 (smoked-vs-virgin enrichment), Torkashvand 2021 (landfill leachate), Green 2014 + Qamar 2020 (per-butt masses) — all verified before shelving; abstract-verified rows carry no original by design. (c) Operator find: Friuli 2025 Waste Management (Lamanna group), acetic-acid CA recovery. 13 rows have originals pending the staging-session18 binary push (noted per row); stop-condition unchanged — literature values are litter-matrix anchors, not PE-inventory substitutes. Count 97 -> 117._
+_Session 18 (2026-11-29): +20 rows — round-1 desk hunt returned + arbitrated; CA-locale TerraCycle set + metals-literature haul ingested. (a) CA set: 5 ca-locale resource keys discovered in the 2024 UNSMOKE en-CA capture's download dropdown and fetched LIVE (accepted-waste v5 14251 / program instructions 17132 / how-butts-recycled v3 17131 / municipalities 17032 + businesses 17033 posters — CA twins of the US current set) + 6 operator Wayback captures of terracycle.ca/.com-en-CA pages (brigade 2016, FAQs 2012 en+fr, brigade 2017 fr, FAQs 2017, UNSMOKE 2024). (b) Literature: 8 metals/mass papers — Dobaradaran 2017 (Cd/As) + 2018 (Hg/Pb), Moerman & Potts 2011 (leaching, OA full text), Roselli 2021 (Hg in smoked filters, OA PDF), Santos-Echeandía 2021 (smoked-vs-virgin enrichment), Torkashvand 2021 (landfill leachate), Green 2014 + Qamar 2020 (per-butt masses) — all verified before shelving; abstract-verified rows carry no original by design. (c) Operator find: Friuli 2025 Waste Management (Lamanna group), acetic-acid CA recovery. 13 rows' originals landed the same day via the Git Data API (butt-lab commit bd3b451); stop-condition unchanged — literature values are litter-matrix anchors, not PE-inventory substitutes. Count 97 -> 117._

@@ -13,4 +13,4 @@ program poster (current era, CA locale, image-only; CA twin of US 17031)
 `document.pdf` = original (or operator-saved Wayback capture); `text.md` = pdftotext/OCR/AI-extracted text. PDFs marked image-only carry OCR text — the original is authoritative.
 
 ## Relevance note
-CA twin of the US businesses poster; OCR carried. Success story IDENTICAL to the US poster: Chumash Casino Resort (Southern California), participating since 2013, 28,000,000+ butts. Confirms the Chumash figure appears in the CA-locale set as well (candidate correction 4 corroboration). Original PDF binary pending push (staging-session18).
+CA twin of the US businesses poster; OCR carried. Success story IDENTICAL to the US poster: Chumash Casino Resort (Southern California), participating since 2013, 28,000,000+ butts. Confirms the Chumash figure appears in the CA-locale set as well (candidate correction 4 corroboration). Original PDF landed in the session-18 push (butt-lab commit bd3b451).

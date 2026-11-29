@@ -13,4 +13,4 @@ Wayback web capture (FAQ page, launch year, CA French locale)
 `document.pdf` = original (or operator-saved Wayback capture); `text.md` = pdftotext/OCR/AI-extracted text. PDFs marked image-only carry OCR text — the original is authoritative.
 
 ## Relevance note
-French twin of the 2012-08-13 en-CA FAQ, one day later: brigade total 16 259,00 $ (vs $16,258.00 en — counter drift between locales/days); 100 points per livre (pound) = $1; 1,000-point ($10) cheque minimum; site-wide CA donations $101,734.97. Confirms the CA program was bilingual from launch year. Original HTML pending push (staging-session18).
+French twin of the 2012-08-13 en-CA FAQ, one day later: brigade total 16 259,00 $ (vs $16,258.00 en — counter drift between locales/days); 100 points per livre (pound) = $1; 1,000-point ($10) cheque minimum; site-wide CA donations $101,734.97. Confirms the CA program was bilingual from launch year. Original HTML landed in the session-18 push (butt-lab commit bd3b451).

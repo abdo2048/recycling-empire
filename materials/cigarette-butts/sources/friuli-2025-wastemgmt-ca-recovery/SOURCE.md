@@ -4,7 +4,7 @@
 Eco-friendly recovery of cellulose acetate from combusted cigarette filters and reuse for membrane fabrication. Friuli M, Grazioli C, Sattar N, Zia J, Del Sole R, Mergola L, Pal S, Licciulli A, Demitri C, Sannino A, Lamanna L. Waste Management 204 (2025) 114915 (PII S0956053X25003265). Operator-supplied PDF, 2026-11-29.
 
 ## Source URL
-https://www.sciencedirect.com/science/article/pii/S0956053X25003265 (operator-downloaded main PDF; binary pending push)
+https://www.sciencedirect.com/science/article/pii/S0956053X25003265 (operator-downloaded main PDF; landed in the session-18 push)
 
 ## Type
 peer-reviewed research paper (CA recovery + membrane proof-of-use)

@@ -4,7 +4,7 @@
 Assessment of the release of metals from cigarette butts into the environment. Roselli C, Fagiolino I, Desideri D, Sisti D, Meli MA. PLoS ONE 2021;16(11):e0260111. doi 10.1371/journal.pone.0260111 (open access)
 
 ## Source URL
-https://doi.org/10.1371/journal.pone.0260111 (PDF fetched from journals.plos.org, 2026-11-29; binary pending push)
+https://doi.org/10.1371/journal.pone.0260111 (PDF fetched from journals.plos.org, 2026-11-29; landed in the session-18 push)
 
 ## Type
 peer-reviewed paper (solid-phase assay + batch/column leaching)
