@@ -1,6 +1,6 @@
 # Source documents
 
-82 documents, one folder each. Humans read the original (`document.pdf`, or `document.html` for web saves); AI readers use `text.md`. See [README.md](README.md) for the rule. PDFs are downloadable at `/documents/<id>.pdf`; `links.json` maps bibliographic source ids onto these shelf ids.
+97 documents, one folder each. Humans read the original (`document.pdf`, or `document.html` for web saves); AI readers use `text.md`. See [README.md](README.md) for the rule. PDFs are downloadable at `/documents/<id>.pdf`; `links.json` maps bibliographic source ids onto these shelf ids.
 
 | id | original | ai text | figures |
 | --- | --- | --- | --- |
@@ -70,15 +70,30 @@
 | `tchaomegot-fr3125946b1` | [927 KB](<tchaomegot-fr3125946b1/document.pdf>) | [text.md](<tchaomegot-fr3125946b1/text.md>) | 13 |
 | `teixeira-2016-thesis` | [2 MB](<teixeira-2016-thesis/document.pdf>) | [text.md](<teixeira-2016-thesis/text.md>) | 32 |
 | `teixeira-cellulose-pulp` | [1.8 MB](<teixeira-cellulose-pulp/document.pdf>) | [text.md](<teixeira-cellulose-pulp/text.md>) | 14 |
+| `terracycle-accepted-waste-2012` | [184 KB](<terracycle-accepted-waste-2012/document.pdf>) | [text.md](<terracycle-accepted-waste-2012/text.md>) | — |
+| `terracycle-accepted-waste-poster` | [286 KB](<terracycle-accepted-waste-poster/document.pdf>) | [text.md](<terracycle-accepted-waste-poster/text.md>) | — |
 | `terracycle-bloomberg-2017-profile` | [6 MB](<terracycle-bloomberg-2017-profile/document.html>) | [text.md](<terracycle-bloomberg-2017-profile/text.md>) | — |
 | `terracycle-bloomberg-2022-investigation` | [5.8 MB](<terracycle-bloomberg-2022-investigation/document.html>) | [text.md](<terracycle-bloomberg-2022-investigation/text.md>) | — |
 | `terracycle-brigade-2015` | [1.8 MB](<terracycle-brigade-2015/document.html>) | [text.md](<terracycle-brigade-2015/text.md>) | — |
+| `terracycle-brigade-captures-2016-2017` | [2 captures, 5.1 MB](<terracycle-brigade-captures-2016-2017/>) | [text.md](<terracycle-brigade-captures-2016-2017/text.md>) | — |
 | `terracycle-brigade-faq-captures` | [26 KB](<terracycle-brigade-faq-captures/document.html>) | [text.md](<terracycle-brigade-faq-captures/text.md>) | — |
+| `terracycle-businesses-flyer-2015` | [425 KB](<terracycle-businesses-flyer-2015/document.pdf>) | [text.md](<terracycle-businesses-flyer-2015/text.md>) | — |
 | `terracycle-case-studies-2023` | [5.9 MB](<terracycle-case-studies-2023/document.pdf>) | [text.md](<terracycle-case-studies-2023/text.md>) | 30 |
 | `terracycle-cigwaste-factsheet` | [474 KB](<terracycle-cigwaste-factsheet/document.pdf>) | [text.md](<terracycle-cigwaste-factsheet/text.md>) | 2 |
 | `terracycle-cigwaste-free-program` | [7.6 MB](<terracycle-cigwaste-free-program/document.html>) | [text.md](<terracycle-cigwaste-free-program/text.md>) | — |
+| `terracycle-collect-store-ship-guide` | [392 KB](<terracycle-collect-store-ship-guide/document.pdf>) | [text.md](<terracycle-collect-store-ship-guide/text.md>) | — |
 | `terracycle-community-faq` | [45 KB](<terracycle-community-faq/document.html>) | [text.md](<terracycle-community-faq/text.md>) | — |
+| `terracycle-how-butts-recycled-v1` | [416 KB](<terracycle-how-butts-recycled-v1/document.pdf>) | [text.md](<terracycle-how-butts-recycled-v1/text.md>) | — |
+| `terracycle-how-butts-recycled-v3` | [1.2 MB](<terracycle-how-butts-recycled-v3/document.pdf>) | [text.md](<terracycle-how-butts-recycled-v3/text.md>) | — |
+| `terracycle-municipalities-flyer-2015` | [1.4 MB](<terracycle-municipalities-flyer-2015/document.pdf>) | [text.md](<terracycle-municipalities-flyer-2015/text.md>) | — |
+| `terracycle-posters-current` | [3 files, 1.7 MB](<terracycle-posters-current/>) | [3 texts](<terracycle-posters-current/>) | — |
+| `terracycle-program-instructions-current` | [30.5 MB](<terracycle-program-instructions-current/document.pdf>) | [text.md](<terracycle-program-instructions-current/text.md>) | — |
+| `terracycle-receptacle-specs-v1` | [809 KB](<terracycle-receptacle-specs-v1/document.pdf>) | [text.md](<terracycle-receptacle-specs-v1/text.md>) | — |
+| `terracycle-receptacle-specs-v4` | [4.7 MB](<terracycle-receptacle-specs-v4/document.pdf>) | [text.md](<terracycle-receptacle-specs-v4/text.md>) | — |
+| `terracycle-recycling-instructions-signed` | [2.2 MB](<terracycle-recycling-instructions-signed/document.pdf>) | [text.md](<terracycle-recycling-instructions-signed/text.md>) | — |
 | `terracycle-recycling-process` | [13.8 MB](<terracycle-recycling-process/document.html>) | [text.md](<terracycle-recycling-process/text.md>) | — |
+| `terracycle-spotlight-camano-cottage` | [332 KB](<terracycle-spotlight-camano-cottage/document.pdf>) | [text.md](<terracycle-spotlight-camano-cottage/text.md>) | — |
+| `terracycle-spotlight-san-rafael` | [170 KB](<terracycle-spotlight-san-rafael/document.pdf>) | [text.md](<terracycle-spotlight-san-rafael/text.md>) | — |
 | `terracycle-unsmoke-canada-2026` | [119 KB](<terracycle-unsmoke-canada-2026/document.html>) | [text.md](<terracycle-unsmoke-canada-2026/text.md>) | — |
 | `torkashvand-2019-review` | [733 KB](<torkashvand-2019-review/document.pdf>) | [text.md](<torkashvand-2019-review/text.md>) | 3 |
 | `toxicants-released-tobacco-waste` | [2.3 MB](<toxicants-released-tobacco-waste/document.pdf>) | [text.md](<toxicants-released-tobacco-waste/text.md>) | 7 |
@@ -96,3 +111,5 @@ _Session 7 (2026-11-26): 16 rows added from the four-agent arena return + operat
 _Session 8 (2026-11-26): +1 row — `belmont-2026-city-news`, the operator-saved City News index of belmont.gov, shelved as the negative-result record that closes the M-06 Belmont re-verify task (zero cigarette content on the page; the 2021 article is removed from the CMS and absent from every archive service tried). The session-7 `montalbo-lca-disposal-routes` deck was verified byte-identical to the operator's ResearchGate download and read in full (analysis: M-06 v0.5)._
 
 _Session 11 (migration, 2026-11-26): 3 stale folder links corrected (ese-2021-challenges-review -> espr-2021-challenges-review); the heavy originals now live in the frozen butt-lab archive and all site pages link there. Row added for `defenzo-2020-materials` (folder + SOURCE.md existed since session 2 but the row was missing; original not yet shelved). Count corrected 81 -> 82._
+
+_Session 17 (2026-11-29): +15 rows — the TerraCycle S3 key-mining haul (staged 2026-11-28; self-pushed from the sandbox 2026-11-29). 30 resource keys recovered from held captures; 10 previously-unknown files fetched live; the operator's 7 uploaded PDFs verified byte-identical to live S3 (sha256 7/7). Heavy originals live in the butt-lab frozen archive; site pages link there. Multi-file folders kept as sets, deviating from one-folder-one-document: `terracycle-brigade-captures-2016-2017` (2 Wayback captures) and `terracycle-posters-current` (3 numbered posters). Count 82 -> 97._
