@@ -1,6 +1,6 @@
 # Source documents
 
-97 documents, one folder each. Humans read the original (`document.pdf`, or `document.html` for web saves); AI readers use `text.md`. See [README.md](README.md) for the rule. PDFs are downloadable at `/documents/<id>.pdf`; `links.json` maps bibliographic source ids onto these shelf ids.
+117 documents, one folder each. Humans read the original (`document.pdf`, or `document.html` for web saves); AI readers use `text.md`. See [README.md](README.md) for the rule. PDFs are downloadable at `/documents/<id>.pdf`; `links.json` maps bibliographic source ids onto these shelf ids.
 
 | id | original | ai text | figures |
 | --- | --- | --- | --- |
@@ -14,6 +14,8 @@
 | `csp-2012-santa-fe-launch` | [7.4 MB](<csp-2012-santa-fe-launch/document.html>) | [text.md](<csp-2012-santa-fe-launch/text.md>) | — |
 | `cu2o-ag2moo4-2024-photocatalyst` | [11.7 MB](<cu2o-ag2moo4-2024-photocatalyst/document.pdf>) | [text.md](<cu2o-ag2moo4-2024-photocatalyst/text.md>) | 21 |
 | `defenzo-2020-materials` | — (original not yet shelved; open access via PMC, see SOURCE.md) | — | — |
+| `dobaradaran-2017-tc-metals` | — (abstract-verified; see SOURCE.md) | — | — |
+| `dobaradaran-2018-espr-hg-pb` | — (abstract-verified; see SOURCE.md) | — | — |
 | `dynamig-2017-stratford` | [46 KB](<dynamig-2017-stratford/document.html>) | [text.md](<dynamig-2017-stratford/text.md>) | — |
 | `ecomegot-2025-labels-guide` | [11.4 MB](<ecomegot-2025-labels-guide/document.pdf>) | [text.md](<ecomegot-2025-labels-guide/text.md>) | 19 |
 | `espr-2021-challenges-review` | [724 KB](<espr-2021-challenges-review/document.pdf>) | [text.md](<espr-2021-challenges-review/text.md>) | 2 |
@@ -22,9 +24,11 @@
 | `fr3066128a1-pre-grant` | [283 KB](<fr3066128a1-pre-grant/document.pdf>) | [text.md](<fr3066128a1-pre-grant/text.md>) | 17 |
 | `fr3102180a1` | [1.4 MB](<fr3102180a1/document.pdf>) | [text.md](<fr3102180a1/text.md>) | 5 |
 | `fr3110470a1` | [653 KB](<fr3110470a1/document.pdf>) | [text.md](<fr3110470a1/text.md>) | 4 |
+| `friuli-2025-wastemgmt-ca-recovery` | — (original pending push; live URL in SOURCE.md) | [text.md](<friuli-2025-wastemgmt-ca-recovery/text.md>) | — |
 | `generations-sans-tabac-2025` | [423 KB](<generations-sans-tabac-2025/document.pdf>) | [text.md](<generations-sans-tabac-2025/text.md>) | 1 |
 | `george-2022-iop` | [1.1 MB](<george-2022-iop/document.pdf>) | [text.md](<george-2022-iop/text.md>) | 8 |
 | `globalnews-2013-vancouver` | [306 KB](<globalnews-2013-vancouver/document.html>) | [text.md](<globalnews-2013-vancouver/text.md>) | — |
+| `green-2014-nicotine-urban-waters` | — (paywalled; see SOURCE.md) | — | — |
 | `hudina-wo2026074041a2` | [2 MB](<hudina-wo2026074041a2/document.pdf>) | [text.md](<hudina-wo2026074041a2/text.md>) | 5 |
 | `ineris-2017-megots` | [11.4 MB](<ineris-2017-megots/document.pdf>) | [text.md](<ineris-2017-megots/text.md>) | 50 |
 | `ineris-2018-megots` | [3 MB](<ineris-2018-megots/document.pdf>) | [text.md](<ineris-2018-megots/text.md>) | 15 |
@@ -41,6 +45,7 @@
 | `lamanna-2024-oleogel` | [9.7 MB](<lamanna-2024-oleogel/document.pdf>) | [text.md](<lamanna-2024-oleogel/text.md>) | 7 |
 | `marinello-2019-review` | [4.1 MB](<marinello-2019-review/document.pdf>) | [text.md](<marinello-2019-review/text.md>) | 13 |
 | `microplastic-fibers-leachates-2026` | [9.3 MB](<microplastic-fibers-leachates-2026/document.pdf>) | [text.md](<microplastic-fibers-leachates-2026/text.md>) | 8 |
+| `moerman-potts-2011-leaching` | — (open access via PMC, see SOURCE.md) | [text.md](<moerman-potts-2011-leaching/text.md>) | — |
 | `montalbo-lca-disposal-routes` | [559 KB](<montalbo-lca-disposal-routes/document.pdf>) | [text.md](<montalbo-lca-disposal-routes/text.md>) | 23 |
 | `moroz-toxicity-review` | [2.6 MB](<moroz-toxicity-review/document.pdf>) | [text.md](<moroz-toxicity-review/text.md>) | 1 |
 | `njcom-2012-trenton-butts` | [988 KB](<njcom-2012-trenton-butts/document.html>) | [text.md](<njcom-2012-trenton-butts/text.md>) | — |
@@ -52,6 +57,7 @@
 | `pharmj-2021-blister-scaled-back` | [1.3 MB](<pharmj-2021-blister-scaled-back/document.html>) | [text.md](<pharmj-2021-blister-scaled-back/text.md>) | — |
 | `pharmj-2021-scott-letter` | [390 KB](<pharmj-2021-scott-letter/document.pdf>) | [text.md](<pharmj-2021-scott-letter/text.md>) | 0 |
 | `plasticsnews-2012-butts` | [568 KB](<plasticsnews-2012-butts/document.html>) | [text.md](<plasticsnews-2012-butts/text.md>) | — |
+| `qamar-2020-riyadh-mass` | — (abstract-verified; see SOURCE.md) | — | — |
 | `rahman-2020-bitumen` | [5 MB](<rahman-2020-bitumen/document.pdf>) | [text.md](<rahman-2020-bitumen/text.md>) | 19 |
 | `recig-albo-nazionale` | [110 KB](<recig-albo-nazionale/document.pdf>) | [text.md](<recig-albo-nazionale/text.md>) | 0 |
 | `recig-autorizzazione-impianto` | [1.7 MB](<recig-autorizzazione-impianto/document.pdf>) | [text.md](<recig-autorizzazione-impianto/text.md>) | 2 |
@@ -60,7 +66,9 @@
 | `recig-iso-14001` | [823 KB](<recig-iso-14001/document.pdf>) | [text.md](<recig-iso-14001/text.md>) | 2 |
 | `recig-iso-45001` | [843 KB](<recig-iso-45001/document.pdf>) | [text.md](<recig-iso-45001/text.md>) | 2 |
 | `reynolds-2018-sfntc-milestone` | [65 KB](<reynolds-2018-sfntc-milestone/document.html>) | [text.md](<reynolds-2018-sfntc-milestone/text.md>) | — |
+| `roselli-2021-hg-release` | — (original pending push; live URL in SOURCE.md) | [text.md](<roselli-2021-hg-release/text.md>) | — |
 | `royalpurple-2016-conditional-gamma` | [51 KB](<royalpurple-2016-conditional-gamma/document.html>) | [text.md](<royalpurple-2016-conditional-gamma/text.md>) | — |
+| `santos-echeandia-2021-jhazmat` | — (abstract-verified; see SOURCE.md) | — | — |
 | `sec-1a-2017-terracycle` | [563 KB](<sec-1a-2017-terracycle/document.html>) | [text.md](<sec-1a-2017-terracycle/text.md>) | — |
 | `shah-2023-review` | [1.8 MB](<shah-2023-review/document.pdf>) | [text.md](<shah-2023-review/text.md>) | 6 |
 | `sou-cigarette-recycling-report` | [399 KB](<sou-cigarette-recycling-report/document.pdf>) | [text.md](<sou-cigarette-recycling-report/text.md>) | 2 |
@@ -96,6 +104,18 @@
 | `terracycle-spotlight-san-rafael` | [170 KB](<terracycle-spotlight-san-rafael/document.pdf>) | [text.md](<terracycle-spotlight-san-rafael/text.md>) | — |
 | `terracycle-unsmoke-canada-2026` | [119 KB](<terracycle-unsmoke-canada-2026/document.html>) | [text.md](<terracycle-unsmoke-canada-2026/text.md>) | — |
 | `torkashvand-2019-review` | [733 KB](<torkashvand-2019-review/document.pdf>) | [text.md](<torkashvand-2019-review/text.md>) | 3 |
+| `torkashvand-2021-leachate` | — (abstract-verified; see SOURCE.md) | — | — |
+| `terracycle-ca-accepted-waste-v5` | — (original pending push; live URL in SOURCE.md) | [text.md](<terracycle-ca-accepted-waste-v5/text.md>) | — |
+| `terracycle-ca-brigade-2016` | — (original on Wayback; URL in SOURCE.md) | [text.md](<terracycle-ca-brigade-2016/text.md>) | — |
+| `terracycle-ca-brigade-2017-fr` | — (original on Wayback; URL in SOURCE.md) | [text.md](<terracycle-ca-brigade-2017-fr/text.md>) | — |
+| `terracycle-ca-brigade-faqs-2012` | — (original on Wayback; URL in SOURCE.md) | [text.md](<terracycle-ca-brigade-faqs-2012/text.md>) | — |
+| `terracycle-ca-brigade-faqs-2012-fr` | — (original on Wayback; URL in SOURCE.md) | [text.md](<terracycle-ca-brigade-faqs-2012-fr/text.md>) | — |
+| `terracycle-ca-brigade-faqs-2017` | — (original on Wayback; URL in SOURCE.md) | [text.md](<terracycle-ca-brigade-faqs-2017/text.md>) | — |
+| `terracycle-ca-businesses-poster` | — (original pending push; live URL in SOURCE.md) | [text.md](<terracycle-ca-businesses-poster/text.md>) | — |
+| `terracycle-ca-how-butts-recycled-v3` | — (original pending push; live URL in SOURCE.md) | [text.md](<terracycle-ca-how-butts-recycled-v3/text.md>) | — |
+| `terracycle-ca-municipalities-poster` | — (original pending push; live URL in SOURCE.md) | [text.md](<terracycle-ca-municipalities-poster/text.md>) | — |
+| `terracycle-ca-program-instructions-2024` | — (original pending push; live URL in SOURCE.md) | [text.md](<terracycle-ca-program-instructions-2024/text.md>) | — |
+| `terracycle-ca-unsmoke-2024` | — (original on Wayback; URL in SOURCE.md) | [text.md](<terracycle-ca-unsmoke-2024/text.md>) | — |
 | `toxicants-released-tobacco-waste` | [2.3 MB](<toxicants-released-tobacco-waste/document.pdf>) | [text.md](<toxicants-released-tobacco-waste/text.md>) | 7 |
 | `trentonian-2012-zakes-gamma` | [48 KB](<trentonian-2012-zakes-gamma/document.html>) | [text.md](<trentonian-2012-zakes-gamma/text.md>) | — |
 | `us-costs-simulation-2020` | [1.3 MB](<us-costs-simulation-2020/document.pdf>) | [text.md](<us-costs-simulation-2020/text.md>) | 5 |
@@ -113,3 +133,5 @@ _Session 8 (2026-11-26): +1 row — `belmont-2026-city-news`, the operator-saved
 _Session 11 (migration, 2026-11-26): 3 stale folder links corrected (ese-2021-challenges-review -> espr-2021-challenges-review); the heavy originals now live in the frozen butt-lab archive and all site pages link there. Row added for `defenzo-2020-materials` (folder + SOURCE.md existed since session 2 but the row was missing; original not yet shelved). Count corrected 81 -> 82._
 
 _Session 17 (2026-11-29): +15 rows — the TerraCycle S3 key-mining haul (staged 2026-11-28; self-pushed from the sandbox 2026-11-29). 30 resource keys recovered from held captures; 10 previously-unknown files fetched live; the operator's 7 uploaded PDFs verified byte-identical to live S3 (sha256 7/7). Heavy originals live in the butt-lab frozen archive; site pages link there. Multi-file folders kept as sets, deviating from one-folder-one-document: `terracycle-brigade-captures-2016-2017` (2 Wayback captures) and `terracycle-posters-current` (3 numbered posters). Count 82 -> 97._
+
+_Session 18 (2026-11-29): +20 rows — round-1 desk hunt returned + arbitrated; CA-locale TerraCycle set + metals-literature haul ingested. (a) CA set: 5 ca-locale resource keys discovered in the 2024 UNSMOKE en-CA capture's download dropdown and fetched LIVE (accepted-waste v5 14251 / program instructions 17132 / how-butts-recycled v3 17131 / municipalities 17032 + businesses 17033 posters — CA twins of the US current set) + 6 operator Wayback captures of terracycle.ca/.com-en-CA pages (brigade 2016, FAQs 2012 en+fr, brigade 2017 fr, FAQs 2017, UNSMOKE 2024). (b) Literature: 8 metals/mass papers — Dobaradaran 2017 (Cd/As) + 2018 (Hg/Pb), Moerman & Potts 2011 (leaching, OA full text), Roselli 2021 (Hg in smoked filters, OA PDF), Santos-Echeandía 2021 (smoked-vs-virgin enrichment), Torkashvand 2021 (landfill leachate), Green 2014 + Qamar 2020 (per-butt masses) — all verified before shelving; abstract-verified rows carry no original by design. (c) Operator find: Friuli 2025 Waste Management (Lamanna group), acetic-acid CA recovery. 13 rows have originals pending the staging-session18 binary push (noted per row); stop-condition unchanged — literature values are litter-matrix anchors, not PE-inventory substitutes. Count 97 -> 117._

@@ -130,6 +130,6 @@ NOT home-testable by design: any toxin clearance (no odor/appearance judgment �
 ## 10. Red-team verdicts (appended by red-team agents — inventors do not fill this)
 
 - Feasibility: —/10 | Safety: —/10 | Cleanliness: —/10 | Honesty: —/10
-- Claim-by-claim verdicts: (pending — Phase 7 review rounds)
+- Claim-by-claim verdicts: (pending — round 1 partial: desk hunt (a) returned 2026-11-29 and arbitrated; it touches INV-01 only indirectly — metals stop-condition re-affirmed, three misuse guards adopted, 8 literature anchors recorded as litter-matrix context in accepted.md. Verdicts and scores fill when the reviewer's Missions 1.1-1.5 return.)
 
 ## Status: proposed
