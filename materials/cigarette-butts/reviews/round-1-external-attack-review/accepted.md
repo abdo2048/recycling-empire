@@ -19,7 +19,35 @@ Eight verified papers shelved (INDEX 97 -> 117): field-litter Cd 0.16-0.67 + As 
 ## R1-E. 12699 — CLOSED NEGATIVE (correction, low)
 The Facebook-cited S3 key `download_resources/us/downloads/12699` is not publicly indexed by name; the TerraCycle school-resources hub holds nothing cigarette-specific. Recorded as a permanent negative in STATE (session 18). No further hunt.
 
-## Outstanding (round 1 incomplete)
-- Reviewer owes: Missions 1.1 claim attack, 1.2 numeric recompute, 1.3 label audit, 1.4 contradiction hunt, 1.5 bounded site QA; desk hunt (b) KAB CLPP grantee weight reports (due 2026-12-15).
-- On arrival: arbitration -> merges (M-06/ranking/INV-01) -> version bump -> INV-01 § 10 verdicts fill.
-- Operator: staging-session18 binary push (13 originals into butt-lab).
+## R1-F. Round-1 full return (2026-11-30) — RECEIVED, VERIFIED, ARBITRATED
+findings.md shelved verbatim beside this file. External AI (read-only) ran the full round-1 pass: 15 findings + numeric recompute + label audit + desk hunt (b) live half. Every checkable finding was re-verified against the shelf/live before arbitration (INV-01:64/68 bands vs closure; kab-2024-clpp-grants text.md L180-182/L228 "Since 2014 ... 261,000 pounds" dated 2024-02-02; posters text-18744.md vs CA v5 14251; build.py:497 regex + live M-02 page 18 citations/2 linked; kurmus text.md content = Shah 2023 Heliyon DOI 10.1016/j.heliyon.2023.e16642; 50,458,413/40,150 = 1,257 = 3.10 orders; closure 5.25+2.2+0.5 = 7.95, remainder 2.05; 261,000/10 yr = 26,100 lb/yr = 0.0193% = 1 in 5,172; F2 infeasibility 0.62 kg CA-in-sink vs <=0.33 available at S1 mid). Verdicts:
+
+| # | Finding (sev) | Verdict | Merge action |
+|---|---|---|---|
+| F1 | INV-01 closure: S2 1.2 kg below its own 1.4-3.0 band; "6.95/3.05" wrong; third term mislabeled S5-total while S4 absent (high) | ACCEPTED | Restate: 5.25 + 2.2 + 0.5 (S4, = S5's source, not additive) = 7.95 of 10 kg; remainder 2.05 kg |
+| F2 | Stage E NaOAc 0.47-0.94 kg underivable from M-03 row 7 (0.76/kg CA) and infeasible vs feed basis (high) | ACCEPTED (note: INV-01:56 does name "CA-in-sink share" but never quantifies it) | Re-derive band from sink-CA = feed-CA - S1 (~0.0-1.1 kg CA -> NaOAc ~0-0.8 kg); state the assumption; keep falsifier |
+| F3 | Capture rate: 12-yr window on a Feb-2024 release reading "Since 2014" = 10 yr; ~135M lb/yr denominator unshelved (medium) | ACCEPTED | 26,100 lb/yr -> >=0.0193% -> 1 lb in ~5,200; publish the window; label ai_inference; archived denominator URL via Arena CDX task |
+| F4 | 52 t not independent of 118.4 t (261M butts re-derived via book rule); weighed-shipment reading inverts floor/ceiling (medium) | ACCEPTED as open question | M-06 states which of the three readings 261,000 lb is before any floor/ceiling language; dual-carry kept |
+| F5 | CA-vs-US accepted-waste divergence NOT in the two posters (high) | ACCEPTED -> R1-D re-arbitrated (see below) | Replace divergence with the real differences: CA-only vape exclusion + US itemized Unaccepted section |
+| F6 | "2.5 orders below CA" -> ratio 1,257 = 3.1 orders (medium) | ACCEPTED | STATE/session-19 wording + any site copy -> "~3 orders" |
+| F7 | INV-01:76 "field-level" over-generalizes Chemosphere (66->37 thermal studies; screening not field-wide) (medium) | ACCEPTED | Scope to the 37 thermal-conversion studies, as M-06 already does |
+| F8 | 83 L = Stage-B first-pass loop inventory, not route water input; closure remainder cannot hold loop inventory (medium) | ACCEPTED | Relabel 83 L; add a fresh-water demand line; drop "liquor-loop working inventory" from the remainder |
+| F9 | build.py:497 regex leaves 55 citation superscripts unlinked (M-02 16/18 verified live) (high) | ACCEPTED (verified live) | One-line regex relax + CI assertion that every [S#] links or is marked shelf-less; rebuild |
+| F10 | 15 M-06 citations ride on unshelved [S2] "Web research 2026-11-25" (medium) | ACCEPTED | Re-anchor to primaries ([S7][S8][S9]) or shelve the note; claims ai_inference |
+| F11 | sources/README.md: /documents/ route false in production; "81 documents" vs INDEX 120 (medium) | ACCEPTED | Rewrite both statements |
+| F12 | 50/120 sources have no SOURCE.md/page anywhere (incl. M-01 fr3066128a1, INERIS, PE deck) (medium) | ACCEPTED as addition | Author 50 SOURCE.md + rebuild — own session (largest merge item) |
+| F13 | kurmus-2020-toxicity-valorisation is actually Shah 2023 Heliyon (medium) | ACCEPTED (verified) | Rename folder shah-2023-heliyon-review (butt-lab) + SOURCE.md + annotate INDEX row |
+| F14 | Label defects a-d (invalid label string M-08:45; 66.6% vs "up to 65%"; feed-basis cite; Teixeira Table 8/10 pointers) (low) | ACCEPTED all four | Charter-label fixes at merge |
+| F15 | Additions a-c (JAAP 0.2 g/butt 4th triangulation row; P4 feed concentrations unsourced; material.yaml v0.8.1 vs STATE v0.8.6; ranking "all 22" vs 30) (low) | ACCEPTED all three | CSV row + ai_inference labels + version bump v0.9.0 at merge |
+
+Bookkeeping: reviewer headline said "4 high, 7 medium, 4 low"; the findings carry 4 high / 9 medium / 2 low. No effect on verdicts.
+HELD (no action, positive result): metals ranges (8 SOURCE.md files), UK counter values, fr-CA process order, ZWB pricing, e-cig pricing/no-large-box, M-08 30.8 MPa + metals gate, M-07 yield triplets, M-01 expiry/annuity, M-03 expiry under both readings, INERIS quotes, 36 scored items, charter stop-condition compliance.
+
+## R1-D SUPERSEDED (re-arbitrated 2026-11-30)
+R1-D's "CA v5 accepts plastic + foil packaging vs US paperboard UNACCEPTED (locale divergence)" is RETRACTED as a divergence claim: the US current poster (18744) explicitly ACCEPTS outer plastic + inner foil packaging; both posters accept packaging and both exclude box paperboard. Real differences: (i) CA-only explicit vape/non-electronic exclusion, (ii) US itemized Accepted/Unaccepted sections vs CA aggregate wording. The accepted-waste invariant is UNCHANGED. The CA-locale haul itself (counters, rate, fr-CA order, sources) remains accepted as R1-D recorded.
+
+## Desk hunt (b) after the reviewer's pass (2026-11-30)
+Live half DONE by the reviewer: kab.org CLPP page, /clpp-grants/ (404), WP API sweep — no 2026-cycle grantee weight report public; reporting window not closed. New candidate-correction source: KAB 2026-06-15 Grand Teton pilot release (3,400 lb multi-stream hard-to-recycle, NOT cigarette-only; ~3.4M butts at the book rule / ~7.7M at 0.20 g — divisor cross-check; shelve at merge). Wayback/CDX half DELEGATED to the operator's second agent (Arena): kab.org program/press/post CDX sweeps + keepamericabeautiful.my.site.com affiliate domain + the e-cig end-date CDX check (terracycle.co.uk electronic-cigarettes page, "no captures after 2017-05") + an archived URL for the ~135M lb/yr denominator (F3); sweep existing captures now, re-run the kab.org sweeps on/after 2026-12-16. Deliverable: figures with URL + capture date + basis (weighed vs counted), or a documented negative per query.
+
+## Merge plan (round-1 completion — next sessions, in order)
+1. M-06 fixes (F3 F4 F10 + gap-table rows); 2. INV-01 fixes (F1 F2 F7 F8 F14b-d); 3. M-08 label + INDEX kurmus annotation + folder rename in butt-lab (F14a F13); 4. builder regex + CI assertion + rebuild (F9); 5. sources/README rewrite (F11); 6. STATE + orders-of-magnitude copy (F6); 7. butt_mass_triangulation.csv row + simulation-input labels + version bump v0.9.0 incl. material.yaml (F15); 8. 50 SOURCE.md authorship (F12, own session); 9. Grand Teton source shelving (hunt section). INV-01 § 10 red-team section fills from the accepted verdicts in R1-F.
