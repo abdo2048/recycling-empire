@@ -3,6 +3,12 @@
 Material: cigarette-butts | Version under review: site v0.8.4 (M-plans v0.1–v0.5, INV-01 v0.1) | Date: 2026-11-28
 Reviewer: external AI designated by the operator; MUST have web access (Wayback/CDX and ResearchGate strongly helpful). Mandate is ADVERSARIAL: attack the claims, do not polish them.
 
+## Status addendum (2026-11-30 — read before starting)
+- Desk hunt (a) — the full PE INTERNATIONAL report — is CLOSED: the reviewer returned a verdict on 2026-11-29 (withheld by design; the route to the data is TerraCycle's own "additional LCAs available upon request") and the owner accepted it with three misuse guards. See accepted.md and findings-deskhunt-pe-report.md in this folder. DO NOT re-run desk hunt (a).
+- The corpus grew after this brief was written (sessions 16-19): sources INDEX 82 -> 120, site version now v0.8.6. Mission 1's claim attack extends to the NEW load-bearing claims — fastest inventory: materials/cigarette-butts/STATE.md, the "Done" entries of 2026-11-29/30 and "Key session-18 findings" (the fourth/UK counter series; CA vs US accepted-waste divergence; the litter-matrix metals ranges; the fr-CA sixth process-order position; the first ZWB pricing; the first e-cig stream document).
+- Desk hunt (b) timing unchanged: check kab.org + Wayback shortly after 2026-12-15.
+- Everything else in this brief stands as written.
+
 ## Scope (read ONLY these)
 - The public site: https://abdo2048.github.io/recycling-empire/ — everything under the cigarette-butts material (ranking, action plans M-01…M-08, registry, inventions/INV-01, final reports, sources index, charter, glossary, state, log).
 - Canonical text: `materials/cigarette-butts/` in github.com/abdo2048/recycling-empire (markdown is the source of truth).
