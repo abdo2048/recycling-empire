@@ -54,8 +54,7 @@ A family is defined by what physically or chemically happens to the butt — not
 | **F5** | Material incorporation | Use the treated fibre as a filler or modifier inside another material — asphalt, concrete, composites. |
 | **F6** | Product routes | Turn the recovered material into a sellable object. |
 
-F0 is the newest and sits at the simple end of F1. It exists in the research files and is being
-added to the site; the other six are already published.
+F0 is the newest family and sits at the simple end of F1; the other six are published alongside it.
 
 **One collision worth knowing.** In the batch-01 files, `F3` means a minority-dissent recycling
 position argued by one panel worker. In the batch-02 method files, `F3` is the chemical family.
@@ -116,6 +115,18 @@ Evidence labels (source supported / ai inference / ai proposal / parameter not l
 | **Dry-mass basis** | Reporting mass with moisture stated, so numbers from different papers can be compared at all. |
 | **Source-supported / inference / new assumption** | The three labels every statement carries. Only the first is a source claim; the middle two are the project's own reasoning and are meant to be judged as such. |
 | **`parameter-not-located`** | The specific value was looked for and not found. It is never written as zero and never replaced by an estimate. |
+
+### The four labels you see highlighted on this site, in plain words
+
+Every claim on the site carries one of these labels. The formal definitions above and in the hover
+tooltips are what the charter requires; the plain words are what they mean to a reader:
+
+| Label | Plain words | Formal definition |
+|---|---|---|
+| **source supported** | A cited source states this — open the source and check it yourself. | Stated by a cited primary source (URL/section, units, mass basis). |
+| **ai inference** | The project's own reasoning from those sources; the chain is shown, so you can check it and disagree. | Reasoned from sources; the chain is shown and the claim is falsifiable. |
+| **ai proposal** | An invented or estimated idea — a testable assumption, not a measurement. | Invented or estimated by the AI; testable assumption; needs reasoning + falsifier. |
+| **parameter not located** | Nobody has published this number; the page says what a lab should measure instead. | No number exists at the required basis; what to measure is stated instead. |
 
 ---
 

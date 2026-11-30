@@ -4,7 +4,7 @@
 file: ranking.md
 version: v0.1
 date: 2026-11-26 (session 10, Phase 5)
-status: draft — Phase 5 output; Phase 7 review rounds may revise
+status: scored at Phase 5; arbitration and merge corrections landed in Phase 7 (round 1) — current state lives in STATE.md, and the site stamps one review status on every page
 basis: shelf state after session 9 (M-01..M-08 full plans, INV-01 v0.1, batch-02 proposals, 22 registry cards)
 scoring: 1-5 per factor, 5 = favorable; every score carries a one-line justification; total 6-30
 ```

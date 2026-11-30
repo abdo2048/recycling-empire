@@ -3,8 +3,13 @@ name: "Cigarette butts"
 slug: cigarette-butts
 created: "2026-11-22"
 status: active
-version: v0.9.0  # round-1 merge (session 21, 2026-11-30); was v0.8.1 (review F15c)
+version: v0.10.0  # round-2 reader-review merge (session 22, 2026-12-01); was v0.9.0 (round-1 merge, session 21)
 site_url: "https://abdo2048.github.io/recycling-empire/"  # live (GitHub Pages, main branch, /docs folder)
+# R3 (round-2 reader review): ONE review-status string, stamped on every page by the builder
+status_line: "two review rounds arbitrated and merged (round-1 adversarial source review 2026-11-30; round-2 reader-side review 2026-12-01) — desk research only, no physical trials"
+# R1 (round-2 reader review): plain-language subject lines; counts stay secondary metadata
+standfirst: "What a cigarette butt is, why trillions of them matter, and which recycling routes the published evidence actually supports — mapped, scored, and honest about the gaps."
+home_standfirst: "A cigarette butt is a plastic cellulose-acetate filter plus paper, tobacco remnants and ash — carrying nicotine and the metals Cd, Pb, As, Hg from the smoke. Over 6 trillion cigarettes are produced a year `source_supported`; the filter does not biodegrade — it fragments and leaches `source_supported`. This desk study mapped and scored every published recycling route: which are real on paper, where the evidence stops, and why every product claim waits on the metals gate. For general readers and student teams; every number carries its evidence label; desk research only, no physical trial."
 priority_methods: [M-01-mego-wash, M-02-defenzo-solvent, M-03-unb-alkaline-pulping, M-04-keenat-dry-thermal, M-05-tchaomegot-sc-co2, M-06-terracycle-trade-secret, M-07-pyrolysis-triacetin, M-08-rmit-brick]
 custom_ranking_factors: []  # the six standard factors are used as-is (see ranking.md)
 stop_conditions:

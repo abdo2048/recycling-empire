@@ -69,7 +69,9 @@ main > .side { display: block; }
 main.no-toc { grid-template-columns: 230px minmax(0, 1fr); }
 main.side-rail { grid-template-columns: minmax(0, 1fr) 210px; }
 main.single { grid-template-columns: minmax(0, 1fr); max-width: 880px; }
-@media (max-width: 1200px) {
+/* R8: wide-table pages drop the rail and take room to show the NOTE column */
+main.wide-main { max-width: 1560px; }
+@media (max-width: 1280px) {
   main, main.no-toc { grid-template-columns: 210px minmax(0, 1fr); }
   main.side-rail { grid-template-columns: minmax(0, 1fr); }
   main > .toc { display: none; }
@@ -80,6 +82,11 @@ main.single { grid-template-columns: minmax(0, 1fr); max-width: 880px; }
 .side nav a { padding: .34rem .6rem; font-size: .9rem; color: var(--ink-soft); border-left: 2px solid var(--line); }
 .side nav a:hover { color: var(--ink); text-decoration: none; background: var(--card); }
 .side nav a.on { color: var(--accent-ink); border-left-color: var(--accent); font-weight: 600; background: var(--card); }
+/* R9: reader path / project internals group labels; the whole nav collapses
+   behind a Sections control on mobile (details element + site.js) */
+.side .sgroup { font: 600 .72rem var(--sans); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-soft); margin: .7rem 0 .2rem; padding-left: .6rem; }
+.secdisc { display: block; }
+.secdisc summary { display: none; }
 
 /* ---------- toc rail ---------- */
 .toc { position: sticky; top: 4.2rem; align-self: start; padding-top: 1.4rem; font-size: .85rem; min-width: 0; }
@@ -205,6 +212,32 @@ sup.cite.cite-p, sup.cite [tabindex] { color: var(--accent-ink); }
 .gate { background: var(--gate-bg); border: 1px solid var(--gate-line); border-left: 4px solid var(--gate-line); border-radius: var(--radius); padding: .9rem 1.1rem; margin: .8rem 0 1.2rem; font-size: .95rem; max-width: 68ch; }
 .gate b { color: #8A5A16; }
 .callout { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: .7rem 1rem; margin: 1rem 0; font-size: .92rem; }
+/* R11: safety framing before the procedure on every plan/invention page */
+.safetybanner { background: var(--gate-bg); border: 1px solid var(--gate-line); border-left: 4px solid var(--gate-line); border-radius: var(--radius); padding: .8rem 1.1rem; margin: 1rem 0 1.3rem; font-size: .93rem; max-width: 68ch; }
+.safetybanner b { color: #8A5A16; }
+/* R2: collapsed metadata disclosures (page-level + dashboard) */
+.metadisc { margin: 1.4rem 0 0; }
+.metadisc summary { display: inline-block; cursor: pointer; font: 600 .85rem var(--sans); color: var(--ink-soft); border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: .3rem .9rem; }
+.metadisc summary:hover { color: var(--ink); border-color: var(--accent); }
+.metadisc[open] summary { margin-bottom: .8rem; }
+.metadisc .specsheet { margin-top: .6rem; }
+.dashdisc { margin: 1.6rem 0 0; }
+/* R2: reader-relevant status strip on the dashboard */
+.readstatus { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: .65rem 1.1rem; margin: 0 0 1.2rem; font-size: .9rem; box-shadow: var(--shadow); }
+.readstatus span { max-width: 100%; }
+.readstatus b { font: 600 .72rem var(--sans); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-soft); margin-right: .45rem; }
+/* R13: audience reading routes */
+.rgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: .8rem; }
+.rcard { border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1.1rem; background: var(--paper); }
+.rcard h3 { margin: 0 0 .5rem; font-family: var(--serif); font-weight: 600; }
+.rcard ol { margin: 0; padding-left: 1.45rem; font-size: .9rem; }
+.rcard li { margin: .34rem 0; }
+.rcard .payoff { margin: .6rem 0 0; font-size: .86rem; color: var(--ink-soft); }
+/* R1: home-page subject standfirst */
+.subject { margin: 1.6rem 0 0; padding: 1.1rem 1.3rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); max-width: 780px; }
+.subject p { font-size: 1.02rem; color: var(--ink); max-width: 62ch; margin: .5rem 0; }
+.subject .more { margin-top: .6rem; }
+.matcard .mcounts { display: block; font: 500 .78rem var(--sans); color: var(--ink-soft); margin-bottom: .8rem; }
 
 /* ---------- dashboard pieces ---------- */
 .idcard { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin: 0 0 1rem; }
@@ -312,10 +345,17 @@ footer p:last-child { padding-bottom: 1.6rem; }
   main, main.no-toc, main.side-rail { grid-template-columns: minmax(0, 1fr); }
   main.single { max-width: none; }
   main > .side { display: block; margin: 0 0 1rem; }
+  .secdisc { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+  .secdisc summary { display: block; cursor: pointer; font: 600 .92rem var(--sans); color: var(--ink); padding: .55rem .9rem; }
+  .secdisc[open] summary { border-bottom: 1px solid var(--line); }
+  .secdisc nav { padding: .6rem .7rem; }
   .side nav { display: flex; flex-direction: row; flex-wrap: wrap; gap: .4rem; position: static; }
-  .side nav a { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: .25rem .7rem; }
+  .side nav a { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: .25rem .7rem; }
   .side nav a.on { background: var(--chip-green-bg); }
+  .side .sgroup { flex-basis: 100%; margin: .3rem 0 .1rem; padding-left: 0; }
   .side h2 { display: none; }
+  .metadisc summary { font-size: .8rem; }
+  .readstatus { flex-direction: column; gap: .2rem; }
   .topnav { gap: .9rem; padding: .6rem .9rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
   .topnav::-webkit-scrollbar { display: none; }
   .topnav kbd { display: none; }

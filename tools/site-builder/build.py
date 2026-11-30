@@ -697,6 +697,22 @@ PAGES = []
 MATS = []
 
 
+def section_index(out_rel, title, sub, body_html, kind="explanation"):
+    """Append the page-level search entry PLUS one entry per h2/h3 section
+    (R7 step 2): a term hit can land on the section that explains it, not
+    just the page. Section entries reuse the page URL + its heading anchor."""
+    SEARCH.append({"u": out_rel, "t": title, "s": sub or "", "k": kind,
+                   "x": strip_tags(body_html)[:1200]})
+    for m in re.finditer(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h\1>(.*?)(?=<h[23][ >]|\Z)',
+                         body_html, re.S):
+        text = strip_tags(m.group(4))
+        if len(text) < 40:
+            continue
+        SEARCH.append({"u": out_rel + "#" + m.group(2),
+                       "t": title, "s": strip_tags(m.group(3))[:120], "k": kind,
+                       "x": text[:320]})
+
+
 class Material:
     def __init__(self, folder):
         self.folder = folder
@@ -711,6 +727,10 @@ class Material:
                 cfg = {}
         self.cfg = cfg
         self.name = cfg.get("name") or self.slug.replace("-", " ").title()
+        # R3: one review-status string for the whole material, derived from the
+        # operator's arbitration record and stamped on every page (the meta
+        # `status:` lines of individual documents are relabelled, not deleted).
+        self.status_line = str(cfg.get("status_line") or "active desk research")
         self.pages = {}
 
     def has(self, rel):
@@ -846,7 +866,7 @@ class Material:
         return re.sub(r'<a([^>]*)href="([^"]+)"', sub, html)
 
 
-def article(out_rel, mat, src_rel, title=None, kicker=None, pager=None, sub=None):
+def article(out_rel, mat, src_rel, title=None, kicker=None, pager=None, sub=None, kind="explanation"):
     body_md = read(os.path.join((mat.abs if mat else DOCS_SRC), src_rel.replace("/", os.sep)))
     meta = {}
     if mat:
@@ -887,9 +907,57 @@ def article(out_rel, mat, src_rel, title=None, kicker=None, pager=None, sub=None
     if mat:
         streams = mat.streams.get(src_rel) if src_rel.startswith("inventions/") else None
         body_html = annotate_codes(body_html, mat, out_rel, streams=streams)
-    SEARCH.append({"u": out_rel, "t": title, "s": sub or "", "x": strip_tags(body_html)[:1500]})
+    section_index(out_rel, title, sub, body_html, kind=kind)
+    # R2: the file-metadata block moves BELOW the body into a collapsed
+    # disclosure (move, not delete — provenance stays reachable). R3: the
+    # per-document `status:` is relabelled to the material's one review-status
+    # string; the document's own version stays, labelled as the document's.
+    meta_html = ""
+    if meta:
+        disp = {}
+        for k, v in meta.items():
+            if mat is not None and k == "status":
+                disp["status"] = mat.status_line
+            elif mat is not None and k == "version":
+                disp["document version"] = v
+            else:
+                disp[k] = v
+        meta_html = ('<details class="metadisc"><summary>Document metadata</summary>'
+                     + spec_sheet(disp) + "</details>")
     return out_rel, {"title": title, "doc_sub": doc_sub, "kicker": kicker, "body": body_html,
-                     "toc": toc_html(toks), "pager": pager or "", "meta_html": spec_sheet(meta)}
+                     "toc": toc_html(toks), "pager": pager or "", "meta_html": meta_html}
+
+
+# ---------------------------------------------------------------- safety banner (R11)
+
+SAFETY_BANNER = (
+    '<div class="safetybanner" id="not-a-home-experiment">'
+    '<b>Not a home experiment.</b> The steps below describe what a <b>qualified facility</b> does — '
+    'with a <b>named human actor</b>, risk assessment and lawful disposal; no home procedure is '
+    'described or implied. Product claims stay blocked until the <b>metals gate</b> '
+    '(Cd/Pb/As/Hg) passes. {safetyref}</div>')
+
+
+def add_safety_banner(d):
+    """R11: safety framing must arrive before the procedure. Insert the
+    three-line banner immediately after the summary-card section (i.e. before
+    the page's second h2); the full safety section itself stays as-is."""
+    body = d.get("body", "")
+    heads = [m.start() for m in re.finditer(r"<h2[ >]", body)]
+    if len(heads) < 2:
+        return d
+    anchor = None
+    for m in re.finditer(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', body):
+        if re.search(r"safety", strip_tags(m.group(2)), re.I):
+            anchor = m.group(1)
+            break
+    if anchor:
+        safetyref = f'The full safety notes: <a href="#{anchor}">§ safety notes ↓</a>'
+    else:
+        safetyref = "The full safety notes appear in a section below."
+    banner = SAFETY_BANNER.format(safetyref=safetyref)
+    d["body"] = body[:heads[1]] + banner + body[heads[1]:]
+    return d
 
 
 # ---------------------------------------------------------------- material build
@@ -988,22 +1056,30 @@ def build_material(mat):
             hdr = {"updated": m.group(1), "phase": m.group(2), "version": m.group(3)}
     version = mat.cfg.get("version") or hdr.get("version", "")
 
+    # reader-relevant "last reviewed" date (the date part of STATE's header,
+    # without the session bookkeeping) — R2
+    last_reviewed = str(hdr.get("updated", "")).split("(")[0].strip() or "not recorded"
+
     # ================= dashboard =================
     stop = mat.cfg.get("stop_conditions") or []
     banner = f'<div class="gate"><b>Stop-condition</b> {esc(str(stop[0]))}</div>' if stop else ""
 
+    # R4: read-depth labels follow the measured difficulty — the glossary is
+    # the short read; the ranking and reports are the deep reads.
     journey = []
+    if mat.has("GLOSSARY.md"):
+        journey.append(("1", "New here? The plain-language gist", "What the project is, the seven method families and the vocabulary — the shortest honest entry point, then come back for the ranking snapshot below.", "glossary.html", "short read"))
     if ranking_md:
-        journey.append(("1", "Ranking — the verdict", "Six-factor scores for every route, the test-first list, and why the metals gate shapes the top of the table.", "ranking.html", "short read"))
+        journey.append(("2", "Ranking — the verdict", "Six-factor scores for every route, the test-first list, and why the metals gate shapes the top of the table. Dense by design — the numbers earn it.", "ranking.html", "deep read"))
     if mat.has("reports/final/batch-01-synthesis.md"):
-        journey.append(("2", "Final reports", "The evidence boundary in full prose: what the desk investigation established and what it did not.", "reports/index.html", "deep read"))
+        journey.append(("3", "Final reports", "The evidence boundary in full prose — each report now opens with a plain-language lead saying what the desk study did and did not establish.", "reports/index.html", "deep read"))
     if counts["methods"]:
-        journey.append(("3", "Action plans M-01…M-08", "Each priority method as an executable protocol: disclosed steps, labeled gap-fills, safety notes, lab checks.", "methods/index.html", "deep reads"))
+        journey.append(("4", "Action plans M-01…M-08", "Each priority method as an executable protocol: disclosed steps, labeled gap-fills, safety notes, lab checks.", "methods/index.html", "deep reads"))
     if counts["inventions"]:
-        journey.append(("4", "The invention", "The invented route that turns the field's missing mass balances into the deliverable, with a falsifier ledger.", "inventions/index.html", "deep read"))
+        journey.append(("5", "The invention", "The invented route that turns the field's missing mass balances into the deliverable, with a falsifier ledger.", "inventions/index.html", "deep read"))
     if counts["sources"]:
-        journey.append(("5", "Sources shelf", "Every document behind the claims: metadata pages, archive originals, AI-readable conversions.", "sources/index.html", "reference"))
-    journey.append(("6", "Charter, glossary, state & log", "The rules the research obeys, the vocabulary, and the full session record.", "charter.html", "reference"))
+        journey.append(("6", "Sources shelf", "Every document behind the claims: metadata pages, archive originals, AI-readable conversions.", "sources/index.html", "reference"))
+    journey.append(("7", "Charter, state & log", "The rules the research obeys, and the full session record for reviewers.", "charter.html", "reference"))
 
     jcards = "".join(f'<a class="jcard" href="{u}"><span class="jn">{n}</span><b>{esc(t)}</b><p>{esc(d)}</p><span class="jl">{l}</span></a>'
                      for n, t, d, u, l in journey)
@@ -1012,7 +1088,7 @@ def build_material(mat):
             f'<div class="stat"><b>{counts["sources"]}</b><span>sources</span></div>'
             f'<div class="stat"><b>{counts["registry"]}</b><span>registry entries</span></div>'
             f'<div class="stat"><b>{counts["methods"]}</b><span>action plans</span></div>'
-            f'<div class="stat"><b>{counts["inventions"]}</b><span>invention</span></div>'
+            f'<div class="stat"><b>{counts["inventions"]}</b><span>{"invention" if counts["inventions"] == 1 else "inventions"}</span></div>'
             f'<div class="stat"><b>{counts["cards"]}</b><span>summary cards</span></div></div>')
 
     snap = ""
@@ -1035,30 +1111,88 @@ def build_material(mat):
     if mat.has("MIGRATION-NOTE.md"):
         mig = '<p class="more"><a href="migration-note.html">Migration note — what moved here, what stayed in the butt-lab archive →</a></p>'
 
+    # R2: priority-method slugs render as their real names, linked
     prio = mat.cfg.get("priority_methods") or []
-    prio_html = '<p class="prio"><b>Priority methods:</b> ' + ", ".join(f"<code>{esc(str(p))}</code>" for p in prio) + "</p>" if prio else ""
+    if prio:
+        named = []
+        for p in prio:
+            slug = str(p)
+            page = mat.pages.get(f"methods/{slug}.md")
+            name = slug
+            mp = os.path.join(A, "methods", slug + ".md")
+            if os.path.exists(mp):
+                meta_m, _ = parse_meta_block(read(mp))
+                mid = str(meta_m.get("id") or slug[:4])
+                nm = str(meta_m.get("name") or "")
+                name = f"{mid} — {nm}" if nm else slug
+            href = url_for(base + "/index.html", page) if page else None
+            named.append(f'<a href="{href}"><code>{esc(name)}</code></a>' if href else f"<code>{esc(name)}</code>")
+        prio_html = '<p class="prio"><b>Priority methods:</b> ' + ", ".join(named) + "</p>"
+    else:
+        prio_html = ""
 
+    # R13: two audience routes above "Start here", 5 links each with a payoff
+    def rcard(title, items, payoff):
+        lis = "".join(f'<li><a href="{u}">{esc(t)}</a>' + (f" — {esc(d)}" if d else "") + "</li>"
+                      for u, t, d in items[:5])
+        return f'<div class="rcard"><h3>{esc(title)}</h3><ol>{lis}</ol><p class="payoff">{esc(payoff)}</p></div>'
+    r1, r2 = [], []
+    if mat.has("problem.md"):
+        r1.append(("problem.html", "The problem in five paragraphs", "what a butt is made of and why the scale matters"))
+    if mat.has("reports/final/batch-01-synthesis.md"):
+        r1.append(("reports/batch-01-synthesis.html", "What the desk study established", "the plain-language lead at the top of the final report"))
+    if ranking_md:
+        r1.append(("ranking.html#how-to-read-this-ranking", "Why the top routes all hit the same wall", "the section called “How to read this ranking”"))
+    if mat.has("GLOSSARY.md"):
+        r1.append(("glossary.html#the-seven-method-families", "The seven method families", "one plain line each"))
+    if ranking_md:
+        r1.append(("ranking.html", "The full verdict", "all 36 items, scored and justified"))
+    if ranking_md:
+        r2.append(("ranking.html#test-first-for-the-team", "The test-first list", "ordered by information value"))
+    for slug, label in (("M-08-rmit-brick", "M-08 — fired-clay bricks: the only published metals-gate pass"),
+                        ("M-03-unb-alkaline-pulping", "M-03 — alkaline pulping: next route by total score"),
+                        ("M-02-defenzo-solvent", "M-02 — solvent recovery: next by total score")):
+        if mat.pages.get(f"methods/{slug}.md"):
+            r2.append((f"methods/{slug}.html", label, ""))
+    if mat.has("charter.md"):
+        r2.append(("charter.html", "The charter", "the rules and stop-conditions the work must obey"))
+    routes = ""
+    if r1 and r2:
+        routes = ('<section class="panel" id="reading-routes"><h2>Where should I start?</h2><div class="rgrid">'
+                  + rcard("I'm curious — 10 minutes", r1,
+                          "You'll finish knowing what a butt contains, why trillions per year matter, what this desk study found, and why every easy-sounding route stops at the metals gate.")
+                  + rcard("I'm a student team — this week", r2,
+                          "You'll finish with an ordered measurement list, three executable plans with labeled gap-fills, and the stop-conditions the work must respect.")
+                  + "</div></section>")
+
+    # R2: reader-relevant status strip first; the project-process record
+    # (version/phase/updated tiles, inflight text, phase strip, migration
+    # note) moves into a collapsed disclosure BELOW the summary content.
     dash_body = f"""{banner}
+<div class="readstatus"><span><b>Last reviewed</b> {esc(last_reviewed)}</span><span><b>Review status</b> {esc(mat.status_line)}</span></div>
+{routes}
+<div class="panel"><h2>Start here</h2><div class="jgrid">{jcards}</div></div>
+{stat}
+{snap}
+{tprev}
+<details class="metadisc dashdisc"><summary>Project record &amp; document metadata</summary>
 <div class="idcard">
-  <div class="idrow"><span>Version</span><b>{esc(str(version))}</b></div>
+  <div class="idrow"><span>Site version</span><b>{esc(str(version))}</b></div>
   <div class="idrow"><span>Phase</span><b>{esc(str(hdr.get('phase', '')))}</b></div>
   <div class="idrow"><span>Updated</span><b>{esc(str(hdr.get('updated', '')))}</b></div>
   <div class="idrow"><span>Status</span><b>{esc(str(mat.cfg.get('status', 'active')))}</b></div>
 </div>
 {prio_html}
-<div class="panel"><h2>Start here</h2><div class="jgrid">{jcards}</div></div>
-{stat}
-{snap}
-{tprev}
 <section class="panel"><h2>Where the project stands</h2><p>{esc(inflight)}</p>{pstrip}</section>
-{mig}"""
-    SEARCH.append({"u": f"{base}/index.html", "t": f"{mat.name} — material dashboard", "s": "", "x": strip_tags(dash_body)[:1200]})
+{mig}
+</details>"""
+    section_index(f"{base}/index.html", f"{mat.name} — material dashboard", "", dash_body)
     pages.append((f"{base}/index.html", {"title": f"{mat.name} — material dashboard", "kicker": "Material", "body": dash_body}))
 
     # ================= ranking =================
     if ranking_md:
         pages.append(article(f"{base}/ranking.html", mat, "ranking.md",
-                             title="Ranking — six factors, 36 items", kicker="Phase 5 output", sub="ranking"))
+                             title="Ranking — six factors, 36 items", kicker="The verdict", sub="ranking"))
 
     # ================= registry =================
     if reg_entries:
@@ -1077,7 +1211,7 @@ def build_material(mat):
             pat = e.get("patents")
             pat_html = '<div class="pats">' + "".join(f"<code>{esc(str(x))}</code>" for x in pat) + "</div>" if pat else ""
             cards.append(f'<article class="regcard"><header><h3><code>{esc(str(e.get("id","")))}</code> {esc(str(e.get("name","")))}</h3>{badge(e.get("status"))}</header>{pat_html}<div class="specsheet">{"".join(rows)}</div></article>')
-        pages.append((f"{base}/registry.html", {"title": "Method registry", "kicker": "Phase 2", "body":
+        pages.append((f"{base}/registry.html", {"title": "Method registry", "kicker": "Reference", "body":
             f'<p class="lede">{len(reg_entries)} registered methods — one append-only entry per known method (patented, published, hypothesized, failed). Canonical machine-readable file: <a href="{yhref}">registry/methods.yaml</a>.</p>' + "".join(cards)}))
 
     # ================= methods =================
@@ -1095,14 +1229,16 @@ def build_material(mat):
             rk = f'<span class="rank">#{esc(rank)}</span>' if rank else ""
             cards.append(f'<a class="mcard" href="{url_for(base + "/methods/index.html", m["page"])}">{rk}<header><h3><code>{esc(str(m["id"]))}</code> {esc(str(m["name"]))}</h3>{badge(m["status"])}</header><span class="mfam">{esc(str(m["family"]))} · {esc(str(m["version"]))}</span></a>')
         cardspage = mat.pages.get("methods/_cards.md", f"{base}/methods/cards.html")
-        pages.append((f"{base}/methods/index.html", {"title": "Action plans", "kicker": "Phase 3", "body":
+        pages.append((f"{base}/methods/index.html", {"title": "Action plans", "kicker": "Reference", "body":
             f'<p class="lede">{len(mets)} priority methods with full action plans; everything else is a summary card in <a href="{url_for(base + "/methods/index.html", cardspage)}">_cards.md</a>. Registry order below; the ranking says which to test first.</p>' + "".join(cards)}))
         for i, m in enumerate(mets):
             prev = (mets[i - 1]["id"], url_for(m["page"], mets[i - 1]["page"])) if i else None
             nxt = (mets[i + 1]["id"], url_for(m["page"], mets[i + 1]["page"])) if i < len(mets) - 1 else None
-            pages.append(article(m["page"], mat, "methods/" + m["f"], title=f'{m["id"]} — {m["name"]}',
-                                 kicker="Action plan", pager=pager_html(prev, nxt), sub="methods"))
-        pages.append(article(cardspage, mat, "methods/_cards.md", title="Registry summary cards", kicker="Phase 3b", sub="methods"))
+            pg, d = article(m["page"], mat, "methods/" + m["f"], title=f'{m["id"]} — {m["name"]}',
+                            kicker="Action plan", pager=pager_html(prev, nxt), sub="methods")
+            d = add_safety_banner(d)  # R11: safety framing before the procedure
+            pages.append((pg, d))
+        pages.append(article(cardspage, mat, "methods/_cards.md", title="Registry summary cards", kicker="Reference", sub="methods"))
 
     # ================= inventions =================
     idir = os.path.join(A, "inventions")
@@ -1115,11 +1251,14 @@ def build_material(mat):
             href = url_for(base + "/inventions/index.html", mat.pages["inventions/" + f])
             hero = ' <span class="badge b-green">the invention</span>' if f.startswith("INV-") else ""
             cards.append(f'<a class="mcard" href="{href}"><header><h3>{esc(t)}</h3>{badge(meta.get("status"))}{hero}</header></a>')
-        pages.append((f"{base}/inventions/index.html", {"title": "Inventions", "kicker": "Phase 4", "body":
+        pages.append((f"{base}/inventions/index.html", {"title": "Inventions", "kicker": "Reference", "body":
             '<p class="lede">The AI\'s own method designs — built from the gathered knowledge, every assumption labeled, falsifiers attached. An invention is not a claim of novelty or patentability.</p>' + "".join(cards)}))
         for f in invs:
             t = h1_of(read(os.path.join(idir, f)), f[:-3])
-            pages.append(article(mat.pages["inventions/" + f], mat, "inventions/" + f, title=t, kicker="Invention", sub="inventions"))
+            pg, d = article(mat.pages["inventions/" + f], mat, "inventions/" + f, title=t, kicker="Invention", sub="inventions")
+            if f.startswith("INV-"):
+                d = add_safety_banner(d)  # R11: same banner as the action plans
+            pages.append((pg, d))
 
     # ================= reports =================
     rf = os.path.join(A, "reports", "final")
@@ -1155,7 +1294,7 @@ def build_material(mat):
                 head, rows = lines[0], lines[1:]
                 trs = "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>" for r in rows)
                 body = '<table class="tbl"><thead><tr>' + "".join(f"<th>{esc(c)}</th>" for c in head) + f"</tr></thead><tbody>{trs}</tbody></table>"
-                SEARCH.append({"u": pg, "t": t, "s": "research", "x": strip_tags(body)[:800]})
+                SEARCH.append({"u": pg, "t": t, "s": "research", "k": "data", "x": strip_tags(body)[:800]})
                 pages.append((pg, {"title": t, "kicker": "Research data", "body": body}))
             else:
                 pages.append(article(pg, mat, rel, kicker=kind, sub="research"))
@@ -1209,27 +1348,29 @@ def build_material(mat):
                      f'<input id="srcfilter" type="search" placeholder="Filter sources…" autocomplete="off">'
                      f'<div class="tblwrap"><table class="tbl" id="srctable"><thead><tr><th>Source</th><th>Title</th><th>Metadata</th><th>Figs</th><th>Size</th><th>AI text</th></tr></thead><tbody>{trs}</tbody></table></div>')
         idx_out = f"{base}/sources/index.html"
-        idx_out, idx_out_d = article(idx_out, mat, "sources/INDEX.md", title="Sources — the document shelf", kicker="Phase 1", sub="sources")
+        idx_out, idx_out_d = article(idx_out, mat, "sources/INDEX.md", title="Sources — the document shelf", kicker="Reference", sub="sources", kind="source")
         idx_out_d["body"] = srcs_grid + '<section class="panel"><h2>Canonical index (sources/INDEX.md)</h2>' + idx_out_d["body"] + "</section>"
         pages.append((idx_out, idx_out_d))
         if mat.has("sources/README.md"):
             pages.append(article(f"{base}/sources/readme.html", mat, "sources/README.md",
-                                 title="The two-reader rule (sources/README.md)", kicker="How the shelf works", sub="sources"))
+                                 title="The two-reader rule (sources/README.md)", kicker="How the shelf works", sub="sources", kind="source"))
         for r in srows:
             sid = r["id"]
             det = mat.pages.get(f"sources/{sid}/SOURCE.md")
             orig = f"{ARCHIVE_TREE}sources/{sid}/"
             if det:
-                d = article(det, mat, f"sources/{sid}/SOURCE.md", title=None, kicker="Source", sub="sources")[1]
+                d = article(det, mat, f"sources/{sid}/SOURCE.md", title=None, kicker="Source", sub="sources", kind="source")[1]
                 note = (f'<div class="callout">Full document in the butt-lab archive: <a href="{orig}" rel="noopener">sources/{esc(sid)}/ ↗</a> · '
                         f'<a href="{ARCHIVE_RAW}sources/{sid}/text.md" rel="noopener">text.md ↗</a></div>')
                 d["body"] = note + d["body"]
                 pages.append((det, d))
 
-    # ================= charter / glossary / state / log / migration =================
+    # ================= charter / glossary / problem / health / state / log / migration =================
     for rel, out, t, k in [("charter.md", "charter.html", "Research charter", "Rules"),
                            ("GLOSSARY.md", "glossary.html", "Glossary", "Vocabulary"),
-                           ("MIGRATION-NOTE.md", "migration-note.html", "Migration note", "Phase 6")]:
+                           ("problem.md", "problem.html", "The problem in five paragraphs", "The subject"),
+                           ("health.md", "health.html", "Health and exposure — what is known, what is not", "Health & exposure"),
+                           ("MIGRATION-NOTE.md", "migration-note.html", "Migration note", "History")]:
         if mat.has(rel):
             pages.append(article(f"{base}/{out}", mat, rel, title=t, kicker=k))
     if state_md:
@@ -1244,7 +1385,7 @@ def build_material(mat):
         html = mat.rewrite_links(html, "STATE.md", f"{base}/state.html")
         html = wrap_evidence(html)
         html = annotate_codes(html, mat, f"{base}/state.html")
-        SEARCH.append({"u": f"{base}/state.html", "t": "STATE.md — resume file", "s": "", "x": strip_tags(html)[:1500]})
+        section_index(f"{base}/state.html", "STATE.md — resume file", "", html)
         pages.append((f"{base}/state.html", {"title": "STATE.md", "doc_sub": state_sub, "kicker": "Resume file", "body": html, "toc": toc_html(toks)}))
     if mat.has("LOG.md"):
         pages.append(article(f"{base}/log.html", mat, "LOG.md", title="LOG.md — session log", kicker="Append-only record"))
@@ -1282,8 +1423,8 @@ $sidebar
 <article class="content">
   $h1block
   $docsub
-  $meta_html
   $body
+  $meta_html
   $pager
 </article>
 $toc
@@ -1310,11 +1451,16 @@ $toc
 </html>
 """)
 
-SECTIONS = [("index.html", "Overview"), ("ranking.html", "Ranking"), ("methods/index.html", "Action plans"),
-            ("methods/cards.html", "Summary cards"), ("registry.html", "Registry"), ("inventions/index.html", "Inventions"),
-            ("reports/index.html", "Final reports"), ("sources/index.html", "Sources"), ("research/index.html", "Research shelf"),
-            ("charter.html", "Charter"), ("glossary.html", "Glossary"), ("state.html", "State"), ("log.html", "Log"),
-            ("migration-note.html", "Migration note")]
+# R9: the sidebar splits into a reader path (first) and project internals —
+# on mobile this collapses behind a "Sections" control (site.js + CSS).
+READER_SECTIONS = [("index.html", "Overview"), ("problem.html", "The problem"),
+                   ("ranking.html", "Ranking"), ("methods/index.html", "Action plans"),
+                   ("glossary.html", "Glossary"), ("reports/index.html", "Final reports")]
+INTERNALS_SECTIONS = [("methods/cards.html", "Summary cards"), ("registry.html", "Registry"),
+                      ("inventions/index.html", "Inventions"), ("sources/index.html", "Sources"),
+                      ("research/index.html", "Research shelf"), ("charter.html", "Charter"),
+                      ("state.html", "State"), ("log.html", "Log"),
+                      ("migration-note.html", "Migration note")]
 
 
 def write_page(docpath, data, mat):
@@ -1338,13 +1484,19 @@ def write_page(docpath, data, mat):
         cb = '<nav class="crumbs" aria-label="Breadcrumb"><ol>' + "".join(items) + '</ol></nav>'
     all_paths = {p for p, _ in PAGES}
     if mat:
-        nav = []
-        for rel, label in SECTIONS:
-            pg = f"{mat.folder}/{rel}"
-            if pg in all_paths:
-                cls = ' class="on"' if docpath == pg else ""
-                nav.append(f'<a{cls} href="{url_for(docpath, pg)}">{label}</a>')
-        sidebar = f'<aside class="side" aria-label="Material sections"><h2>{esc(mat.name)}</h2><nav>{"".join(nav)}</nav></aside>'
+        def nav_links(rel_label_pairs):
+            out = []
+            for rel, label in rel_label_pairs:
+                pg = f"{mat.folder}/{rel}"
+                if pg in all_paths:
+                    cls = ' class="on"' if docpath == pg else ""
+                    out.append(f'<a{cls} href="{url_for(docpath, pg)}">{label}</a>')
+            return out
+        nav = ('<p class="sgroup">Reader path</p>' + "".join(nav_links(READER_SECTIONS)) +
+               '<p class="sgroup">Project internals</p>' + "".join(nav_links(INTERNALS_SECTIONS)))
+        sidebar = (f'<aside class="side" aria-label="Material sections"><h2>{esc(mat.name)}</h2>'
+                   f'<details class="secdisc" open><summary>Sections</summary>'
+                   f'<nav aria-label="Material sections">{nav}</nav></details></aside>')
     else:
         sidebar = ""
     mat_name = mat and docpath or None
@@ -1352,9 +1504,15 @@ def write_page(docpath, data, mat):
     if not data.get("notitle"):
         h1block = (f'<p class="kicker">{esc(data["kicker"])}</p>' if data.get("kicker") else "") + f"<h1>{esc(data['title'])}</h1>"
     # layout variant: 3 columns (side + content + toc rail), 2 columns, or a
-    # single centered column — never let the toc rail eat the content width
+    # single centered column — never let the toc rail eat the content width.
+    # R8: a page carrying a wide score table drops the toc rail entirely and
+    # widens the grid, so the table's NOTE column is never clipped by the rail.
     has_side = bool(sidebar)
     has_toc = bool(data.get("toc"))
+    wide_page = '<table class="tbl wide"' in data.get("body", "")
+    if wide_page and has_toc:
+        data["toc"] = ""
+        has_toc = False
     if has_side and has_toc:
         maincls = ""
     elif has_side:
@@ -1363,6 +1521,8 @@ def write_page(docpath, data, mat):
         maincls = "side-rail"
     else:
         maincls = "single"
+    if wide_page and maincls in ("no-toc", "single"):
+        maincls += " wide-main"
     titletag = esc(data["title"])
     if titletag == "Recycling Empire":
         titletag = "Recycling Empire"  # brand alone, never "Recycling Empire — Recycling Empire"
@@ -1377,24 +1537,37 @@ def write_page(docpath, data, mat):
 
 def build_home():
     cards = ""
+    subject_block = ""
     for m in MATS:
         c = getattr(m, "counts", {})
-        blurb = (f"{c.get('sources', '—')} sourced documents, {c.get('registry', '—')} registered methods, "
-                 f"{c.get('methods', '—')} action plans, {c.get('inventions', '—')} invented route(s)")
-        if m.slug == "cigarette-butts":
-            blurb += " — under the Gap-fill labeling system and the metals stop-condition (Cd/Pb/As/Hg)."
-        cards += (f'<a class="matcard" href="{m.folder}/index.html"><h3>{esc(m.name)}</h3><p>{esc(blurb)}</p>'
-                  f'<span class="mv">{esc(str(m.cfg.get("version", "")))}</span></a>')
+        inv = c.get("inventions", "—")
+        inv_word = "invented route" if str(inv) == "1" else "invented routes"
+        counts_line = (f"{c.get('sources', '—')} sourced documents · {c.get('registry', '—')} registered methods · "
+                       f"{c.get('methods', '—')} action plans · {inv} {inv_word}")
+        # R1: the material card leads with the subject, counts stay secondary
+        subj = str(m.cfg.get("standfirst") or "").strip()
+        blurb_html = f"<p>{inline_md(subj)}</p>" if subj else f"<p>{esc(counts_line)}</p>"
+        counts_html = f'<span class="mcounts">{esc(counts_line)}</span>' if subj else ""
+        cards += (f'<a class="matcard" href="{m.folder}/index.html"><h3>{esc(m.name)}</h3>{blurb_html}'
+                  f'{counts_html}<span class="mv">{esc(str(m.cfg.get("version", "")))}</span></a>')
+        # R1: a plain-language standfirst for the subject itself (with the
+        # evidence chips carried on its numbers, same claim-riding treatment)
+        sb = str(m.cfg.get("home_standfirst") or "").strip()
+        if sb and not subject_block:
+            subject_block = (f'<section class="subject"><h2 class="sr">The subject: {esc(m.name)}</h2>'
+                             f"{wrap_evidence(inline_md(sb))}"
+                             f'<p class="more"><a href="{m.folder}/index.html">Open the {esc(m.name)} knowledge base →</a></p></section>')
     hero = f"""<section class="hero">
 <h1>Waste materials, turned into <em>verifiable</em> knowledge bases.</h1>
 <p>Every material gets sources, method action plans, invented routes, and a six-factor ranking —
 built by an AI under strict labeling rules, reviewed by humans and other AIs, and written so a
 real team can test it in qualified labs.</p>
+{subject_block}
 <p class="cta"><a class="btn" href="#materials">Browse materials</a>
 <a class="btn ghost" href="playbook.html">Read the playbook</a></p>
 </section>
 <section id="materials"><h2 class="sr">Materials</h2><div class="mgrid">{cards}</div></section>"""
-    SEARCH.append({"u": "index.html", "t": "Recycling Empire — home", "s": "", "x": strip_tags(hero)[:600]})
+    SEARCH.append({"u": "index.html", "t": "Recycling Empire — home", "s": "", "k": "explanation", "x": strip_tags(hero)[:600]})
     write_page("index.html", {"title": "Recycling Empire", "kicker": "", "body": hero, "notitle": True}, None)
 
 

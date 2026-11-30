@@ -73,6 +73,13 @@
     legend.appendChild(chip);
   }
 
+  /* ---------- R9: on mobile the section nav starts collapsed ---------- */
+  if (window.matchMedia && window.matchMedia("(max-width: 860px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.secdisc"), function (d) {
+      d.removeAttribute("open");
+    });
+  }
+
   /* ---------- wide tables: pin the second (identity) column too ----------
      CSS pins column 1; JS measures column 1's real width and pins column 2
      beside it. Skipped on narrow screens where two pinned columns would
@@ -107,6 +114,35 @@
   var sel = -1;
   var current = [];
 
+  /* R7 step 1: reader vocabulary the corpus writes differently. Each query
+     term also scores its synonyms (discounted); short terms (<=3 chars, e.g.
+     "cd", "ca") match on word boundaries so they don't hit every word. */
+  var SYNONYMS = {
+    "cd": ["cadmium"], "cadmium": ["cd"],
+    "ca": ["cellulose acetate"],
+    "zwb": ["zero waste box"], "zero waste box": ["zwb"],
+    "butt": ["cigarette filter"], "butts": ["cigarette filters"],
+    "cigarette filter": ["butt"], "cigarette filters": ["butts"]
+  };
+  function rxTerm(term) { return term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function containsTerm(hay, term) {
+    if (!hay) return false;
+    if (term.length <= 3) return new RegExp("(^|[^a-z0-9])" + rxTerm(term) + "([^a-z0-9]|$)").test(hay);
+    return hay.indexOf(term) !== -1;
+  }
+  /* R7: reader-style queries carry noise words ("how do I recycle butts")
+     that would otherwise match shelf-record titles; they are skipped unless
+     the query is made of nothing else. */
+  var STOP = { "how":1,"do":1,"does":1,"did":1,"i":1,"what":1,"when":1,"where":1,"why":1,"is":1,
+               "are":1,"was":1,"were":1,"the":1,"a":1,"an":1,"to":1,"of":1,"in":1,"on":1,"for":1,
+               "and":1,"or":1,"can":1,"could":1,"should":1,"would":1,"my":1,"me":1,"you":1,"it":1,
+               "this":1,"that":1,"with":1 };
+  function queryTerms(q) {
+    var all = q.toLowerCase().split(/\s+/).filter(Boolean);
+    var kept = all.filter(function (t) { return !STOP[t]; });
+    return kept.length ? kept : all;
+  }
+
   function loadIndex() {
     if (INDEX) return Promise.resolve(INDEX);
     return fetch(ROOT + "assets/search-index.json")
@@ -116,27 +152,46 @@
   }
 
   function score(entry, q) {
-    var t = entry.t.toLowerCase(), s = entry.s || "", x = (entry.x || "").toLowerCase();
+    var t = (entry.t || "").toLowerCase(), s = (entry.s || "").toLowerCase(), x = (entry.x || "").toLowerCase();
     var sc = 0;
     if (t === q) sc += 60;
-    if (t.indexOf(q) === 0) sc += 40;
-    if (t.indexOf(q) !== -1) sc += 24;
-    if (s.indexOf(q) !== -1) sc += 8;
-    if (x.indexOf(q) !== -1) sc += 6;
+    if (containsTerm(t, q)) { if (t.indexOf(q) === 0) sc += 40; else sc += 24; }
+    if (containsTerm(s, q)) sc += 8;
+    if (containsTerm(x, q)) sc += 6;
     return sc;
   }
 
   function search(q) {
     if (!q) { results.innerHTML = ""; return; }
-    var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    var terms = queryTerms(q);
     var hits = [];
     for (var i = 0; i < INDEX.length; i++) {
       var total = 0;
-      for (var j = 0; j < terms.length; j++) total += score(INDEX[i], terms[j]);
-      if (total > 0) hits.push({ e: INDEX[i], sc: total });
+      for (var j = 0; j < terms.length; j++) {
+        total += score(INDEX[i], terms[j]);
+        var syn = SYNONYMS[terms[j]];
+        if (syn) {
+          for (var n = 0; n < syn.length; n++) total += 0.7 * score(INDEX[i], syn[n]);
+        }
+      }
+      if (total > 0) {
+        /* R7 step 1: explanation pages outrank shelf/source records */
+        if (INDEX[i].k === "source") total *= 0.55;
+        else if (INDEX[i].k === "data") total *= 0.8;
+        hits.push({ e: INDEX[i], sc: total });
+      }
     }
     hits.sort(function (a, b) { return b.sc - a.sc; });
-    current = hits.slice(0, 12);
+    /* R7 step 2: section entries share their page's title — keep the best
+       hit per page so one page cannot flood the list */
+    var seen = {}, top = [];
+    for (var k = 0; k < hits.length && top.length < 10; k++) {
+      var base = hits[k].e.u.split("#")[0];
+      if (seen[base]) continue;
+      seen[base] = 1;
+      top.push(hits[k]);
+    }
+    current = top;
     sel = -1;
     results.innerHTML = current.map(function (h, k) {
       var url = ROOT + h.e.u.replace(/^\.\//, "");
