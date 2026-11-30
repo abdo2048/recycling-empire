@@ -43,7 +43,7 @@
 <li>1 document added 2026-11-26 (session 8): <code>belmont-2026-city-news</code> — the operator-saved City News index of belmont.gov, shelved as the negative-result record that closes the <a class="cref" href="../methods/M-06-terracycle-trade-secret.html" data-tip="M-06 — TerraCycle cigarette waste route (trade-secret process) · action plan — click to open">M-06</a> Belmont CA re-verify task (no cigarette content on the page; AI-extracted text; its SOURCE.md carries the verification trail).</li>
 <li>1 document has no <code>text.md</code> on purpose: <code>inpi-bopi-2018-46</code> is a 283-page French patent gazette with 40 blank pages. It is kept as a PDF for completeness and is not worth converting.</li>
 </ul>
-<p>So: 81 documents, 80 with text, 1 PDF-only (session 7: +16 documents, all with raw AI-extracted text; session 8: +1 negative-result capture).</p>
+<p>Session 7 ended at 81 documents; the corpus has grown since — <strong>125 documents as of 2026-11-30 (session 21)</strong>. INDEX.md is always the authoritative count; the per-session growth notes below are historical.</p>
 <h2 id="what-this-folder-is-not">What this folder is not</h2>
 <ul>
 <li><strong>Not a licence statement.</strong> The documents were collected for one research team's internal use. Being in this folder does not make a document redistributable. The site serves this folder to that team on the operator's instruction; whether a document may later be published more widely is a separate question that has not been decided here.</li>
@@ -51,7 +51,7 @@
 <li><strong>Not a place to add new research notes.</strong> Interpretation belongs in <code>methods/</code>, <code>reports/</code> or the material's own folders.</li>
 </ul>
 <h2 id="how-the-site-uses-this-folder">How the site uses this folder</h2>
-<p>The reader site scans this folder at build time and publishes every <code>document.pdf</code> at <code>/documents/&lt;id&gt;.pdf</code>. The page <code>/documents/</code> lists the corpus with sizes and download links. Web-save rows (<code>document.html</code>) are listed in INDEX.md and served from the repository directly.</p>
+<p>The reader site does NOT host the binaries. Originals live in this repository (<code>sources/&lt;slug&gt;/document.pdf</code>, or <code>document.html</code> for web saves) and every source page on the site links to the repository path; INDEX.md carries the per-row sizes and links. (Round-1 F11 correction: the earlier <code>/documents/&lt;id&gt;.pdf</code> route claim was false in production and has been removed.)</p>
 <p>The source records in <code>publication/</code> use bibliographic ids (<code>marinello-2020-review</code>), which do not always match the shelf id (<code>marinello-2019-review</code>). <code>links.json</code> is the hand-checked table that pairs them. A record with an entry there gets View PDF / Download PDF buttons on its page. Nothing is inferred from similarity; only listed pairs are linked.</p>
 <h2 id="adding-a-document">Adding a document</h2>
 <ol>
