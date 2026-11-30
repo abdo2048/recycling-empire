@@ -29,7 +29,7 @@ Never treat `text.md` as the document. If they disagree, the original wins. Figu
 - 1 document added 2026-11-26 (session 8): `belmont-2026-city-news` — the operator-saved City News index of belmont.gov, shelved as the negative-result record that closes the M-06 Belmont CA re-verify task (no cigarette content on the page; AI-extracted text; its SOURCE.md carries the verification trail).
 - 1 document has no `text.md` on purpose: `inpi-bopi-2018-46` is a 283-page French patent gazette with 40 blank pages. It is kept as a PDF for completeness and is not worth converting.
 
-So: 81 documents, 80 with text, 1 PDF-only (session 7: +16 documents, all with raw AI-extracted text; session 8: +1 negative-result capture).
+Session 7 ended at 81 documents; the corpus has grown since — **125 documents as of 2026-11-30 (session 21)**. INDEX.md is always the authoritative count; the per-session growth notes below are historical.
 
 ## What this folder is not
 
@@ -39,7 +39,7 @@ So: 81 documents, 80 with text, 1 PDF-only (session 7: +16 documents, all with r
 
 ## How the site uses this folder
 
-The reader site scans this folder at build time and publishes every `document.pdf` at `/documents/<id>.pdf`. The page `/documents/` lists the corpus with sizes and download links. Web-save rows (`document.html`) are listed in INDEX.md and served from the repository directly.
+The reader site does NOT host the binaries. Originals live in this repository (`sources/<slug>/document.pdf`, or `document.html` for web saves) and every source page on the site links to the repository path; INDEX.md carries the per-row sizes and links. (Round-1 F11 correction: the earlier `/documents/<id>.pdf` route claim was false in production and has been removed.)
 
 The source records in `publication/` use bibliographic ids (`marinello-2020-review`), which do not always match the shelf id (`marinello-2019-review`). `links.json` is the hand-checked table that pairs them. A record with an entry there gets View PDF / Download PDF buttons on its page. Nothing is inferred from similarity; only listed pairs are linked.
 

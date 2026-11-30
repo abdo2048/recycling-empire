@@ -494,7 +494,7 @@ def citation_map(body_md, meta_sources, mat):
                 continue
             n, rest = int(mm.group(1)), mm.group(2)
             sid = None
-            sm = re.search(r"`sources/([a-z0-9\-]+)/`", rest)
+            sm = re.search(r"`sources/([a-z0-9\-]+)(?:/[^`]*)?`", rest)
             if sm:
                 sid = sm.group(1)
             else:

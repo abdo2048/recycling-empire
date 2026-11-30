@@ -1,6 +1,6 @@
 # Source documents
 
-120 documents, one folder each. Humans read the original (`document.pdf`, or `document.html` for web saves); AI readers use `text.md`. See [README.md](README.md) for the rule. PDFs are downloadable at `/documents/<id>.pdf`; `links.json` maps bibliographic source ids onto these shelf ids.
+125 documents, one folder each. Humans read the original (`document.pdf`, or `document.html` for web saves); AI readers use `text.md`. See [README.md](README.md) for the rule. Originals live in this repository (`sources/<slug>/document.pdf` or `document.html`); `links.json` maps bibliographic source ids onto these shelf ids. (Round-1 F11: the `/documents/<id>.pdf` claim was false in production and has been removed.)
 
 | id | original | ai text | figures |
 | --- | --- | --- | --- |
@@ -37,6 +37,10 @@
 | `jin-2019-iop` | [825 KB](<jin-2019-iop/document.pdf>) | [text.md](<jin-2019-iop/text.md>) | 15 |
 | `kab-2024-clpp-grants` | [344 KB](<kab-2024-clpp-grants/document.html>) | [text.md](<kab-2024-clpp-grants/text.md>) | — |
 | `kab-2026-national-litter-study` | [6.7 MB](<kab-2026-national-litter-study/document.pdf>) | [text.md](<kab-2026-national-litter-study/text.md>) | 17 |
+| `kab-clpr-grant-guidelines-2025` | [on Wayback](<https://web.archive.org/web/20250310212626/https://kab.org/wp-content/uploads/2025/01/2025-CLPR_Final-Grant-Guidelines_1.25.pdf>) | — | — |
+| `kab-clpr-grant-guidelines-2026` | [on Wayback](<https://web.archive.org/web/20260209080708/https://kab.org/wp-content/uploads/2026/02/2026-CLPR_FINAL_Grant-Guidelines_1.2026.pdf>) | — | — |
+| `kab-grand-teton-pilot-2026` | [live URL](<https://kab.org/keep-america-beautiful-recycling-pilot-shows-strong-results-at-grand-teton-national-park/>) | — | — |
+| `kab-greensboro-2025-interim-gallery` | [on Wayback](<https://web.archive.org/web/20260210225855/https://kab.org/wp-content/uploads/2025/12/>) | — | — |
 | `kab-recyclable-items-guide` | [8.4 MB](<kab-recyclable-items-guide/document.html>) | [text.md](<kab-recyclable-items-guide/text.md>) | — |
 | `keenat-2025-cdp-notice` | [145 KB](<keenat-2025-cdp-notice/document.pdf>) | [text.md](<keenat-2025-cdp-notice/text.md>) | 11 |
 | `keenat-2026-guide` | [8.5 MB](<keenat-2026-guide/document.pdf>) | [text.md](<keenat-2026-guide/text.md>) | 16 |
@@ -86,6 +90,17 @@
 | `terracycle-brigade-captures-2016-2017` | [2 captures, 5.1 MB](<terracycle-brigade-captures-2016-2017/>) | [text.md](<terracycle-brigade-captures-2016-2017/text.md>) | — |
 | `terracycle-brigade-faq-captures` | [26 KB](<terracycle-brigade-faq-captures/document.html>) | [text.md](<terracycle-brigade-faq-captures/text.md>) | — |
 | `terracycle-businesses-flyer-2015` | [425 KB](<terracycle-businesses-flyer-2015/document.pdf>) | [text.md](<terracycle-businesses-flyer-2015/text.md>) | — |
+| `terracycle-ca-accepted-waste-v5` | [641 KB](<terracycle-ca-accepted-waste-v5/document.pdf>) | [text.md](<terracycle-ca-accepted-waste-v5/text.md>) | — |
+| `terracycle-ca-brigade-2016` | [1.4 MB](<terracycle-ca-brigade-2016/document.html>) | [text.md](<terracycle-ca-brigade-2016/text.md>) | — |
+| `terracycle-ca-brigade-2017-fr` | [1.6 MB](<terracycle-ca-brigade-2017-fr/document.html>) | [text.md](<terracycle-ca-brigade-2017-fr/text.md>) | — |
+| `terracycle-ca-brigade-faqs-2012` | [318 KB](<terracycle-ca-brigade-faqs-2012/document.html>) | [text.md](<terracycle-ca-brigade-faqs-2012/text.md>) | — |
+| `terracycle-ca-brigade-faqs-2012-fr` | [322 KB](<terracycle-ca-brigade-faqs-2012-fr/document.html>) | [text.md](<terracycle-ca-brigade-faqs-2012-fr/text.md>) | — |
+| `terracycle-ca-brigade-faqs-2017` | [1.5 MB](<terracycle-ca-brigade-faqs-2017/document.html>) | [text.md](<terracycle-ca-brigade-faqs-2017/text.md>) | — |
+| `terracycle-ca-businesses-poster` | [375 KB](<terracycle-ca-businesses-poster/document.pdf>) | [text.md](<terracycle-ca-businesses-poster/text.md>) | — |
+| `terracycle-ca-how-butts-recycled-v3` | [1.2 MB](<terracycle-ca-how-butts-recycled-v3/document.pdf>) | [text.md](<terracycle-ca-how-butts-recycled-v3/text.md>) | — |
+| `terracycle-ca-municipalities-poster` | [471 KB](<terracycle-ca-municipalities-poster/document.pdf>) | [text.md](<terracycle-ca-municipalities-poster/text.md>) | — |
+| `terracycle-ca-program-instructions-2024` | [30.5 MB](<terracycle-ca-program-instructions-2024/document.pdf>) | [text.md](<terracycle-ca-program-instructions-2024/text.md>) | — |
+| `terracycle-ca-unsmoke-2024` | [3.5 MB](<terracycle-ca-unsmoke-2024/document.html>) | [text.md](<terracycle-ca-unsmoke-2024/text.md>) | — |
 | `terracycle-case-studies-2023` | [5.9 MB](<terracycle-case-studies-2023/document.pdf>) | [text.md](<terracycle-case-studies-2023/text.md>) | 30 |
 | `terracycle-cigwaste-factsheet` | [474 KB](<terracycle-cigwaste-factsheet/document.pdf>) | [text.md](<terracycle-cigwaste-factsheet/text.md>) | 2 |
 | `terracycle-cigwaste-free-program` | [7.6 MB](<terracycle-cigwaste-free-program/document.html>) | [text.md](<terracycle-cigwaste-free-program/text.md>) | — |
@@ -108,20 +123,10 @@
 | `terracycle-unsmoke-canada-2026` | [119 KB](<terracycle-unsmoke-canada-2026/document.html>) | [text.md](<terracycle-unsmoke-canada-2026/text.md>) | — |
 | `torkashvand-2019-review` | [733 KB](<torkashvand-2019-review/document.pdf>) | [text.md](<torkashvand-2019-review/text.md>) | 3 |
 | `torkashvand-2021-leachate` | — (abstract-verified; see SOURCE.md) | — | — |
-| `terracycle-ca-accepted-waste-v5` | [641 KB](<terracycle-ca-accepted-waste-v5/document.pdf>) | [text.md](<terracycle-ca-accepted-waste-v5/text.md>) | — |
-| `terracycle-ca-brigade-2016` | [1.4 MB](<terracycle-ca-brigade-2016/document.html>) | [text.md](<terracycle-ca-brigade-2016/text.md>) | — |
-| `terracycle-ca-brigade-2017-fr` | [1.6 MB](<terracycle-ca-brigade-2017-fr/document.html>) | [text.md](<terracycle-ca-brigade-2017-fr/text.md>) | — |
-| `terracycle-ca-brigade-faqs-2012` | [318 KB](<terracycle-ca-brigade-faqs-2012/document.html>) | [text.md](<terracycle-ca-brigade-faqs-2012/text.md>) | — |
-| `terracycle-ca-brigade-faqs-2012-fr` | [322 KB](<terracycle-ca-brigade-faqs-2012-fr/document.html>) | [text.md](<terracycle-ca-brigade-faqs-2012-fr/text.md>) | — |
-| `terracycle-ca-brigade-faqs-2017` | [1.5 MB](<terracycle-ca-brigade-faqs-2017/document.html>) | [text.md](<terracycle-ca-brigade-faqs-2017/text.md>) | — |
-| `terracycle-ca-businesses-poster` | [375 KB](<terracycle-ca-businesses-poster/document.pdf>) | [text.md](<terracycle-ca-businesses-poster/text.md>) | — |
-| `terracycle-ca-how-butts-recycled-v3` | [1.2 MB](<terracycle-ca-how-butts-recycled-v3/document.pdf>) | [text.md](<terracycle-ca-how-butts-recycled-v3/text.md>) | — |
-| `terracycle-ca-municipalities-poster` | [471 KB](<terracycle-ca-municipalities-poster/document.pdf>) | [text.md](<terracycle-ca-municipalities-poster/text.md>) | — |
-| `terracycle-ca-program-instructions-2024` | [30.5 MB](<terracycle-ca-program-instructions-2024/document.pdf>) | [text.md](<terracycle-ca-program-instructions-2024/text.md>) | — |
-| `terracycle-ca-unsmoke-2024` | [3.5 MB](<terracycle-ca-unsmoke-2024/document.html>) | [text.md](<terracycle-ca-unsmoke-2024/text.md>) | — |
 | `toxicants-released-tobacco-waste` | [2.3 MB](<toxicants-released-tobacco-waste/document.pdf>) | [text.md](<toxicants-released-tobacco-waste/text.md>) | 7 |
 | `trentonian-2012-zakes-gamma` | [48 KB](<trentonian-2012-zakes-gamma/document.html>) | [text.md](<trentonian-2012-zakes-gamma/text.md>) | — |
 | `us-costs-simulation-2020` | [1.3 MB](<us-costs-simulation-2020/document.pdf>) | [text.md](<us-costs-simulation-2020/text.md>) | 5 |
+| `wastedive-2012-ap-butt-stream` | [archived copy](<https://web.archive.org/web/20261130140037/https://www.wastedive.com/news/tobacco-company-encourages-cigarette-butt-recycling/72886/>) | — | — |
 | `yousef-2023-jaap` | [5.6 MB](<yousef-2023-jaap/document.pdf>) | [text.md](<yousef-2023-jaap/text.md>) | 10 |
 | `zheng-2025-healthcare-microplastics` | [11.8 MB](<zheng-2025-healthcare-microplastics/document.pdf>) | [text.md](<zheng-2025-healthcare-microplastics/text.md>) | 15 |
 
@@ -140,3 +145,5 @@ _Session 17 (2026-11-29): +15 rows — the TerraCycle S3 key-mining haul (staged
 _Session 18 (2026-11-29): +20 rows — round-1 desk hunt returned + arbitrated; CA-locale TerraCycle set + metals-literature haul ingested. (a) CA set: 5 ca-locale resource keys discovered in the 2024 UNSMOKE en-CA capture's download dropdown and fetched LIVE (accepted-waste v5 14251 / program instructions 17132 / how-butts-recycled v3 17131 / municipalities 17032 + businesses 17033 posters — CA twins of the US current set) + 6 operator Wayback captures of terracycle.ca/.com-en-CA pages (brigade 2016, FAQs 2012 en+fr, brigade 2017 fr, FAQs 2017, UNSMOKE 2024). (b) Literature: 8 metals/mass papers — Dobaradaran 2017 (Cd/As) + 2018 (Hg/Pb), Moerman & Potts 2011 (leaching, OA full text), Roselli 2021 (Hg in smoked filters, OA PDF), Santos-Echeandía 2021 (smoked-vs-virgin enrichment), Torkashvand 2021 (landfill leachate), Green 2014 + Qamar 2020 (per-butt masses) — all verified before shelving; abstract-verified rows carry no original by design. (c) Operator find: Friuli 2025 Waste Management (Lamanna group), acetic-acid CA recovery. 13 rows' originals landed the same day via the Git Data API (butt-lab commit bd3b451); stop-condition unchanged — literature values are litter-matrix anchors, not PE-inventory substitutes. Count 97 -> 117._
 
 _Session 19 (2026-11-30): +3 rows — UK set from the operator's terracycle.co.uk CDX sweep (10 rows; 6x 200; rows 20151001000900 / 20160109121513 / 20160110132122 unsaved). UK brigade FAQs 2016-01-10 (accepted waste incl. ash + foil + plastic packaging, paper boxes excluded; NO charity points — the UK brigade's dedicated FAQ; JTI sponsor; Preston warehouse; pellets copy — v1-era wording; 20 kg max; 18+; UK counter 89 / 911 / 40,150 — fourth national counter series), Cigarette Waste ZWB (paid £70.15 / £106.54 / £158.86 — first ZWB pricing on the shelf; two-track UK model), Electronic Cigarettes ZWB (first e-cig stream document, paid £85.33 / £146.38, no captures after 2017-05). The operator's extra find (Tassimo Hub & Spoke admin guide, 2019 tools-and-resources, coffee stream) reviewed and REJECTED — no cigarette content; operator-logistics facts (£89 per ~150 kg pallet = ~8,875 pieces, Waste Transfer Note/Environment Agency compliance, hub siting rules) recorded in LOG/STATE for INV-01. ZWB accepted-waste tabs are JS-rendered — absent from the static captures (parameter_not_located). Count 117 -> 120._
+
+_Session 21 (2026-11-30): +5 rows — Wayback-return candidates + shelf repairs at the round-1 merge: `kab-clpr-grant-guidelines-2025` + `-2026` (reporting requirement "Weight of cigarette butts collected and recycled" — the structural reason grantee weights never surface publicly; Arena CDX return S1), `kab-greensboro-2025-interim-gallery` (25 grantee-report images reviewed — no weight figures), `kab-grand-teton-pilot-2026` (reviewer live-read 2026-11-30; 3,400 lb multi-stream, candidate-correction grade), `wastedive-2012-ap-butt-stream` (archived AP "~135 million pounds annually" anchor for the M-06 denominator, F3). `kurmus-2020-toxicity-valorisation` annotated as a MIS-DOWNLOAD (content = Shah 2023 Heliyon, doi 10.1016/j.heliyon.2023.e16642; the real Kurmus 2020 text is inside `kurmus-thesis-fired-clay-bricks`) + SOURCE.md added — F13. 10 load-bearing primaries gained SOURCE.md pages (F12 phase 1: fr3066128a1-granted, br0305004b1, teixeira-cellulose-pulp, fr3110470a1, tchaomegot ×3, kurmus-thesis-fired-clay-bricks, ineris-2018-megots, montalbo-lca-disposal-routes); ~40 long-tail rows remain index-only (phase 2 pending). Merge map: accepted.md R1-G._

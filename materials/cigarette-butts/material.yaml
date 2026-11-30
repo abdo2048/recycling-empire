@@ -3,7 +3,7 @@ name: "Cigarette butts"
 slug: cigarette-butts
 created: "2026-11-22"
 status: active
-version: v0.8.1
+version: v0.9.0  # round-1 merge (session 21, 2026-11-30); was v0.8.1 (review F15c)
 site_url: "https://abdo2048.github.io/recycling-empire/"  # live (GitHub Pages, main branch, /docs folder)
 priority_methods: [M-01-mego-wash, M-02-defenzo-solvent, M-03-unb-alkaline-pulping, M-04-keenat-dry-thermal, M-05-tchaomegot-sc-co2, M-06-terracycle-trade-secret, M-07-pyrolysis-triacetin, M-08-rmit-brick]
 custom_ranking_factors: []  # the six standard factors are used as-is (see ranking.md)

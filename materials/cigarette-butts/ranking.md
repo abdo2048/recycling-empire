@@ -13,7 +13,7 @@ scoring: 1-5 per factor, 5 = favorable; every score carries a one-line justifica
 
 - **Table A — the nine route-level candidates:** the eight full action plans (M-01..M-08) plus the Phase 4 invention INV-01.
 - **Table B — the five scientist-inventor batch-02 proposals:** scored for comparison only — they are enablement components, not complete routes.
-- **Table C — all 22 registry summary cards.**
+- **Table C — the 22 registry summary cards scored at the session-9 basis (the registry now holds 30 entries; the 8 later cards are unscored — review F15c).**
 - **Not scored separately:** the H1/H2/H3 of `inventions/candidate-hypotheses-01.md` — INV-01 explicitly inherited them (`prior_project_hypotheses_inherited` in its metadata), and scoring them twice would double-count.
 
 **Two gates bind every product-facing score before any factor is read:**
@@ -101,7 +101,7 @@ Each bullet is the one-line justification for that factor's score.
 - Cost & equipment 1: nothing to buy or build — the process core is a trade secret (zero patents, zero filing mentions; withheld by design), all reprocessing contracted out; replication is impossible from public data.
 - Small-scale feasibility 1: no process numbers exist at any scale; the only documented scale is the operator's own logistics.
 - Safety 2: outputs are nicotine-bearing by the operator's own end-use restriction; compost stream hazardous; gamma parameters withheld — no assumed safety.
-- Evidence strength 3: the registry's best-documented LOGISTICS record (press corpus, Bloomberg 2022 read in full, the 2013 PE INTERNATIONAL toxicity deck, a 14-point growth curve, computed ~0.016% capture rate) wrapped around a black-box process — scored for process replicability, hence mid.
+- Evidence strength 3: the registry's best-documented LOGISTICS record (press corpus, Bloomberg 2022 read in full, the 2013 PE INTERNATIONAL toxicity deck, a 14-point growth curve, computed ≥0.019% capture rate) wrapped around a black-box process — scored for process replicability, hence mid.
 - Product usefulness 2: industrial plastic products are real but downcycled (playground/outdoor furniture per Szaky), nicotine-bearing, no public specs; its own LCA names transport + packaging the dominant burden — the route's lesson is that collection binds.
 - Legal status 5: zero patents (USPTO assignee search, v0.4-verified); trade secret; no blocking claims.
 
