@@ -11,8 +11,36 @@ sources: [br0305004b1, teixeira-cellulose-pulp, teixeira-2016-thesis]
 ```
 (Keep the block above as the file's metadata; the site builder reads it.)
 
+The most completely published route here: a Brazilian university cooked whole, unsorted
+cigarette butts in dilute caustic soda, turned them into paper pulp, and licensed the process
+to a company whose pilot plant has sold the pulp to a cardboard factory since 2016. It does
+not close the safety loop: the pulp's metals have never been measured, and the dark cooking
+liquor is intensely nicotine-laden waste.
+
 ## 0. Summary card
-Universidade de Brasilia's patented, peer-reviewed route: whole collected butts (filter + paper + tobacco + ash, no pre-sorting) are cooked in dilute NaOH at boiling temperature for 3 h. The alkali hydrolyzes cellulose acetate into cellulose (deacetylation), dissolves ash and smoke residues, liberates tobacco cellulose from lignin, and disaggregates paper; after filtering, the solid is cellulose pulp usable pure or blended in recycled paper, and the liquid is a "dark liquor" with extreme nicotine content that the authors manage by acid-precipitating lignin and reusing the clarified effluent in later cooks. The process was licensed to Poiato Recicla (Sao Paulo), whose pilot plant started March 2016 and sells pulp to a cardboard factory (company operation per the paper). Priority because it is the only peer-reviewed route that handles UNSORTED whole butts at pilot scale with published paper-quality results, its chemicals are commodity NaOH/HCl, and the Brazilian patent has expired by either term interpretation (computed) — free to use. [S1][S2]
+**What it does.** A Brazilian university's patented, peer-reviewed route cooks whole collected
+butts — filter, paper, tobacco and ash together, no pre-sorting — in dilute NaOH at boiling
+temperature for 3 h, and turns them into cellulose pulp usable pure or blended into recycled
+paper.
+
+**How it works, step by step.**
+- **The alkali does the chemistry:** it hydrolyzes cellulose acetate into cellulose
+  (deacetylation — the chemical step that takes the acetate coating off cellulose so it can be
+  made into paper pulp), dissolves ash and smoke residues, liberates tobacco cellulose from
+  lignin, and disaggregates paper.
+- **After filtering**, the solid is the pulp; the liquid is a "dark liquor" with extreme
+  nicotine content, which the authors manage by acid-precipitating the lignin and reusing the
+  clarified effluent in later cooks.
+- **Industrial footing:** licensed to Poiato Recicla (Sao Paulo), whose pilot plant started
+  March 2016 and sells pulp to a cardboard factory (company operation per the paper). [S1][S2]
+
+**How well it is proven.** The only peer-reviewed route that handles unsorted whole butts at
+pilot scale with published paper-quality results; its chemicals are commodity NaOH/HCl; and the
+Brazilian patent has expired by either term interpretation (computed) — free to use.
+
+**What could go wrong.** The dark liquor is the hazard center of this route (nicotine 35.4 g/L —
+see the safety notes); the pulp's metals have never been measured (row 8); and the reuse loop's
+salt build-up is unquantified (row 7).
 
 ## 1. What the sources disclose — step by step
 [S1] = BR 0305004 B1 granted spec; [S2] = Teixeira et al. 2017 Waste Management 60:140-150. The patent defines the legal envelope (claim ranges); the paper is the operating protocol with numbers.
@@ -21,7 +49,8 @@ Universidade de Brasilia's patented, peer-reviewed route: whole collected butts 
 2. **Cooking / pulping** — pilot: 50 L stainless steel reactor, heated by LPG flame, digital thermocouple; NaOH 1% in water "to catalyze the reaction"; **3 h at boiling temperature**. [S2 sec. 2.1] Patent examples: **233 g used filters in 15 L of NaOH 1% at 75-85 degC for 3 h**; **467 g CA scraps in 15 L at 75-85 degC, 3 h**. [S1 examples 1-2] Claim envelope: 10 min-24 h; 20-140 degC; catalyst 0-50% by mass (acids OR bases: mineral/organic acids, amines, ammonia, hydroxides/carbonates/oxides of NH4, Na, K, Ca, Mg, Li); pressure 0-100 atm. Preferred per spec: **80-100 degC, most preferably ~80 degC; catalyst 1-5% relative to water mass**. [S1 claims 1-6, description] Conflicting temperatures (boiling vs 75-85 vs 80) are all kept — see row 3.
 3. **Alkaline hydrolysis kinetics (FT-IR, 80 degC)** — distilled water 6 h: acetate C=O bands (1760/1730 cm-1) unchanged; NaOH 0.5%: bands partially decrease at 10 min, **gone by 20 min** (150 min identical); NaOH 1%: **gone in 10 min**. Conclusion of source: deacetylation is fast and rate depends on NaOH concentration. [S2 sec. 3.1, fig. 4]
 4. **Filtration** — mixture filtered after cooking; solid = cellulose pulp; liquid = dark liquor. [S2 sec. 1, fig. 1] `parameter_not_located: filter medium, pore size, washing steps, number of washes`
-5. **Refining and sheet making (product QC in source)** — Jokro mill **25 min**; Schopper-Riegler **46 degSR** (pulped butts) vs **14 degSR** per paper Table 4 for untreated CA filter — the paper's running text says 15 degSR and the patent's Example 2 says 15 degSR; **14 vs 15 is a source inconsistency, both kept**. TAPPI sheet former; pulped-butt sheet: grammage **71.14 (1.98) g/m2**, thickness **0.173 (0.004) mm**, whiteness **54.16 (0.20)%**, tensile strength **0.80 (0.08) kN/m**, traction index **11.22 (1.83) kNm/kg**, stretch **1.91 (0.23)%**; untreated-CA sheet: 67.2 g/m2, 0.147 mm, 84.8% whiteness, 0.07 kN/m, 1.09 kNm/kg, 0.67% stretch — i.e., untreated CA makes mechanically worthless paper; alkaline cooking is what makes it paper. CA-scrap pulp sheet: 77.3 g/m2, 0.239 mm, **84.61% whiteness**, 0.40 kN/m, 4.95 kNm/kg, 1.42%. [S2 Table 4; S1 Tables 1-2]
+5. **Refining and sheet making (product QC in source)** — Jokro mill (a standard pulp-refining
+   machine) **25 min**; Schopper-Riegler fineness number **46 degSR** (pulped butts) vs **14 degSR** per paper Table 4 for untreated CA filter — the paper's running text says 15 degSR and the patent's Example 2 says 15 degSR; **14 vs 15 is a source inconsistency, both kept**. TAPPI sheet former; pulped-butt sheet: grammage **71.14 (1.98) g/m2**, thickness **0.173 (0.004) mm**, whiteness **54.16 (0.20)%**, tensile strength **0.80 (0.08) kN/m**, traction index **11.22 (1.83) kNm/kg**, stretch **1.91 (0.23)%**; untreated-CA sheet: 67.2 g/m2, 0.147 mm, 84.8% whiteness, 0.07 kN/m, 1.09 kNm/kg, 0.67% stretch — i.e., untreated CA makes mechanically worthless paper; alkaline cooking is what makes it paper. CA-scrap pulp sheet: 77.3 g/m2, 0.239 mm, **84.61% whiteness**, 0.40 kN/m, 4.95 kNm/kg, 1.42%. [S2 Table 4; S1 Tables 1-2]
 6. **Dark liquor characterization (35 cooks)** — COD **29,986 (7,037) mg/L**; BOD **9,548 (2,739) mg/L**; BOD/COD **0.3** (chemical, not biological, treatment indicated); pH **8.5 (0.4)**; temperature **33.1 (3.1) degC**; settleable solids **0.8 mL/L**. Nicotine **35,400,000 ng/mL = 35.4 g/L**; NNK **3,057 ng/mL**; NNN **1,635 ng/mL**. Metals by ICP-OES: **As 0.04 mg/L, Cr 0.01 mg/L; Cd, Ni, Pb, Se not detected** — all below CONAMA 430/2011 discharge limits. No carbonyls detected (volatility). [S2 Tables 5-7, sec. 3.2]
 7. **Dark liquor treatment** — acidification pH 1-9 with HCl 6 N (H2SO4 avoided: Brazilian sales controls); best COD removal at **pH 3: 20.1%**; FT-IR confirms lignin precipitation; clarified effluent COD ~**23,959 mg/L**. Coagulation of clarified effluent (jar test 180 rpm 2 min -> 60 rpm 15 min -> settle 20 min): Al2(SO4)3 0.10-0.30 g/L or **chitosan 0.05-0.80 g/L; best chitosan 0.80 g/L at pH 9 -> 66.6% COD removal**, residual **10,015 mg/L**. Ozonation (4 h, 0.5 L/min, 1 mg O3/min, pH 9-12): ineffective, COD often rose. Nicotine: **not detected after coagulation**; NNN not detected after 2 h ozone; NNK 0.8 ng/mL after 4 h ozone. [S2 sec. 3.2, Tables 8-10]
 8. **Effluent reuse loop (the source's answer to disposal)** — clarified effluent (pH 3) is re-neutralized to pH 7 and reused as cook liquor; **7 cycles demonstrated**; COD rises then **stabilizes from the 5th reuse at ~60,000-60,713 mg/L**; pH stable 8.5-9.2. Declared outcome: no liquid effluent leaves the process. [S2 sec. 3.3, Table 11, fig. 10-11]
@@ -76,3 +105,7 @@ Ordered by information value:
 - [S3] Teixeira M.B. d'Heni (2016). PhD thesis, Universidade de Brasilia — "Caracterizacao do efluente da producao de polpa celulosica por bitucas de cigarro e proposta de tratamento." Shelf: `sources/teixeira-2016-thesis/`. Yield figures not located in the thesis text as of this session (marked `parameter_not_located`); re-check when the full text is re-indexed.
 - [S4] Moroz et al., toxicity review — shelf: `sources/moroz-toxicity-review/` (contaminant classes only).
 - Registry: entry `unb-alkaline-pulping` (this plan resolves its gaps: patent number = BR0305004B1; legal status = expired by computation; reagent = NaOH 1%; the thesis cross-link).
+
+**Next:** the [ranking](../ranking.html) shows where this plan sits, and
+[INV-01](../inventions/INV-01-split-loop-refinery.html) borrows this route's alkaline cook for
+its pulp stream.

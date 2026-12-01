@@ -11,8 +11,47 @@ sources: [yousef-2023-jaap, chemosphere-2026-145131, torkashvand-2019-review, sh
 ```
 (Keep the block above as the file's metadata; the site builder reads it.)
 
+This route heats the butts instead of washing them: in an oxygen-free furnace, a butt splits
+into oil, gas and a mineral-rich char, and one experiment measured all three yields. It is the
+only route that needs no cleaning chemistry before the furnace. It does not settle whether
+anything is usable: the oil carries nicotine compounds, the char's metals are unmeasured, and
+no study has weighed where the toxins went.
+
 ## 0. Summary card
-Slow pyrolysis of whole cigarette butts in a 200 g fixed-bed reactor at 650/700/750 degC (25 degC/min heating, N2 60 ml/min, 5-10 min hold after target temperature, three repetitions) splits the butt into pyrolysis oil (37.92-39.52 wt%) carrying the plasticizer triacetin (GC-MS area 31.23/33.26/42.99% at 650/700/750 — max at 750 degC, usable as an oxygenated biodiesel additive only after purification), a calcium-rich porous char (25.68-27.45 wt%; Ca rises from 2.15 to 31.85 wt% with temperature; pores < 1 um; CaCO3 identified by FTIR), and gas (33.03-36.40 wt%, CO2-dominated: 11.6% CO2, 8% CO, 4.6% H2, 2% CH4-class). Priority because it is the only route that needs NO decontamination chemistry — whole butts go in as collected (feedstock supplied by Keenat Company, France — cross-link M-04); the toxic load is destroyed or concentrated into the char/oil streams, which are themselves the products or process fuel. v0.2 upgrade: the FULL paper is now on the shelf (`sources/yousef-2023-jaap/`, operator-supplied PDF + conversion) — the earlier abstract-only flags are resolved; remaining unknowns are narrowed to char metals, quantified oil toxicology, gas calorific measurement, and economics (declared "under research" by the group). A companion line of literature carbonizes butts into porous carbons (230-900 degC variants; KOH-activated carbon reaching 2726 m2/g surface area). [S1][S2] **v0.3 cross-check against the post-dating Chemosphere 2026 critical review (Zhang et al., now on shelf): it CONFIRMS the Yousef numbers (yields, triacetin 43% at 750 degC) and explicitly frames the 42.99% as ENRICHMENT WITHIN the mixed oil, not isolated purity; field-level verdicts match our open rows exactly — no complete nicotine/PAH/metals mass balance in ANY of 37 screened studies, no pilot scale anywhere (200 g fixed bed = largest whole-butt reactor), no complete TEA, and conventional pyrolysis judged the near-term baseline route. It adds the staged-decomposition frame: triacetin desorbs at 100-300 degC (separable stage), so 650-750 degC is reactor set-temperature, not release temperature.** [S1][S2][S4]
+**What it does.** Slow pyrolysis — heating without oxygen — of whole cigarette butts in a 200 g
+fixed-bed reactor at 650/700/750 °C splits each butt into three recoverable streams: an oil
+(37.92-39.52 wt%) carrying the plasticizer triacetin, a calcium-rich porous char
+(25.68-27.45 wt%), and a CO2-dominated gas (33.03-36.40 wt%).
+
+**How it works, step by step.**
+- **Conditions** (each run repeated three times): 25 °C/min heating, nitrogen feed 60 ml/min,
+  5-10 min hold at target temperature.
+- **The oil** carries triacetin at 31.23/33.26/42.99% of the GC-MS signal at 650/700/750 °C —
+  the paper's case for a biodiesel additive, usable only after purification.
+- **The char** concentrates calcium (2.15 -> 31.85 wt% as temperature rises; CaCO3 identified
+  by FTIR; pores < 1 um) and is proposed as an adsorbent.
+- **The gas** (11.6% CO2, 8% CO, 4.6% H2, 2% CH4-class) is proposed as plant fuel.
+
+**Why it is on the shelf.** The only route that needs NO decontamination chemistry — whole
+butts go in as collected (feedstock supplied by Keenat Company, France — cross-link M-04); the
+toxic load is destroyed or concentrated into the char/oil streams, which are themselves the
+products or process fuel. A companion literature line carbonizes butts into porous carbons
+(KOH-activated carbon reaching 2726 m2/g surface area). [S1][S2]
+
+**How well it is proven.** The full paper is on the shelf (`sources/yousef-2023-jaap/`) and a
+post-dating critical review (Chemosphere 2026, Zhang et al.) CONFIRMS the numbers — while
+framing the 42.99% as ENRICHMENT WITHIN the mixed oil, not isolated purity. The field-level
+verdicts match our open rows exactly: no complete nicotine/PAH/metals mass balance in ANY of 37
+screened studies, no pilot scale anywhere (the 200 g fixed bed is the largest whole-butt
+reactor), no complete techno-economic analysis (economics declared "under research" by the
+group), and conventional pyrolysis judged the near-term baseline route. The review adds the
+staged-decomposition frame: triacetin desorbs at 100-300 °C (a separable stage), so 650-750 °C
+is reactor set-temperature, not release temperature. [S1][S2][S4]
+
+**What could go wrong.** The oil carries nicotine-derived alkaloids (7.95-11.17% of the GC-MS
+signal) and is NOT a clean fuel; the char's metals are unmeasured (row 4 — stop-condition
+binds); the gas's fuel value is unmeasured (row 7); and HCN-class emissions are unmeasured
+(row 10). See the safety section.
 
 ## 1. What the sources disclose — step by step
 [S1] = Yousef, Eimontas, Zakarauskas, Striugas, "Pyrolysis of cigarette butts as a sustainable strategy to recover triacetin for low-cost and efficient biodiesel production", J. Anal. Appl. Pyrolysis 175 (2023) 106167, DOI 10.1016/j.jaap.2023.106167 — **FULL TEXT on shelf** (`sources/yousef-2023-jaap/document.pdf` + `text.md`; operator-supplied 2026-11-25; was abstract-only before). Funded by Research Council of Lithuania S-MIP-23-118; authors at Kaunas University of Technology + Lithuanian Energy Institute; data availability declared confidential. [S2] = shelf reviews: `torkashvand-2019-review` and `shah-2023-review` (carbon-material lines). [S3] = registry entry `pyrolysis-energy-recovery`.
@@ -77,3 +116,7 @@ Slow pyrolysis of whole cigarette butts in a 200 g fixed-bed reactor at 650/700/
 - [S2] Shelf: `sources/torkashvand-2019-review/text.md` (carbonization table: Soltani 2015 900 degC/597 m2/g; Yazdi 2012 900 degC/637 m2/g; Yang 2017 230 degC vacuum + KOH/117.2 m2/g; brick emissions CO/CO2/HCN; UnB paper specs cross-ref M-03) and `sources/shah-2023-review/text.md` (KOH 900 degC 2726 m2/g; N-doped supercapacitor 330.1 F/g; H2 storage 9.4 wt%; oil-spill fibers 98-99% separation).
 - [S3] Registry entry `pyrolysis-energy-recovery` — v0.2 corrections owed: yields = exact Table 1 triplets; triacetin = GC-MS area % (31.23/33.26/42.99); protocol 25 degC/min, N2 60 ml/min, 5-10 min hold, 3 reps; feedstock from Keenat; queue with the Phase 5 registry pass.
 - [S4] `sources/chemosphere-2026-145131/` — Zhang, Fu, Wang, Hu, Zhang, Chemosphere (2026) 145131, DOI 10.1016/j.chemosphere.2026.145131: post-dating critical review; confirms Yousef 2023 numbers; staged-decomposition frame (triacetin 100-300 degC, CA 301-400 degC); adjacent-route catalog (Lee 2025, Duanguppama 2023, Yousef 2025, Guo 2025, Premchand 2025, Herrera-Puerta 2025); field verdicts: no toxicant mass balance / leaching / ecotoxicity / oil-toxicity evidence, no pilot, no complete TEA, no butts-only LCA. Funded NSFC 22368051 + Guangdong programs.
+
+**Next:** the [ranking](../ranking.html) shows where this plan sits, and
+[INV-01](../inventions/INV-01-split-loop-refinery.html) uses this route's furnace as its final
+destructive stage.

@@ -11,11 +11,10 @@ sources: [fr3066128a1-granted]
 ```
 (Keep the block above as the file's metadata; the site builder reads it.)
 
-This is the best-documented method anyone has published for cigarette-butt recycling: a granted
-French patent that describes the whole process step by step, and no numbers anywhere for how well
-it actually works. We turned it into a plan a lab could follow, and marked every step the patent
-left out as an estimate rather than a fact. It does not tell you whether the recovered plastic is
-safe to use — the metals in it have never been measured, and that is the reason it sits on hold.
+The best-documented method anyone has published for cigarette-butt recycling: a granted French
+patent that describes every step, with no numbers for how well it works. We turned it into a plan
+a lab could follow and marked every step the patent left out as an estimate. It does not tell you
+whether the recovered plastic is safe: the metals in it have never been measured.
 
 ## 0. Summary card
 

@@ -11,8 +11,38 @@ sources: [defenzo-2020-materials]
 ```
 (Keep the block above as the file's metadata; the site builder reads it.)
 
+The only published plan that measured the quality of the plastic it recovered: an
+Italian university team washed cigarette butts in hot water and ethanol, then showed the
+recovered filter plastic matches unused plastic. The reagents are benign — water, ethanol, one
+solvent. It does not tell you how well the washing removes toxins: no yield, no removal
+figures, and the metals in the product have never been measured.
+
 ## 0. Summary card
-A peer-reviewed, experimentally characterised route from the University of Napoli Federico II and CNR Portici (with eyewear maker Essequadro supplying feedstock): collected butts are paper-stripped, then washed through a polarity gradient — hot water (50 degC, 60 min), three cold-water rinses, two ethanol 99% washes — dried at 60 degC, and the recovered cellulose acetate is shown by FTIR and TGA/DSC to match unused CA chemically and thermally (Tg 192 vs 193 degC; same main degradation at 367 degC). A transparent (but brittle) 2 mm film is cast from a 5% w/w acetone solution, targeting fashion/eyewear products. Priority because it is the only route in the registry with full experimental characterisation of product quality, it needs only benign reagents (water, ethanol, acetone), and no blocking patent is known. The paper's own protocol is lab-scale; every scale, ratio and removal-efficiency number is a gap to fill below.
+**What it does.** A peer-reviewed, experimentally characterised route from the University of Napoli
+Federico II and CNR Portici (with eyewear maker Essequadro supplying the feedstock) washes
+collected butts and recovers the filter plastic — cellulose acetate — then casts it into a
+transparent (but brittle) 2 mm film from a 5% w/w acetone solution, targeting fashion/eyewear
+products.
+
+**How it works, step by step.**
+- **Paper stripped off first**, then a polarity-graded wash — solvents ordered from water-like
+  to oil-like, so each contaminant class dissolves into the wash that matches it: hot water at
+  50 °C for 60 minutes.
+- **Three cold-water rinses**, then two washes in 99% ethanol, then **dried at 60 °C**.
+- **Product quality, measured:** FTIR spectroscopy and thermal analysis (TGA/DSC) show the
+  recovered plastic matches unused cellulose acetate chemically and thermally — glass transition
+  192 vs 193 °C, the same main degradation step at 367 °C.
+
+**How well it is proven.** The only route in the registry with full experimental characterisation
+of product quality; it needs only benign reagents (water, ethanol, acetone); and no blocking
+patent is known. The paper's own protocol is lab-scale; every scale, ratio and removal-efficiency
+number is a gap to fill below.
+
+**What could go wrong.** Ethanol and acetone are flammable; spent washes carry nicotine and are
+hazardous wastewater; and the metals gate binds (row 9). See the safety section.
+
+**What a team would do next.** Reproduce the wash at 50 g scale with the row 1-3 proposals, run
+the product-equivalence QC, and measure the metals before any product-facing claim (row 9).
 
 ## 1. What the sources disclose — step by step
 All items from [S1] (full methods text fetched from PMC on 2026-11-24; quotes preserved in `sources/defenzo-2020-materials/SOURCE.md`).
@@ -24,7 +54,8 @@ All items from [S1] (full methods text fetched from PMC on 2026-11-24; quotes pr
 5. **Cold-water rinses** — **three times**. [S1 sec. 2] `parameter_not_located: water volume, rinse duration each`
 6. **Ethanol washes** — **ethanol 99% w/w, twice**. [S1 sec. 2] `parameter_not_located: temperature, volume, duration each`
 7. **Drying** — **oven, 60 degC for 60 minutes**. [S1 sec. 2]
-8. **Characterisation of recovered CA vs unused CA** — FTIR bands: OH 3400 cm-1; CH 2920/2850 cm-1; CH2 1432 cm-1; carbonyl C=O 1739 cm-1; CH 1371 cm-1; C-O 1214 cm-1; C-O-C 1100 cm-1; C-O 1030 cm-1. TGA/DSC: melting near **225 degC**; Tg **193 degC unused / 192 degC recovered**; maximum degradation rate **367 degC**; mass loss in degradative step **~85%**; final residue **~10%**; burning time unused CA **1.83 min**; Ea deacetylation inert **67 kJ/mol unused / 61 kJ/mol recovered**; under air **40 kJ/mol both**; charring **75 kJ/mol both**; inert 20-80% conversion **200 kJ/mol**; air 15-65% **150 kJ/mol**. [S1 sec. 3]
+8. **Characterisation of recovered CA vs unused CA** — FTIR bands (infrared spectroscopy: which
+   chemical bonds the material contains): OH 3400 cm-1; CH 2920/2850 cm-1; CH2 1432 cm-1; carbonyl C=O 1739 cm-1; CH 1371 cm-1; C-O 1214 cm-1; C-O-C 1100 cm-1; C-O 1030 cm-1. TGA/DSC: melting near **225 degC**; Tg **193 degC unused / 192 degC recovered**; maximum degradation rate **367 degC**; mass loss in degradative step **~85%**; final residue **~10%**; burning time unused CA **1.83 min**; Ea deacetylation inert **67 kJ/mol unused / 61 kJ/mol recovered**; under air **40 kJ/mol both**; charring **75 kJ/mol both**; inert 20-80% conversion **200 kJ/mol**; air 15-65% **150 kJ/mol**. [S1 sec. 3]
 9. **Film casting** — recovered CA dissolved in **acetone at 5% w/w**, cast in a petri dish to a **2 mm** film: **transparent but brittle**; the authors state a plasticizer should be added to improve mechanical/thermal properties without losing transparency. [S1 sec. 3] `parameter_not_located: plasticizer identity and dose, casting-atmosphere, drying time of film`
 
 Rationale stated by the authors: CA is soluble in acetone or ethyl acetate; contaminants (aromatic and heterocyclic amines, carbonylated compounds, phenols, PAHs, NOx/NH3 derivatives) differ in polarity, hence the polarity-graded extraction. No yield percentage, no contaminant-removal efficiency, no solvent-to-solid ratios appear in the paper.
@@ -76,3 +107,7 @@ Ordered by information value:
 - [S1] De Fenzo A., Giordano M., Sansone L. (2020). "A Clean Process for Obtaining High-Quality Cellulose Acetate from Cigarette Butts." Materials 13(21):4710. doi:10.3390/ma13214710; PMID 33105718; PMC7659942. Full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC7659942/ (open access); PDF: https://pmc.ncbi.nlm.nih.gov/articles/PMC7659942/pdf/materials-13-04710.pdf. Shelf record: `sources/defenzo-2020-materials/SOURCE.md` (protocol numbers captured 2026-11-24; document.pdf and text.md not yet shelved — operator conversion welcome). Funding/acknowledgement: Essequadro S.r.l. supplied butts and test support (declared in the paper).
 - [S2] Moroz et al., toxicity review of cigarette-butt contaminants — shelf: `sources/moroz-toxicity-review/`. Used only for contaminant classes.
 - Registry cross-reference: registry entry `academic-green-ethanol-wash` cites the same primary source (PMC7659942); treat it as a duplicate reference to this plan, not an independent method.
+
+**Next:** the [ranking](../ranking.html) shows where this plan sits, and the plasticizer its
+row 6 proposes (triacetin) is exactly what [M-07](M-07-pyrolysis-triacetin.html) recovers from
+butts.

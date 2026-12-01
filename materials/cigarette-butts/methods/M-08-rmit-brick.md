@@ -11,8 +11,41 @@ sources: [kurmus-thesis-fired-clay-bricks, torkashvand-2019-review, shah-2023-re
 ```
 (Keep the block above as the file's metadata; the site builder reads it.)
 
+The only route here that has passed safety testing: Australian researchers mixed one percent
+shredded butts into brick clay and fired bricks that meet strength standards, insulate better,
+use less firing energy, and leach below the legal limits. It does not solve the supply problem
+— someone still has to collect the butts — and the bricks have never been made outside a
+laboratory.
+
 ## 0. Summary card
-RMIT University (Melbourne) is the only group that took a butt-recycling route through a FULL experimental program: two generations of fired-clay-brick studies. The earlier Kadir/Mohajerani work (2.5-10 wt% CBs, 1050 degC) showed energy savings up to 58.4% (calculated, 5% CBs) but strength collapse (25.65 -> 3 MPa) — too much butt burns out the brick. The main Kurmus study (0.5-2 wt% CBs) found the engineering sweet spot: at 1 wt% CBs, compressive strength stays at 30.8 MPa (well above the 5-10 MPa load-bearing minimum), density drops 2114 -> 1983 kg/m3, thermal conductivity drops 15.1% (0.463 -> 0.393 W/mK), measured firing energy drops 8.0%, and leaching + PAH assays all land below regulatory limits (non-hazardous classification claimed). Scale proposal: 1% CBs in 2.5% of world brick production would absorb essentially all CBs. Priority because it is the only route with published, standards-based, multi-gate evidence — including the leachate and PAH gates other routes skip. Shelf note: the REAL primary text is the Kurmus PhD thesis (Chapters 3-8); the folder `kurmus-2020-toxicity-valorisation` is actually the Shah 2023 review (shelf mismatch, corrected here). [S1][S2]
+**What it does.** RMIT University (Melbourne) is the only group that took a butt-recycling
+route through a FULL experimental program: two generations of fired-clay-brick studies, with
+shredded butts mixed into brick clay before firing.
+
+**What was found, in numbers.**
+- **Generation 1** (Kadir/Mohajerani, 2.5-10 wt% butts, 1050 °C): energy savings up to 58.4%
+  (calculated, 5% butts) but strength collapse (25.65 -> 3 MPa) — too much butt burns out the
+  brick.
+- **Generation 2** (Kurmus, 0.5-2 wt%) found the engineering sweet spot at 1 wt%: compressive
+  strength stays at 30.8 MPa (well above the 5-10 MPa load-bearing minimum), density drops
+  2114 -> 1983 kg/m3, thermal conductivity drops 15.1% (0.463 -> 0.393 W/mK), and measured
+  firing energy drops 8.0%.
+- **The safety gates other routes skip:** leaching + PAH assays all land below regulatory
+  limits (non-hazardous classification claimed).
+- **Scale proposal:** 1% butts in 2.5% of world brick production would absorb essentially all
+  butts.
+
+**How well it is proven.** The only route with published, standards-based, multi-gate evidence
+— including the leachate and PAH gates other routes skip — which is why it ranks first in the
+ranking.
+
+**What could go wrong.** All work is lab-scale bricks; long-term durability is unstudied
+(row 6); firing emissions rise with butt content (row 4); and collection — not brick-making —
+is the unsolved half (row 8). See the safety section.
+
+Shelf note: the REAL primary text is the Kurmus PhD thesis (Chapters 3-8); the folder
+`kurmus-2020-toxicity-valorisation` is actually the Shah 2023 review (shelf mismatch, corrected
+here). [S1][S2]
 
 ## 1. What the sources disclose — step by step
 [S1] = Kurmus PhD thesis, `sources/kurmus-thesis-fired-clay-bricks/text.md` (read from shelf; ~11800 lines; Ch.2 literature review reproduces the earlier Mohajerani et al. study, Ch.3-8 are the Kurmus experimental program). [S2] = shelf reviews (torkashvand-2019, shah-2023) for cross-checks. [S3] = registry entry `rmit-brick-making`.
@@ -73,3 +106,6 @@ Most accessible route — civil-engineering materials lab can run the full progr
 - [S1] Kurmus PhD thesis — `sources/kurmus-thesis-fired-clay-bricks/` (text.md, 523 KB, read this session; Ch.2 = Gen-1 Mohajerani/Kadir results; Ch.3-4 mechanics/thermal/energy; Ch.5 leaching; Ch.6 PAHs; Ch.7 bacteriology; Ch.8 UVC odor). SHELF MISMATCH: `sources/kurmus-2020-toxicity-valorisation/` actually contains Shah et al. 2023 Heliyon review — the real Kurmus 2020 Waste Management paper text is inside the thesis (registry correction logged).
 - [S2] `sources/torkashvand-2019-review/text.md` (brick emissions 5.8/2.76/2.5/0.5x at 5% CBs; thermal conductivity 51-58% cuts; 2.5% CB + 1 degC/min ideal; UnB paper specs) and `sources/shah-2023-review/text.md` (porosity 3.96 -> 20.57% at 2%; pores 0.035/1.365 mm; energy-savings table 30.8/58.4%).
 - [S3] Registry entry `rmit-brick-making` — corrected by this plan: energy saving is 8% measured / 10.2% calculated at 1% (not a flat "10%"); the route has published leaching AND PAH gates; lab-scale only.
+
+**Next:** the [ranking](../ranking.html) shows why this is the only route through the metals
+gate — and why collection, not brick-making, is the unsolved half.

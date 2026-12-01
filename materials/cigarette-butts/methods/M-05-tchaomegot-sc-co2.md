@@ -11,8 +11,38 @@ sources: [fr3102180a1, tchaomegot-fr3102075b1, tchaomegot-fr3102076b3, tchaomego
 ```
 (Keep the block above as the file's metadata; the site builder reads it.)
 
+A French company cleans recovered filter fibers with carbon dioxide compressed past its
+critical point — a fluid that flows like a liquid and dissolves like a solvent — in a closed,
+gas-recycling loop. The patents are granted in part and describe the equipment, but no document
+in the family holds a single measured result: every cleaning claim is qualitative, and the
+metals are unmeasured.
+
 ## 0. Summary card
-TchaoMegot (Julien Paque, France) cleans cellulose acetate fibers recovered from butts with supercritical CO2 in a closed loop: CO2 is pressurized and heated past its critical point (>=73.85 bar, >=31 degC), contacted with the fibers for 1 min-8 h (jets, soaking, drums, optional ultrasound), then depressurized — the CO2 re-liquefies and recirculates while extracted contaminants collect as a small concentrate. Optional water/alcohol co-solvents widen polarity coverage; optional calixarene extractants target inorganic species. Outputs are clean fibers for thermal/acoustic insulation boards (with ~15% Trevira bicomponent binder) and filter/plastic applications. Priority because it is the only contaminant-removal route in the registry that leaves the polymer intact and uses no liquid waste stream, and the family is GRANTED in part (FR3102075B1 use patent granted 14.11.2025; FR3102076B3 utility certificate granted 22.10.2021). It is also the only route where the primary documents contain ZERO quantitative performance data — every removal number is a gap. The "99.7%/0.3%" split and "50/60 bar" press quotes in circulation are NOT in the patents. [S1][S2][S3]
+**What it does.** A French company (TchaoMegot, inventor Julien Paque) cleans cellulose-acetate
+fibers recovered from butts with supercritical CO2 — carbon dioxide pressurized and heated past
+its critical point (>=73.85 bar, >=31 °C), where it flows through material like a liquid and
+dissolves like a solvent — in a closed loop, and sells the cleaned fibers for thermal/acoustic
+insulation boards (with ~15% Trevira bicomponent binder) and filter/plastic applications.
+
+**How it works, step by step.**
+- Fibers are loaded into a pressure chamber (0.2-1500 L); CO2 is pressurized (preferred
+  280-320 bar) and heated (preferred 15-80 °C), then contacted with the fibers for
+  **1 min-8 h** (jets, soaking, drums, optional ultrasound).
+- On depressurization the CO2 re-liquefies and recirculates; the extracted contaminants collect
+  as a small concentrate. Optional water/alcohol co-solvents widen polarity coverage; optional
+  calixarene extractants (molecules that grab metal ions) target inorganic species.
+
+**How well it is proven.** The only contaminant-removal route in the registry that leaves the
+polymer intact and uses no liquid waste stream, and the family is GRANTED in part (FR3102075B1
+use patent granted 14.11.2025; FR3102076B3 utility certificate granted 22.10.2021). It is also
+the only route whose primary documents contain ZERO quantitative performance data — every
+removal number is a gap. The "99.7%/0.3%" split and "50/60 bar" press quotes in circulation
+are NOT in the patents. [S1][S2][S3]
+
+**What could go wrong.** The pressure equipment is lethal-class hazard and partner-facility-only
+(300 bar stored energy is not lab equipment — see the safety notes); plain CO2 does not touch
+metals (row 3), so the metals gate binds (row 6); and the residue concentrate is small mass but
+high hazard.
 
 ## 1. What the sources disclose — step by step
 [S1] = FR3102180A1 (filed 28.01.2020, priority 22.10.2019 FR1911822; applicant/inventor PAQUE Julien; A1 published 23.04.2021; search report X-cites EP0595184A1 against claims 1,2,4-7,23). [S2] = FR3102075B1, granted divisional (14.11.2025), holder TCHAOMEGOT COLLECTE SAS — USE claims (insulation/filters/biodegradable plastics). [S3] = FR3102076B3, the priority filing granted as Certificat d'Utilite (22.10.2021) — widest windows + only in-family residue estimate. [S4] = FR3125946B1 (2026) — connected urban ashtray: supply-chain logistics, no process numbers.
@@ -73,3 +103,7 @@ Realistically via a partner facility with a certified SC-CO2 extractor (5-20 L):
 - [S3] FR3102076B3 — priority filing granted as Certificat d'Utilite 22.10.2021; widest parameter windows; the only in-family residue estimate (few g / 10 kg). Shelf: `sources/tchaomegot-fr3102076b3/`.
 - [S4] FR3125946B1 (2026) — connected urban ashtray; collection logistics; confirms family link to WO2021/079050A1. Shelf: `sources/tchaomegot-fr3125946b1/`.
 - Registry: entry `tchaomegot-sc-co2` — this plan corrects: vessel range 0.2-1500 L (not 5-500 L), residue basis ~0.03-0.1% (B3 estimate, not 0.3% measurement), zero quantitative performance data in family.
+
+**Next:** the [ranking](../ranking.html) shows where this plan sits, and the
+[test-first list](../ranking.html#test-first-for-the-team) orders the partner-facility tests
+this plan needs.

@@ -3,7 +3,7 @@ name: "Cigarette butts"
 slug: cigarette-butts
 created: "2026-11-22"
 status: active
-version: v0.11.0  # reader-facing pass (session 23, 2026-12-01): change sets A-F of reviews/reader-facing-pass-2026-12-01/; was v0.10.0 (round-2 merge, session 22)
+version: v0.12.0  # week-2 lead template (session 24, 2026-12-01): leads on M-01..M-08 + ranking, summary cards restructured, closing lines, M-01/INV-01 lead trims; was v0.11.0 (reader-facing pass, session 23)
 site_url: "https://abdo2048.github.io/recycling-empire/"  # live (GitHub Pages, main branch, /docs folder)
 # Change set D (reader-facing pass, owner decision 1): reader-facing READINESS in the visible
 # status slot; the review-process provenance moves into the collapsed metadata. Four states:

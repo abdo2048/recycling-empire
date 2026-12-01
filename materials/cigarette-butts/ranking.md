@@ -9,6 +9,12 @@ basis: shelf state after session 9 (M-01..M-08 full plans, INV-01 v0.1, batch-02
 scoring: 1-5 per factor, 5 = favorable; every score carries a one-line justification; total 6-30
 ```
 
+Nine routes scored on six factors, from cost to legal risk, every score carrying its reason —
+plus five component ideas and 22 cards for comparison. The top three fail at the same point,
+and that point is not cost: nobody has measured the metals in what these routes produce. The
+one route with published data through that gate, the brick study, ranks first. The scores
+grade the evidence, not safety.
+
 **What was scored (36 items).**
 
 - **Table A — the nine route-level candidates:** the eight full action plans (M-01..M-08) plus the Phase 4 invention INV-01.
@@ -198,3 +204,8 @@ Ordered by information value; each tied to the gap-fill rows it confirms or kill
     - Decision rule: local feedstock reproduces the sweet spot AND fired bricks leach below limits with quantified margins → M-08 stays the only route through the metals gate; margins tighter than the thesis figures → the bitumen/paraffin encapsulation pre-tests (Kurmus Ch.5) enter the queue before any use claim.
 
 **Next queue (after the top three):** (4) unified-loop 5-cycle drift test (INV-01 falsifier 2; M-01 row 7; M-03 row 7 — plateau below the 50 mg/L nicotine cap at 20% bleed, else split trains); (5) M-02 50 g wash replication + product-equivalence QC (M-02 verify items 1-2), then film/triacetin trials (rows 5-6); (6) Stage-F condensate calibrated GC-MS — is triacetin actually in the 150-200 degC fraction? (INV-01 falsifier 5); (7) S4 mass-band weigh vs the 3-7 wt% proposal (INV-01 falsifier 6); (8) M-07 oil truth test — calibrated GC-MS + fuel-spec panel at 650 vs 750 degC (M-07 rows 2, 5, 8); (9) M-04 stage-b truth test (M-04 rows 1, 2, 4) only if the team ever takes a dry-thermal route; (10) M-05 partner-facility decontamination matrix (M-05 rows 1, 2, 4, 5) only with a certified extractor partner.
+
+**Next:** open any [action plan](methods/M-01-mego-wash.html) to see a route as a step-by-step
+lab plan, or read [the invention](inventions/INV-01-split-loop-refinery.html) that combines the
+top plans — the [test-first list](#test-first-for-the-team) above is the ordered version of
+what to measure.

@@ -11,15 +11,47 @@ sources: [fr3110470a1, keenat-2026-guide, keenat-2025-cdp-notice]
 ```
 (Keep the block above as the file's metadata; the site builder reads it.)
 
+A French company patented the only water-free route: sort the butts, bake the filters long and
+low to drive contaminants out, grind, and melt them into plastic pellets for street furniture.
+The company then abandoned material recycling itself — its own report says the costs were
+prohibitive. The patent proves the steps exist; no removal number appears anywhere, and the
+metals are unmeasured.
+
 ## 0. Summary card
-Keenat SAS (France, inventor Teddy Fournier) patented a water-free, solvent-free route: mechanical sorting and tobacco extraction, then a long first heating (80-100 degC per claim; 80-160 degC preferred 90 degC per description) in a steeping vat to dry and decontaminate the filter fraction, optional vacuum oven for PAH evaporation, grinding to 3-5 mm fragments, and a second decontamination inside a polymer extruder at >=170 degC (preferred 170-240 degC, 1-5 min) producing pellets with 10-30% filter content in polyamide or polyester matrices for injection-moulded street furniture and panels. Priority on the registry because it is the only dry route with a filed French family (composting-free, no wastewater) and it names real commercial equipment. Critical context found in the company's own 2026 white paper: Keenat states it ran the process for years at industrial scale, then **ceased material recycling entirely** (its own LCA: "prohibitive operating costs", "persistent uncertainty on long-term management of extracted pollutants") and pivoted to solid-recovered-fuel co-processing in cement kilns — the route is patent-documented but operator-abandoned. [S1][S2]
+**What it does.** A French company (Keenat SAS, inventor Teddy Fournier) patented the only
+water-free, solvent-free route here: mechanically sort the butts and eject the tobacco, heat the
+filter fraction long and low to dry and decontaminate it, grind it, and melt the fragments into
+plastic pellets (10-30% filter content in polyamide or polyester matrices) for injection-moulded
+street furniture and panels.
+
+**How it works, step by step.**
+- **Sorting and tobacco extraction** — a vibrating sieve or rotary trommel, then a screw feeder
+  or knife grinder that compresses the butts to eject tobacco without grinding the filters.
+- **First heating** in a steeping vat: 80-100 °C per the claim, 80-160 °C preferred 90 °C per
+  the description (internal contradiction, both kept — gap row 1), for 3-12 h. An optional
+  vacuum oven evaporates PAHs (the cancer-causing ring molecules in smoke).
+- **Grinding** to 3-5 mm fragments, then a **second decontamination inside a polymer extruder**
+  at >=170 °C (preferred 170-240 °C, 1-5 min), producing the pellets.
+
+**How well it is proven.** The only dry route with a filed French family — composting-free, no
+wastewater — and it names real commercial equipment. Critical context found in the company's own
+2026 white paper: Keenat states it ran the process for years at industrial scale, then **ceased
+material recycling entirely** (its own LCA: "prohibitive operating costs", "persistent
+uncertainty on long-term management of extracted pollutants") and pivoted to
+solid-recovered-fuel co-processing in cement kilns — the route is patent-documented but
+operator-abandoned. [S1][S2]
+
+**What could go wrong.** Heating toxic waste drives the pollutants out — into the air, unless
+captured (row 6); nicotine is NOT destroyed at these temperatures (row 2); and the metals gate
+binds (row 10). See the safety section.
 
 ## 1. What the sources disclose — step by step
 [S1] = FR3110470A1 (A1 application; filed 19.05.2020, FR 2005076; applicant/holder Keenat SAS; inventor Fournier Teddy; INPI preliminary search report completed 11.01.2021 — two X citations against the composite claims 15-17: US5482216A, US2014/287144A1). [S2] = Keenat 2026 white paper (company self-report). [S3] = keenat-2025-cdp-notice folder — **shelf mismatch: it contains a DIY pocket-ashtray craft sheet, no process data.**
 
 1. **Sorting** — vibrating sieve / rotary trommel; named example: horticultural rotary sieve "Menart TH0924"; butts only. [S1 [0027]-[0028]]
 2. **Tobacco extraction** — single-screw or twin-screw metering feeder or knife grinder that compresses the butts to eject tobacco WITHOUT grinding the filters. [S1 [0025]-[0026], [0031]]
-3. **Separation Fr1/Fr2** — sieve grid **3-6 mm**; the separation step is **repeated 3-5 times** on fraction Fr1 (the filters); Fr2 (tobacco + paper) becomes solid recovered fuel (CSS). (These are the patent's own material fractions, numbered Fr1/Fr2 here so they are never confused with the method families F1/F2.) [S1 [0034]-[0036]]
+3. **Separation Fr1/Fr2** — sieve grid **3-6 mm**; the separation step is **repeated 3-5 times** on fraction Fr1 (the filters); Fr2 (tobacco + paper) becomes solid recovered fuel (CSS — fuel made from non-recyclable waste,
+burned in cement kilns). (These are the patent's own material fractions, numbered Fr1/Fr2 here so they are never confused with the method families F1/F2.) [S1 [0034]-[0036]]
 4. **First decontamination heating (step b)** — CLAIM 1: "secher et depolluer par chauffage ... a une temperature comprise en 80 et 100 degC"; DESCRIPTION [0037]: "80 et 160 degC, preferentiellement ... 90 degC" — **internal contradiction, both kept (gap row 1)**. Duration: **3-12 h** [0039]. Equipment: "cuve a etuver" (steeping vat), no model/power given. [S1 claims 1, 10, 11]
 5. **Optional vacuum-oven step(s)** — vacuum oven "eliminates substances such as Fluoranthene, Benzo(a)pyrene or Benzo(b)fluoranthene"; "low oxygen rate ... favors evaporation of organic pollutants". `parameter_not_located: vacuum level, temperature, dwell` [S1 [0038], [0041], claim 8 truncated by OCR]
 6. **Grinding (step c)** — low-speed knife grinder / garden shredder (named: ELIET MAJOR 4S, Viking GE 250.1); optional 8 mm trommel; duration **20-40 min, preferred 30 min**; fragments **3-5 mm diameter**. [S1 [0043]-[0046]]
@@ -74,3 +106,7 @@ Ordered by information value:
 - [S2] Keenat, "Guide expert — Pollution des megots" (2026, signed Sandrine Poilpre) — COMPANY SELF-REPORT; shelf: `sources/keenat-2026-guide/`. Contains the strategic pivot away from material recycling. Sector figures therein (4,500 G butts/yr; 500 L water per butt) are third-party citations, used only as context.
 - [S3] `sources/keenat-2025-cdp-notice/` — shelf mismatch: DIY pocket-ashtray craft sheet, no process content; kept as a record, not evidence.
 - Registry: entry `keenat-dry-thermal` — this plan corrects its disclosed field (the "~200 degC destroys nicotine/phenol/pesticides" claim is not in the primary text).
+
+**Next:** the [ranking](../ranking.html) shows where this plan sits, and
+[M-07](M-07-pyrolysis-triacetin.html) is the thermal route that used this company's butts as
+feedstock.

@@ -118,3 +118,7 @@ Model provenance also limits interpretation: the operator reports Stage-4 identi
 No experiment or pilot was performed in this synthesis, and the accepted record supplies no comparable cost/energy dataset, verified permit for a proposed route, passed product-use gate or demonstrated detoxification ([Stage-4 evidence limits](https://raw.githubusercontent.com/abdo2048/butt-lab/4bf6bd8/panels/batch-01/stage-4/round-01/judge.md)). No claim is made that no company has such evidence privately; the conclusion is limited to what was located, read and accepted in this batch.
 
 The companion report, `reports/final/validation-and-open-questions.md`, defines falsifiable claims, decisive evidence needs and unresolved acceptance bases without authorizing their execution. Stage 5 closes scoped desk synthesis for operator review, not a new research gate or permission to experiment; **no validation, no safety claim, no novelty claim, and no experiment authorized** remain the controlling boundaries.
+
+**Next:** the companion [validation-and-open-questions](validation-and-open-questions.html)
+report is the measuring list behind this synthesis, and the [ranking](../ranking.html) shows
+where each scored route sits.

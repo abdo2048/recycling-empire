@@ -13,11 +13,10 @@ prior_project_hypotheses_inherited: [inventions/candidate-hypotheses-01.md H1/H2
 ```
 (Keep the block above as the file's metadata; the site builder reads it.)
 
-This is a method the AI invented, assembled from the best parts of the plans on this site. Its
-purpose is not a product but a measurement: to weigh and assay every stream that comes out, so
-that nobody has to guess where the nicotine and the metals went. No published method in this field
-has ever produced that balance — that is the gap this one is built to close. Nothing in it has
-been run, and two of its five output streams are blocked until a lab measures the metals in them.
+This is a method the AI invented. Its purpose is not a product but a measurement: to weigh and
+assay every stream, so nobody has to guess where the nicotine and the metals went. No published
+method in this field reports one — that is the gap it is built to close. Nothing in it has been
+run, and two of its five streams are blocked until the metals are measured.
 
 <!--FIG:inv01-five-streams-->
 
