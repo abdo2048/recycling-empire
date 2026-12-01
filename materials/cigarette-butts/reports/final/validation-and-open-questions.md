@@ -144,5 +144,5 @@ No experiment, pilot, company contact, purchase or physical validation is author
 The immediate next desk priority, if separately commissioned, is full-text verification of FR3066128B1 to separate F1 disclosure from J-H-01 assumptions, while preserving F3 dissent and the unresolved metadata record ([judge's nominated next desk step](https://raw.githubusercontent.com/abdo2048/butt-lab/4bf6bd8/panels/batch-01/stage-4/round-01/judge.md)). That retrieval is not a further stage automatically launched by this report; Stage 5 ends with scoped desk synthesis and operator review.
 
 **Next:** [the batch-01 synthesis](batch-01-synthesis.html) is the argument this measuring
-list accompanies, and the [metals gate](../metals-gate.html) explains the one measurement that
+list accompanies, and the [metals gate](../../metals-gate.html) explains the one measurement that
 unblocks the most.

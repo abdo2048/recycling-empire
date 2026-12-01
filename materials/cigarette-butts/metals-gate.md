@@ -84,7 +84,8 @@ published. Everything else on the shelf is desk work that ends at the same place
 
 **Next:** the [ranking](ranking.html) scores every route against this gate, and its
 [test-first list](ranking.html#test-first-for-the-team) orders the experiments by how much they
-change what we know.
+change what we know — the [ICP-MS plan](icp-ms-plan.html) turns its first item into a protocol a
+qualified lab could run tomorrow.
 
 ## Sources
 

@@ -120,5 +120,5 @@ No experiment or pilot was performed in this synthesis, and the accepted record 
 The companion report, `reports/final/validation-and-open-questions.md`, defines falsifiable claims, decisive evidence needs and unresolved acceptance bases without authorizing their execution. Stage 5 closes scoped desk synthesis for operator review, not a new research gate or permission to experiment; **no validation, no safety claim, no novelty claim, and no experiment authorized** remain the controlling boundaries.
 
 **Next:** the companion [validation-and-open-questions](validation-and-open-questions.html)
-report is the measuring list behind this synthesis, and the [ranking](../ranking.html) shows
+report is the measuring list behind this synthesis, and the [ranking](../../ranking.html) shows
 where each scored route sits.

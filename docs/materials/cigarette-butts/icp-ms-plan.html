@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ICP-MS plan</title>
+<meta name="doc-root" content="../../">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="topnav" aria-label="Primary">
+    <a class="brand" href="../../index.html">Recycling<em>Empire</em></a>
+    <a href="../../index.html#materials">Materials</a>
+    <a href="../../playbook.html">Playbook</a>
+    <a href="../../site-design.html">Site design</a>
+    <button id="searchbtn" type="button" aria-label="Search">Search <kbd>Ctrl K</kbd></button>
+  </nav>
+</header>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../index.html#materials">Materials</a></li><li aria-current="page">The ICP-MS plan</li></ol></nav>
+<main id="main" class="">
+<aside class="side" aria-label="Material sections"><h2>Cigarette butts</h2><details class="secdisc" open><summary>Sections</summary><nav aria-label="Material sections"><p class="sgroup">Reader path</p><a href="index.html">Overview</a><a href="problem.html">The problem</a><a href="metals-gate.html">The metals gate</a><a class="on" href="icp-ms-plan.html">ICP-MS plan</a><a href="ranking.html">Ranking</a><a href="methods/index.html">Action plans</a><a href="glossary.html">Glossary</a><a href="reports/index.html">Final reports</a><p class="sgroup">Project internals</p><a href="methods/cards.html">Summary cards</a><a href="registry.html">Registry</a><a href="inventions/index.html">Inventions</a><a href="sources/index.html">Sources</a><a href="research/index.html">Research shelf</a><a href="charter.html">Charter</a><a href="state.html">State</a><a href="log.html">Log</a><a href="migration-note.html">Migration note</a></nav></details></aside>
+<article class="content">
+  <p class="kicker">The measurement plan</p><h1>The ICP-MS plan</h1>
+  
+  <p>This is the plan for the one measurement every recycling route here is waiting on: a trace-metal
+test that tells us how much cadmium, lead, arsenic and mercury ends up in a recovered product. It
+fixes the samples, the equipment and the pass rules before any lab work. It does not report
+results — nothing has been run; the predicted numbers come from litter studies, not local
+material.</p>
+<h2 id="0-summary-card">0. Summary card</h2>
+<p><strong>What it does.</strong> One test — run on feed and on a route's first-run output streams — decides
+whether the metals <span class="gloss" tabindex="0" data-tip="Stop-condition — a rule set by the project charter that stops a line of work until it is satisfied; here, the metals gate.">stop-condition</span> can lift for that route, and delivers the field's first
+measured metals <span class="gloss" tabindex="0" data-tip="Mass balance — an account of where all the input mass ended up. No published method in this field has published a complete one for toxins; that gap is what the invented route exists to fill.">mass balance</span> for a cigarette-butt recycling process.</p>
+<p><strong>How it works, step by step.</strong></p>
+<ul>
+<li>
+<p><strong>Dry, mill and homogenize</strong> the feedstock and every stream to be assayed, with a moisture
+  split so results can be reported on a <span class="gloss" tabindex="0" data-tip="Dry basis — the weight after all water has been removed, so two samples can be compared fairly.">dry basis</span>.</p>
+</li>
+<li>
+<p><strong>Digest</strong> each solid in hot concentrated acids inside a sealed microwave vessel; preserve the
+  water streams acidified.</p>
+</li>
+<li>
+<p><strong>Read</strong> the four gate metals — plus chromium, nickel and selenium — on an <span class="gloss" tabindex="0" data-tip="ICP-MS — inductively coupled plasma mass spectrometry, the machine that measures metals at the parts-per-billion level. Every metals claim on this site depends on it.">ICP-MS</span> (the routine
+  trace-metal test that reads amounts down to parts per billion); run mercury on a separate
+  aliquot by thermal decomposition, because mercury evaporates out of acid digests.</p>
+</li>
+<li>
+<p><strong>Close the mass balance</strong>: each stream's weighed mass × its measured concentration, summed
+  against the feed.</p>
+</li>
+</ul>
+<p><strong>How well it is proven.</strong> The instrument and the standard methods are routine, accredited
+commercial practice — nothing invented. The sample masses, quality-control windows and decision
+rules in this plan are proposals authored at a desk; the lab's own accredited procedures govern
+wherever they differ.</p>
+<p><strong>What could go wrong.</strong> Sampling contamination or a bad digestion invalidates results quietly —
+blanks, spikes and certified reference materials are in the plan to catch exactly that. Mercury's
+documented litter levels sit close to what routine instruments can see, so its margins are the
+thinnest in this plan (§5).</p>
+<p><strong>What a team would do next.</strong> Take the sample table (§4) to an accredited commercial lab, get
+quotes, and run the feed first — it needs no processing line at all.</p>
+<h2 id="1-why-this-test-comes-first">1. Why this test comes first</h2>
+<p>The charter's metals stop-condition binds every page on this site: Cd/Pb/As/Hg uncharacterised
+means the route is on hold for product-facing work. <sup class="cite" tabindex="0" data-tip="S1 — The project's charter, §Safety (the stop-condition binds all product-f" aria-label="source 1: The project's charter, §Safety (the stop-condition binds all product-f">1</sup> It is the wall every route shares — the
+ranking's test-first list opens with this exact assay, with the analyte list and sample classes
+already fixed there. <sup class="cite" tabindex="0" data-tip="S8 — Ranking" aria-label="source 8: Ranking">8</sup> The gate page records what is known (metals in <strong>litter</strong>) and what is
+not (metals in any <strong>product</strong>): the litter anchors come from two peer-reviewed studies of butts
+collected from beaches, and no published recycling study includes a metals assay of its own
+product. <sup class="cite"><a href="sources/dobaradaran-2017-tc-metals.html" data-tip="S3 — Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b" aria-label="source 3: Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b">3</a></sup> <sup class="cite"><a href="sources/dobaradaran-2018-espr-hg-pb.html" data-tip="S4 — Cigarette butts abundance and association of mercury and lead along th" aria-label="source 4: Cigarette butts abundance and association of mercury and lead along th">4</a></sup> <sup class="cite" tabindex="0" data-tip="S2 — M-01 gap-fill row 11 (): metals in product" aria-label="source 2: M-01 gap-fill row 11 (): metals in product">2</sup></p>
+<p>Measuring is the cheapest experiment that changes the most. The gate page lists the five
+consequences — lift or confirm the gate for the assayed route, turn the concentration prediction
+into a magnitude, unblock the invention's gated streams if they pass, deliver the corpus's first
+measured mass balance, and set the disposal plan for the waste streams. <sup class="cite" tabindex="0" data-tip="S6 — INV-01" aria-label="source 6: INV-01">6</sup> This plan is the
+protocol for all five.</p>
+<p><span class="gloss" tabindex="0" data-tip="Ties — which open question this test would settle, named by its row in the method's gap-fill table.">Ties</span>, verbatim from the ranking's test-first item 1: the charter stop-condition; <a class="cref" href="methods/M-01-mego-wash.html" data-tip="action plan M-01 — Mego! water-wash cellulose acetate recovery (FR3066128B1). a method the project turned into a step-by-step plan you could test in a lab: what is disclosed, what is an estimate, and how to check it. M-01 to M-08 are the eight priority methods.">M-01</a> row 11,
+<a class="cref" href="methods/M-02-defenzo-solvent.html" data-tip="action plan M-02 — De Fenzo polarity-graded water/ethanol CA purification + acetone film . a method the project turned into a step-by-step plan you could test in a lab: what is disclosed, what is an estimate, and how to check it. M-01 to M-08 are the eight priority methods.">M-02</a> row 9, <a class="cref" href="methods/M-03-unb-alkaline-pulping.html" data-tip="action plan M-03 — UnB alkaline pulping of cigarette butts to cellulose pulp (BR0305004B1. a method the project turned into a step-by-step plan you could test in a lab: what is disclosed, what is an estimate, and how to check it. M-01 to M-08 are the eight priority methods.">M-03</a> row 8, <a class="cref" href="methods/M-04-keenat-dry-thermal.html" data-tip="action plan M-04 — Keenat dry thermal decontamination + extrusion compound (FR3110470A1). a method the project turned into a step-by-step plan you could test in a lab: what is disclosed, what is an estimate, and how to check it. M-01 to M-08 are the eight priority methods.">M-04</a> row 10, <a class="cref" href="methods/M-05-tchaomegot-sc-co2.html" data-tip="action plan M-05 — TchaoMegot supercritical CO2 fiber cleaning (FR3102180A1 family). a method the project turned into a step-by-step plan you could test in a lab: what is disclosed, what is an estimate, and how to check it. M-01 to M-08 are the eight priority methods.">M-05</a> row 6, <a class="cref" href="methods/M-06-terracycle-trade-secret.html" data-tip="action plan M-06 — TerraCycle cigarette waste route (trade-secret process). a method the project turned into a step-by-step plan you could test in a lab: what is disclosed, what is an estimate, and how to check it. M-01 to M-08 are the eight priority methods.">M-06</a> row 10, <a class="cref" href="methods/M-07-pyrolysis-triacetin.html" data-tip="action plan M-07 — Pyrolysis energy/product recovery from cigarette butts (Yousef 2023 JA. a method the project turned into a step-by-step plan you could test in a lab: what is disclosed, what is an estimate, and how to check it. M-01 to M-08 are the eight priority methods.">M-07</a> row 4; <a class="cref" href="inventions/INV-01-split-loop-refinery.html" data-tip="invented route INV-01 — Split-loop butt refinery (mass-balance-first pilot route). a method the AI designed from parts of the other methods; a proposal, not a tested process.">INV-01</a> <span class="gloss" tabindex="0" data-tip="Falsifier — the test whose result would prove the idea wrong. Every invented proposal here carries one, because an idea that cannot be proved wrong cannot be tested.">falsifier</span> 4.
+<sup class="cite" tabindex="0" data-tip="S8 — Ranking" aria-label="source 8: Ranking">8</sup> Each of those rows names ICP-MS as the test that closes its gap; this page makes one
+protocol out of the nine.</p>
+<h2 id="2-what-is-measured-and-why-these-analytes">2. What is measured, and why these analytes</h2>
+<p><strong>The four gate metals — mandatory.</strong> Cadmium (Cd), lead (Pb), arsenic (As), mercury (Hg). The
+stop-condition names exactly these four. <sup class="cite" tabindex="0" data-tip="S1 — The project's charter, §Safety (the stop-condition binds all product-f" aria-label="source 1: The project's charter, §Safety (the stop-condition binds all product-f">1</sup></p>
+<p><strong>Three riders — nickel (Ni), chromium (Cr), selenium (Se).</strong> The ranking's test-first item
+already fixes this set: "ICP-MS (Cd, Pb, As, Hg + Cr, Ni, Se)". <sup class="cite" tabindex="0" data-tip="S8 — Ranking" aria-label="source 8: Ranking">8</sup> The 2017 litter study also
+anchors Ni in beach butts; Cr and Se have no litter anchor in the corpus at all — the feed run in
+§4 would give the project its first numbers for them. <sup class="cite"><a href="sources/dobaradaran-2017-tc-metals.html" data-tip="S3 — Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b" aria-label="source 3: Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b">3</a></sup></p>
+<p><strong>Five enrichers — free with the same run.</strong> The 2017 study also reports iron (Fe), copper (Cu),
+zinc (Zn) and manganese (Mn) in the same butts, at concentrations thousands of times the gate
+metals; measuring them costs nothing extra once the instrument runs, and their higher masses make
+the mass balance (§7) easier to close. <sup class="cite"><a href="sources/dobaradaran-2017-tc-metals.html" data-tip="S3 — Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b" aria-label="source 3: Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b">3</a></sup></p>
+<p><strong>Standard methods, named so the team and the lab speak the same language.</strong> <span class="hl hl-ai_inference" tabindex="0" data-tip="ai inference — reasoned from sources; the chain is shown and the claim is falsifiable" aria-label="evidence: ai inference">The selections below
+are <span class="tag tag-ai_inference tag-embedded" tabindex="0" data-tip="ai inference — reasoned from sources; the chain is shown and the claim is falsifiable" title="ai inference — reasoned from sources; the chain is shown and the claim is falsifiable">ai inference</span></span> — mainstream, accredited choices, not the only ones; the lab's own
+accreditation governs:</p>
+<ul>
+<li>
+<p><strong>Digestion of solids:</strong> microwave-assisted acid digestion in sealed vessels
+  (HNO3 + H2O2 chemistry) — the class of method standardised as EPA 3052. <sup class="cite" tabindex="0" data-tip="S9 — Standard-method anchors, named for lab communication, selection : EPA " aria-label="source 9: Standard-method anchors, named for lab communication, selection : EPA ">9</sup></p>
+</li>
+<li>
+<p><strong>Determination by ICP-MS</strong> (inductively coupled plasma mass spectrometry — a plasma rips the
+  sample's atoms apart and the instrument weighs the individual ions): EPA 6020B / ISO 17294-2.
+  <sup class="cite" tabindex="0" data-tip="S9 — Standard-method anchors, named for lab communication, selection : EPA " aria-label="source 9: Standard-method anchors, named for lab communication, selection : EPA ">9</sup></p>
+</li>
+<li>
+<p><strong>Mercury, separate aliquot:</strong> direct thermal decomposition with gold amalgamation and atomic
+  absorption readout (EPA 7473, "direct mercury analyzer" instruments), chosen over acid-digestion
+  ICP-MS because mercury volatilises during digestion and remembers its way back through the
+  instrument. An ICP-MS lab that stabilises digests with gold and proves a low mercury reading can
+  substitute. <sup class="cite" tabindex="0" data-tip="S9 — Standard-method anchors, named for lab communication, selection : EPA " aria-label="source 9: Standard-method anchors, named for lab communication, selection : EPA ">9</sup></p>
+</li>
+</ul>
+<p>Two instrument notes that matter for this matrix, both <span class="tag tag-ai_inference tag-embedded tag-dot" tabindex="0" data-tip="ai inference — reasoned from sources; the chain is shown and the claim is falsifiable" title="ai inference — reasoned from sources; the chain is shown and the claim is falsifiable" aria-label="ai inference"></span>:</p>
+<ul>
+<li>
+<p><strong>Arsenic reads at the same mass as a chlorine artefact</strong> (mass 75; the plasma's argon pairs
+  with chlorine to imitate arsenic). The instrument must run a collision/reaction cell mode
+  (helium is the common one) to separate them — a standard capability, but it must be specified,
+  or arsenic results come back inflated.</p>
+</li>
+<li>
+<p><strong>Mercury carries over between samples</strong> (it adsorbs to tubing and elutes slowly). A gold
+  rinse solution between samples is the standard countermeasure.</p>
+</li>
+</ul>
+<h2 id="3-expected-magnitude-the-desk-calculation-before-the-lab-runs">3. Expected magnitude — the desk calculation before the lab runs</h2>
+<p>The corpus's concentration prediction currently has a direction but no size (<a class="cref" href="inventions/INV-01-split-loop-refinery.html" data-tip="invented route INV-01 — Split-loop butt refinery (mass-balance-first pilot route). a method the AI designed from parts of the other methods; a proposal, not a tested process.">INV-01</a> falsifier 4
+asks exactly for this calculation). <sup class="cite" tabindex="0" data-tip="S6 — INV-01" aria-label="source 6: INV-01">6</sup> Here it is, computed: multiply the documented litter
+concentrations by a 10 kg feed — the bench scale of the invention. Every number inherits the
+litter studies' wet-basis caveat (they published as-collected material; moisture unstated). <sup class="cite"><a href="sources/dobaradaran-2017-tc-metals.html" data-tip="S3 — Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b" aria-label="source 3: Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b">3</a></sup>
+<sup class="cite"><a href="sources/dobaradaran-2018-espr-hg-pb.html" data-tip="S4 — Cigarette butts abundance and association of mercury and lead along th" aria-label="source 4: Cigarette butts abundance and association of mercury and lead along th">4</a></sup></p>
+<div class="tblwrap"><table class="tbl">
+<thead>
+<tr>
+<th>Metal</th>
+<th>Documented in beach litter</th>
+<th>Expected in 10 kg of feed</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cd</td>
+<td>0.16–0.67 <span class="gloss" tabindex="0" data-tip="µg/g — micrograms per gram, units for metal concentrations in solid material (equal to mg/kg).">µg/g</span></td>
+<td>1.6–6.7 mg</td>
+<td><span class="hl hl-source_supported" tabindex="0" data-tip="source supported — stated by a cited primary source (URL/section, units, mass basis)" aria-label="evidence: source supported"><span class="tag tag-source_supported tag-embedded" tabindex="0" data-tip="source supported — stated by a cited primary source (URL/section, units, mass basis)" title="source supported — stated by a cited primary source (URL/section, units, mass basis)">source supported</span> range <sup class="cite"><a href="sources/dobaradaran-2017-tc-metals.html" data-tip="S3 — Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b" aria-label="source 3: Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b">3</a></sup> × feed mass</span></td>
+</tr>
+<tr>
+<td>As</td>
+<td>0.12–0.48 µg/g</td>
+<td>1.2–4.8 mg</td>
+<td><span class="hl hl-source_supported" tabindex="0" data-tip="source supported — stated by a cited primary source (URL/section, units, mass basis)" aria-label="evidence: source supported"><span class="tag tag-source_supported tag-embedded" tabindex="0" data-tip="source supported — stated by a cited primary source (URL/section, units, mass basis)" title="source supported — stated by a cited primary source (URL/section, units, mass basis)">source supported</span> range <sup class="cite"><a href="sources/dobaradaran-2017-tc-metals.html" data-tip="S3 — Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b" aria-label="source 3: Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b">3</a></sup> × feed mass</span></td>
+</tr>
+<tr>
+<td>Pb</td>
+<td>0.65–8.63 <span class="gloss" tabindex="0" data-tip="mg/kg — milligrams per kilogram, the usual units for metal concentrations in solid material (equal to µg/g).">mg/kg</span></td>
+<td>6.5–86.3 mg</td>
+<td><span class="hl hl-source_supported" tabindex="0" data-tip="source supported — stated by a cited primary source (URL/section, units, mass basis)" aria-label="evidence: source supported"><span class="tag tag-source_supported tag-embedded" tabindex="0" data-tip="source supported — stated by a cited primary source (URL/section, units, mass basis)" title="source supported — stated by a cited primary source (URL/section, units, mass basis)">source supported</span> range <sup class="cite"><a href="sources/dobaradaran-2018-espr-hg-pb.html" data-tip="S4 — Cigarette butts abundance and association of mercury and lead along th" aria-label="source 4: Cigarette butts abundance and association of mercury and lead along th">4</a></sup> × feed mass</span></td>
+</tr>
+<tr>
+<td>Hg</td>
+<td>0.0025–0.08632 mg/kg</td>
+<td>0.025–0.863 mg</td>
+<td><span class="hl hl-source_supported" tabindex="0" data-tip="source supported — stated by a cited primary source (URL/section, units, mass basis)" aria-label="evidence: source supported"><span class="tag tag-source_supported tag-embedded" tabindex="0" data-tip="source supported — stated by a cited primary source (URL/section, units, mass basis)" title="source supported — stated by a cited primary source (URL/section, units, mass basis)">source supported</span> range <sup class="cite"><a href="sources/dobaradaran-2018-espr-hg-pb.html" data-tip="S4 — Cigarette butts abundance and association of mercury and lead along th" aria-label="source 4: Cigarette butts abundance and association of mercury and lead along th">4</a></sup> × feed mass</span></td>
+</tr>
+<tr>
+<td>Ni</td>
+<td>1.13–3.27 µg/g</td>
+<td>11–33 mg</td>
+<td><span class="tag tag-source_supported tag-embedded tag-dot" tabindex="0" data-tip="source supported — stated by a cited primary source (URL/section, units, mass basis)" title="source supported — stated by a cited primary source (URL/section, units, mass basis)" aria-label="source supported"></span> <sup class="cite"><a href="sources/dobaradaran-2017-tc-metals.html" data-tip="S3 — Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b" aria-label="source 3: Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b">3</a></sup></td>
+</tr>
+<tr>
+<td>Cu</td>
+<td>4.29–12.29 µg/g</td>
+<td>43–123 mg</td>
+<td><span class="tag tag-source_supported tag-embedded tag-dot" tabindex="0" data-tip="source supported — stated by a cited primary source (URL/section, units, mass basis)" title="source supported — stated by a cited primary source (URL/section, units, mass basis)" aria-label="source supported"></span> <sup class="cite"><a href="sources/dobaradaran-2017-tc-metals.html" data-tip="S3 — Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b" aria-label="source 3: Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b">3</a></sup></td>
+</tr>
+<tr>
+<td>Zn</td>
+<td>6.39–21.17 µg/g</td>
+<td>64–212 mg</td>
+<td><span class="tag tag-source_supported tag-embedded tag-dot" tabindex="0" data-tip="source supported — stated by a cited primary source (URL/section, units, mass basis)" title="source supported — stated by a cited primary source (URL/section, units, mass basis)" aria-label="source supported"></span> <sup class="cite"><a href="sources/dobaradaran-2017-tc-metals.html" data-tip="S3 — Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b" aria-label="source 3: Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b">3</a></sup></td>
+</tr>
+<tr>
+<td>Mn</td>
+<td>38.29–123.1 µg/g</td>
+<td>383–1,231 mg</td>
+<td><span class="tag tag-source_supported tag-embedded tag-dot" tabindex="0" data-tip="source supported — stated by a cited primary source (URL/section, units, mass basis)" title="source supported — stated by a cited primary source (URL/section, units, mass basis)" aria-label="source supported"></span> <sup class="cite"><a href="sources/dobaradaran-2017-tc-metals.html" data-tip="S3 — Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b" aria-label="source 3: Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b">3</a></sup></td>
+</tr>
+<tr>
+<td>Fe</td>
+<td>79.01–244.97 µg/g</td>
+<td>790–2,450 mg</td>
+<td><span class="tag tag-source_supported tag-embedded tag-dot" tabindex="0" data-tip="source supported — stated by a cited primary source (URL/section, units, mass basis)" title="source supported — stated by a cited primary source (URL/section, units, mass basis)" aria-label="source supported"></span> <sup class="cite"><a href="sources/dobaradaran-2017-tc-metals.html" data-tip="S3 — Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b" aria-label="source 3: Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b">3</a></sup></td>
+</tr>
+<tr>
+<td>Cr</td>
+<td>not anchored</td>
+<td>—</td>
+<td><span class="hl hl-parameter_not_located" tabindex="0" data-tip="parameter not located — no number exists at the required basis; what to measure is stated instead" aria-label="evidence: parameter not located"><span class="tag tag-parameter_not_located tag-embedded" tabindex="0" data-tip="parameter not located — no number exists at the required basis; what to measure is stated instead" title="parameter not located — no number exists at the required basis; what to measure is stated instead">parameter not located</span> (first measured here)</span></td>
+</tr>
+<tr>
+<td>Se</td>
+<td>not anchored</td>
+<td>—</td>
+<td><span class="hl hl-parameter_not_located" tabindex="0" data-tip="parameter not located — no number exists at the required basis; what to measure is stated instead" aria-label="evidence: parameter not located"><span class="tag tag-parameter_not_located tag-embedded" tabindex="0" data-tip="parameter not located — no number exists at the required basis; what to measure is stated instead" title="parameter not located — no number exists at the required basis; what to measure is stated instead">parameter not located</span> (first measured here)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The multiplication itself and every range column are <span class="hl hl-ai_inference" tabindex="0" data-tip="ai inference — reasoned from sources; the chain is shown and the claim is falsifiable · ai proposal — invented or estimated by the AI; testable assumption; needs reasoning + falsifier" aria-label="evidence: ai inference + ai proposal"><span class="tag tag-ai_inference tag-embedded" tabindex="0" data-tip="ai inference — reasoned from sources; the chain is shown and the claim is falsifiable" title="ai inference — reasoned from sources; the chain is shown and the claim is falsifiable">ai inference</span>: arithmetic on the shelf
+numbers (computed, shown), under one explicit transferability assumption — <span class="tag tag-ai_proposal tag-embedded" tabindex="0" data-tip="ai proposal — invented or estimated by the AI; testable assumption; needs reasoning + falsifier" title="ai proposal — invented or estimated by the AI; testable assumption; needs reasoning + falsifier">ai proposal</span>: <strong>beach
+litter from the Persian Gulf approximates local feedstock within roughly an order of magnitude.</strong></span>
+It may not: local smoking mixtures, climates and collection streams differ. That assumption is
+precisely what the feed measurement in §4 tests, which is why the plan measures the feed first and
+lets its numbers supersede this table. <sup class="cite"><a href="sources/dobaradaran-2017-tc-metals.html" data-tip="S3 — Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b" aria-label="source 3: Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b">3</a></sup> <sup class="cite"><a href="sources/dobaradaran-2018-espr-hg-pb.html" data-tip="S4 — Cigarette butts abundance and association of mercury and lead along th" aria-label="source 4: Cigarette butts abundance and association of mercury and lead along th">4</a></sup></p>
+<p>What the table already says, before any lab runs: the gate metals ride in grams-scale against a
+10 kg batch — small enough to miss, large enough to matter for a product claim — and the four
+gate metals together are predicted at roughly 9–98 mg per 10 kg feed, i.e. under 0.001 <span class="gloss" tabindex="0" data-tip="wt% — weight percent: grams of a substance per 100 grams of the material, water included unless stated otherwise.">wt%</span> of the
+feed even at the ceiling. <sup class="cite" tabindex="0" data-tip="S6 — INV-01" aria-label="source 6: INV-01">6</sup></p>
+<h2 id="4-samples-what-to-collect-how-much-how-kept">4. Samples — what to collect, how much, how kept</h2>
+<p>Order matters: <strong>the feed first</strong> (it needs no processing line), then the first-run streams of
+whichever route the team runs. The classes below are the ranking's list, made concrete. <span class="hl hl-ai_proposal" tabindex="0" data-tip="ai proposal — invented or estimated by the AI; testable assumption; needs reasoning + falsifier" aria-label="evidence: ai proposal"><sup class="cite" tabindex="0" data-tip="S8 — Ranking" aria-label="source 8: Ranking">8</sup>
+Every mass, container and preservation step is <span class="tag tag-ai_proposal tag-embedded" tabindex="0" data-tip="ai proposal — invented or estimated by the AI; testable assumption; needs reasoning + falsifier" title="ai proposal — invented or estimated by the AI; testable assumption; needs reasoning + falsifier">ai proposal</span></span> — standard trace-metal practice, not
+lab law; the lab's sampling handbook governs.</p>
+<div class="tblwrap"><table class="tbl">
+<thead>
+<tr>
+<th>#</th>
+<th>Sample</th>
+<th>What it is</th>
+<th>Amount</th>
+<th>Container / keeping</th>
+<th>Replicates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F1 — mechanical / physical. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F1</a></td>
+<td>Raw feedstock</td>
+<td>dried, milled whole butts, homogenized</td>
+<td>≥200 g</td>
+<td>HDPE jar, ambient</td>
+<td>3 independent digests</td>
+</tr>
+<tr>
+<td><a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F2 — thermal. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F2</a></td>
+<td>Moisture split</td>
+<td>same homogenate, separate aliquot</td>
+<td>≥10 g</td>
+<td>sealed vial</td>
+<td>2 (oven 105 °C to constant mass)</td>
+</tr>
+<tr>
+<td><a class="cref" href="inventions/scientist-inventor-batch-02-proposals.html" data-tip="batch-02 proposal P1 — M01-Gate. one of five component ideas the AI produced in the inventing round; parts, not complete routes.">P1</a></td>
+<td>Product — recovered cellulose acetate</td>
+<td>the washed filter powder (water-wash route) or polish output</td>
+<td>≥50 g</td>
+<td>HDPE jar</td>
+<td class="n">2</td>
+</tr>
+<tr>
+<td><a class="cref" href="inventions/scientist-inventor-batch-02-proposals.html" data-tip="batch-02 proposal P2 — J-H-01-M. one of five component ideas the AI produced in the inventing round; parts, not complete routes.">P2</a></td>
+<td>Product — paper pulp</td>
+<td>the sink-stream pulp, as drained</td>
+<td>≥100 g as-received</td>
+<td>HDPE jar, ambient</td>
+<td>2 (+ moisture split)</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>Concentrate — clarifier/recycler sludge</td>
+<td>the solids the wastewater stream leaves behind</td>
+<td>≥50 g</td>
+<td>glass jar, ambient</td>
+<td class="n">2</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Concentrate — <span class="gloss" tabindex="0" data-tip="Pyrolysis — heating waste in the absence of oxygen, which breaks it into oil, gas and char instead of burning it.">pyrolysis</span> char</td>
+<td>only if a thermal route runs</td>
+<td>≥50 g</td>
+<td>HDPE jar</td>
+<td class="n">2</td>
+</tr>
+<tr>
+<td>W1</td>
+<td>Spent process water</td>
+<td>composite of wash tanks over one run</td>
+<td>≥500 mL</td>
+<td>HDPE bottle, acidified to pH &lt; 2 with HNO3</td>
+<td class="n">2</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>Fired and unfired brick specimens</td>
+<td>only if the brick matrix runs on local feed</td>
+<td>per leach protocol</td>
+<td>per leach protocol</td>
+<td>per leach protocol</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notes, each <span class="tag tag-ai_proposal tag-embedded tag-dot" tabindex="0" data-tip="ai proposal — invented or estimated by the AI; testable assumption; needs reasoning + falsifier" title="ai proposal — invented or estimated by the AI; testable assumption; needs reasoning + falsifier" aria-label="ai proposal"></span>:</p>
+<ul>
+<li>
+<p><strong>Mill to under 0.5 mm and mix thoroughly</strong> before sub-sampling — trace metals hide in the fines
+  (the ash fraction), and a non-homogenized jar gives two different answers from the same batch.</p>
+</li>
+<li>
+<p><strong>Do not grind in metal equipment that sheds the analytes</strong> (hardened-steel blades carry iron,
+  and chromium steel carries its namesake); ceramic or tungsten-carbide milling surfaces are the
+  clean choice for the gate metals.</p>
+</li>
+<li>
+<p><strong>The invention's five streams</strong> map onto this table as: its recovered-filter stream → <a class="cref" href="inventions/scientist-inventor-batch-02-proposals.html" data-tip="batch-02 proposal P1 — M01-Gate. one of five component ideas the AI produced in the inventing round; parts, not complete routes.">P1</a>, its
+  pulp stream → <a class="cref" href="inventions/scientist-inventor-batch-02-proposals.html" data-tip="batch-02 proposal P2 — J-H-01-M. one of five component ideas the AI produced in the inventing round; parts, not complete routes.">P2</a>, its concentrated-hazardous-solids stream → C1, its char stream → C2, its
+  process liquor → W1. Sampling those five on the invention's first run is what lets §7 close a
+  mass balance around the whole route. <sup class="cite" tabindex="0" data-tip="S6 — INV-01" aria-label="source 6: INV-01">6</sup></p>
+</li>
+<li>
+<p><strong>Blind duplicates</strong>: the lab should receive the replicate aliquots unlabelled as replicates,
+  coded by the team, so the lab cannot unconsciously match them.</p>
+</li>
+</ul>
+<h2 id="5-how-sensitive-must-the-test-be-the-detection-limit-arithmetic">5. How sensitive must the test be — the detection-limit arithmetic</h2>
+<p><span class="hl hl-ai_inference" tabindex="0" data-tip="ai inference — reasoned from sources; the chain is shown and the claim is falsifiable" aria-label="evidence: ai inference">Routine solution-phase detection limits for these elements on a modern ICP-MS in collision mode
+are around 0.001–0.05 µg/L of digest <span class="tag tag-ai_inference tag-embedded" tabindex="0" data-tip="ai inference — reasoned from sources; the chain is shown and the claim is falsifiable" title="ai inference — reasoned from sources; the chain is shown and the claim is falsifiable">ai inference</span></span> (instrument- and lab-specific; the lab's own
+verified MDL governs). With 0.5 g digested into 50.0 mL, every 1 µg/g in the solid becomes
+10 µg/L in the solution — arithmetic, shown: (0.5 g × 1 µg/g) / 0.050 L = 10 µg/L. So the solid
+equivalent of a routine solution limit is ~1–5 <span class="gloss" tabindex="0" data-tip="ng/g — nanograms per gram: one part in a billion (equal to µg/kg). The scale metals appear at in litter.">ng/g</span>. The requirement this plan sets, and the room
+it leaves against the documented litter levels:</p>
+<div class="tblwrap"><table class="tbl">
+<thead>
+<tr>
+<th>Metal</th>
+<th>Required solid-basis MDL</th>
+<th>Documented litter floor–ceiling</th>
+<th>Headroom below floor</th>
+<th>Detect 10% of floor?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cd</td>
+<td>≤ 5 ng/g</td>
+<td>160–670 ng/g</td>
+<td>32–134×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>As</td>
+<td>≤ 5 ng/g</td>
+<td>120–480 ng/g</td>
+<td>24–96×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Pb</td>
+<td>≤ 5 ng/g</td>
+<td>650–8,630 ng/g</td>
+<td>130–1,726×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Hg</td>
+<td>≤ 1 ng/g</td>
+<td>2.5–86 ng/g</td>
+<td>2.5–86×</td>
+<td>not at MDL 1 — needs ≤ 0.25 ng/g</td>
+</tr>
+<tr>
+<td>Ni/Cu/Zn/Mn/Fe</td>
+<td>≤ 5 ng/g</td>
+<td>1,130–244,970 ng/g</td>
+<td>≥ 226×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Cr, Se</td>
+<td>≤ 5 ng/g</td>
+<td>no anchor (§3)</td>
+<td>—</td>
+<td>first anchors come from the feed run</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="hl hl-ai_inference" tabindex="0" data-tip="ai inference — reasoned from sources; the chain is shown and the claim is falsifiable" aria-label="evidence: ai inference">Computed from the litter anchors <sup class="cite"><a href="sources/dobaradaran-2017-tc-metals.html" data-tip="S3 — Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b" aria-label="source 3: Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b">3</a></sup> <sup class="cite"><a href="sources/dobaradaran-2018-espr-hg-pb.html" data-tip="S4 — Cigarette butts abundance and association of mercury and lead along th" aria-label="source 4: Cigarette butts abundance and association of mercury and lead along th">4</a></sup> and the 1 µg/g → 10 µg/L digestion arithmetic —
+<span class="tag tag-ai_inference tag-embedded" tabindex="0" data-tip="ai inference — reasoned from sources; the chain is shown and the claim is falsifiable" title="ai inference — reasoned from sources; the chain is shown and the claim is falsifiable">ai inference</span></span>. The honest catch is mercury: the plan's MDL 1 ng/g sees the documented litter
+floor 2.5× over, but seeing one tenth of that floor needs a direct-mercury-analyzer-class
+instrument (§2). If the lab's mercury MDL sits above 0.25 ng/g, the mercury result for a clean
+product may legitimately read "&lt; MDL" — and that is still a decisive answer, with the mass
+balance as its partner: "&lt; 1 ng/g" on every product stream means the product holds under ~10 µg
+of mercury per 10 kg feed even if every gram of feed became product, so the non-product streams
+must hold at least 60% of the feed's mercury at the litter floor and at least 98.8% at the litter
+ceiling (computed; §7 rule 5 then verifies where it went). <sup class="cite"><a href="sources/dobaradaran-2017-tc-metals.html" data-tip="S3 — Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b" aria-label="source 3: Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b">3</a></sup> <sup class="cite"><a href="sources/dobaradaran-2018-espr-hg-pb.html" data-tip="S4 — Cigarette butts abundance and association of mercury and lead along th" aria-label="source 4: Cigarette butts abundance and association of mercury and lead along th">4</a></sup></p>
+<h2 id="6-quality-control-how-the-numbers-earn-trust">6. Quality control — how the numbers earn trust</h2>
+<p><span class="hl hl-ai_proposal" tabindex="0" data-tip="ai proposal — invented or estimated by the AI; testable assumption; needs reasoning + falsifier" aria-label="evidence: ai proposal">Every window below is <span class="tag tag-ai_proposal tag-embedded" tabindex="0" data-tip="ai proposal — invented or estimated by the AI; testable assumption; needs reasoning + falsifier" title="ai proposal — invented or estimated by the AI; testable assumption; needs reasoning + falsifier">ai proposal</span></span> (standard trace-metal practice); the lab's accredited QA plan
+governs and supersedes:</p>
+<ul>
+<li>
+<p><strong>Method blank</strong> through the full digestion: every analyte below MDL. A contaminated blank
+  invalidates the batch — no subtraction fudge.</p>
+</li>
+<li>
+<p><strong>Certified reference material</strong> (a plant-tissue standard with certified metal values — for
+  example NIST SRM 1573a, tomato leaves, or SRM 1575a, pine needles; the lab selects per its
+  accreditation), carried through digestion with every batch: recovery 80–120% per analyte.</p>
+</li>
+<li>
+<p><strong>Matrix spike</strong> on one sample per batch (a known spike of the analytes added to a real sample
+  before digestion): recovery 70–130%.</p>
+</li>
+<li>
+<p><strong>Duplicates</strong> as per the sample table (§4), reported as relative percent difference: ≤ 20%
+  between independent digests of the same homogenate.</p>
+</li>
+<li>
+<p><strong>Calibration</strong>: at least five points spanning the expected range, correlation ≥ 0.995, with
+  internal standards (rhodium, indium, bismuth are the usual trio) corrected per reading.</p>
+</li>
+<li>
+<p><strong>Moisture split</strong> (<a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F2 — thermal. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F2</a>) so every result reports twice: as-received and dry-basis — this is what
+  finally removes the litter studies' wet-basis caveat when the feed numbers arrive. <sup class="cite"><a href="sources/dobaradaran-2017-tc-metals.html" data-tip="S3 — Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b" aria-label="source 3: Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b">3</a></sup></p>
+</li>
+</ul>
+<h2 id="7-the-decision-rules-what-the-results-do">7. The decision rules — what the results do</h2>
+<ol>
+<li>
+<p><strong>The gate, lifted or held.</strong> The stop-condition's word is "uncharacterised". <sup class="cite" tabindex="0" data-tip="S1 — The project's charter, §Safety (the stop-condition binds all product-f" aria-label="source 1: The project's charter, §Safety (the stop-condition binds all product-f">1</sup> A completed,
+   QC-valid assay of a route's product streams makes that route "characterised" — the
+   stop-condition's hold on product-facing work can then be reconsidered against whatever limit
+   set applies. A route with no assay stays on hold. This is binary and doesn't wait for good or
+   bad numbers: measurement itself is what lifts the procedural gate.</p>
+</li>
+<li>
+<p><strong>Product claims still wait for a limit set — which is not in this corpus.</strong>
+   <span class="hl hl-parameter_not_located" tabindex="0" data-tip="parameter not located — no number exists at the required basis; what to measure is stated instead" aria-label="evidence: parameter not located"><span class="tag tag-parameter_not_located tag-embedded" tabindex="0" data-tip="parameter not located — no number exists at the required basis; what to measure is stated instead" title="parameter not located — no number exists at the required basis; what to measure is stated instead">parameter not located</span>: which regulatory limits apply (food-contact, toy-safety, building
+   material — each a different regime with its own tables and migration tests) depends on what the
+   team claims the product is, and on jurisdiction.</span> This plan deliberately does not import limit
+   numbers; the measured concentrations are the input that mapping needs.</p>
+</li>
+<li>
+<p><strong>The concentration prediction, sized.</strong> If the product streams read low and the concentrate
+   streams (C1, C2) read high, the corpus's routing prediction — wet stages don't remove bound
+   metals, so they concentrate in the waste streams — is confirmed with magnitudes. <sup class="cite" tabindex="0" data-tip="S6 — INV-01" aria-label="source 6: INV-01">6</sup> If a
+   product stream reads high, that route's product rows re-total in the ranking under a worse
+   metals expectation. <sup class="cite" tabindex="0" data-tip="S8 — Ranking" aria-label="source 8: Ranking">8</sup></p>
+</li>
+<li>
+<p><strong>The first measured metals mass balance.</strong> For each metal: feed mass × feed concentration =
+   Σ (each stream's mass × its concentration) + residual. Report the closure ratio.
+   <span class="hl hl-ai_proposal" tabindex="0" data-tip="ai proposal — invented or estimated by the AI; testable assumption; needs reasoning + falsifier" aria-label="evidence: ai proposal"><span class="tag tag-ai_proposal tag-embedded" tabindex="0" data-tip="ai proposal — invented or estimated by the AI; testable assumption; needs reasoning + falsifier" title="ai proposal — invented or estimated by the AI; testable assumption; needs reasoning + falsifier">ai proposal</span>: closure ≥ 70% accepted, &lt; 70% triggers a sampling/preservation review before any
+   conclusion is drawn.</span> This is the artifact the 2026 critical review could not find in 37 studies
+   — produced as a by-product of the gate test. <sup class="cite" tabindex="0" data-tip="S6 — INV-01" aria-label="source 6: INV-01">6</sup></p>
+</li>
+<li>
+<p><strong>Mercury's thin-margin rule</strong> (§5): a product mercury result below MDL is decisive only
+   together with the mass balance; mercury in the concentrates is what confirms the product's
+   "&lt; MDL" wasn't a lost measurement.</p>
+</li>
+<li>
+<p><strong>The litter anchors, superseded or reinforced.</strong> If the feed (<a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F1 — mechanical / physical. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F1</a>) reads more than an order of
+   magnitude away from the litter ranges, the §3 transferability assumption fails — the desk
+   calculation re-bases to the measured feed, and the beach studies stay what they are: literature
+   anchors for a different matrix. <sup class="cite"><a href="sources/dobaradaran-2017-tc-metals.html" data-tip="S3 — Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b" aria-label="source 3: Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b">3</a></sup> <sup class="cite"><a href="sources/dobaradaran-2018-espr-hg-pb.html" data-tip="S4 — Cigarette butts abundance and association of mercury and lead along th" aria-label="source 4: Cigarette butts abundance and association of mercury and lead along th">4</a></sup></p>
+</li>
+</ol>
+<h2 id="8-who-runs-it-and-what-it-costs">8. Who runs it, and what it costs</h2>
+<p>An accredited commercial analytical laboratory runs this — a qualified facility with a named
+human actor, a risk assessment and lawful waste handling for the spent acids (hot concentrated
+acids in sealed vessels; mercury-bearing standards; spent digests are hazardous waste). Desk
+research authorizes none of it — the charter binds this page like every other. <sup class="cite" tabindex="0" data-tip="S1 — The project's charter, §Safety (the stop-condition binds all product-f" aria-label="source 1: The project's charter, §Safety (the stop-condition binds all product-f">1</sup></p>
+<p><strong>Cost and turnaround:</strong> <span class="hl hl-parameter_not_located" tabindex="0" data-tip="parameter not located — no number exists at the required basis; what to measure is stated instead" aria-label="evidence: parameter not located"><span class="tag tag-parameter_not_located tag-embedded" tabindex="0" data-tip="parameter not located — no number exists at the required basis; what to measure is stated instead" title="parameter not located — no number exists at the required basis; what to measure is stated instead">parameter not located</span> — the corpus has no verified pricing.</span> The metals
+gate describes the test as "a routine commercial assay", and §2's analyte list is one standard
+multi-element scan plus one mercury run per sample. <sup class="cite" tabindex="0" data-tip="S9 — Standard-method anchors, named for lab communication, selection : EPA " aria-label="source 9: Standard-method anchors, named for lab communication, selection : EPA ">9</sup> What to ask the lab for: a quote for the
+§4 sample list (9 solid samples + 1 water composite + duplicates + QC materials) with the §5 MDL
+requirements and §6 QC block stated in the purchase order, so quotes are comparable and the MDL
+promises are contractual.</p>
+<h2 id="9-falsifiers-what-would-prove-this-plan-wrong">9. Falsifiers — what would prove this plan wrong</h2>
+<ol>
+<li>
+<p><strong>The feed reads far below the litter anchors</strong> (order-of-magnitude or more, all metals): the
+   §3 transferability assumption failed; the desk magnitudes re-base to measured feed; the beach
+   studies remain shelf-only anchors. <sup class="cite"><a href="sources/dobaradaran-2017-tc-metals.html" data-tip="S3 — Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b" aria-label="source 3: Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b">3</a></sup> <sup class="cite"><a href="sources/dobaradaran-2018-espr-hg-pb.html" data-tip="S4 — Cigarette butts abundance and association of mercury and lead along th" aria-label="source 4: Cigarette butts abundance and association of mercury and lead along th">4</a></sup></p>
+</li>
+<li>
+<p><strong>QC fails persistently</strong> (blanks contaminated, reference-material recovery outside windows on
+   re-run): the digestion/preservation protocol is inadequate for this matrix — the plan revises
+   (smaller charge masses, different acid mix, gold-stabilized digests) before any result is
+   recorded as evidence.</p>
+</li>
+<li>
+<p><strong>Mass-balance closure stays below 70%</strong> after the §7 review: the stream map itself is missing
+   a metals-bearing stream — which would be a finding about the route design, not a failed
+   measurement.</p>
+</li>
+<li>
+<p><strong>A product stream reads above the feed's own range</strong>: either the sampling mixed streams
+   (re-sample) or a concentration step genuinely enriches that product — either way the route's
+   product expectation drops in the ranking and the concentrate-routing prediction is falsified
+   for that route. <sup class="cite" tabindex="0" data-tip="S6 — INV-01" aria-label="source 6: INV-01">6</sup> <sup class="cite" tabindex="0" data-tip="S8 — Ranking" aria-label="source 8: Ranking">8</sup></p>
+</li>
+</ol>
+<p><strong>Next:</strong> the <a href="ranking.html#test-first-for-the-team">ranking's test-first list</a> this protocol
+serves — and after the run, <a href="metals-gate.html">the metals gate</a> is the page that changes.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><sup class="cite" tabindex="0" data-tip="S1 — The project's charter, §Safety (the stop-condition binds all product-f" aria-label="source 1: The project's charter, §Safety (the stop-condition binds all product-f">1</sup> The project's charter, §Safety (the stop-condition binds all product-facing work) — site page: <code>charter.html</code></li>
+<li><sup class="cite" tabindex="0" data-tip="S2 — M-01 gap-fill row 11 (): metals in product" aria-label="source 2: M-01 gap-fill row 11 (): metals in product">2</sup> <a class="cref" href="methods/M-01-mego-wash.html" data-tip="action plan M-01 — Mego! water-wash cellulose acetate recovery (FR3066128B1). a method the project turned into a step-by-step plan you could test in a lab: what is disclosed, what is an estimate, and how to check it. M-01 to M-08 are the eight priority methods.">M-01</a> gap-fill row 11 (<code>methods/M-01-mego-wash.md</code>): <span class="hl hl-parameter_not_located" tabindex="0" data-tip="parameter not located — no number exists at the required basis; what to measure is stated instead" aria-label="evidence: parameter not located">metals in product — <span class="tag tag-parameter_not_located tag-embedded" tabindex="0" data-tip="parameter not located — no number exists at the required basis; what to measure is stated instead" title="parameter not located — no number exists at the required basis; what to measure is stated instead">parameter not located</span></span>, ICP-MS named as the closing test</li>
+<li><sup class="cite"><a href="sources/dobaradaran-2017-tc-metals.html" data-tip="S3 — Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b" aria-label="source 3: Association of metals (Cd, Fe, As, Ni, Cu, Zn and Mn) with cigarette b">3</a></sup> Dobaradaran et al. 2017, Tobacco Control (Cd 0.16–0.67 µg/g; As 0.12–0.48 µg/g; Ni 1.13–3.27, Cu 4.29–12.29, Zn 6.39–21.17, Mn 38.29–123.1, Fe 79.01–244.97 µg/g; wet basis as published) — shelf: <code>sources/dobaradaran-2017-tc-metals/</code></li>
+<li><sup class="cite"><a href="sources/dobaradaran-2018-espr-hg-pb.html" data-tip="S4 — Cigarette butts abundance and association of mercury and lead along th" aria-label="source 4: Cigarette butts abundance and association of mercury and lead along th">4</a></sup> Dobaradaran et al. 2018, ESPR (Hg 0.0025–0.08632 mg/kg; Pb 0.65–8.63 mg/kg) — shelf: <code>sources/dobaradaran-2018-espr-hg-pb/</code></li>
+<li><sup class="cite" tabindex="0" data-tip="S5 — source 5" aria-label="source 5: source 5">5</sup> Shelf metals-literature set: Santos-Echeandía 2021 (smoked-vs-virgin enrichment), Moerman &amp; Potts 2011 (leaching), Torkashvand 2021 (landfill leachate) — see <code>sources/INDEX.md</code> session-18 block</li>
+<li><sup class="cite" tabindex="0" data-tip="S6 — INV-01" aria-label="source 6: INV-01">6</sup> <a class="cref" href="inventions/INV-01-split-loop-refinery.html" data-tip="invented route INV-01 — Split-loop butt refinery (mass-balance-first pilot route). a method the AI designed from parts of the other methods; a proposal, not a tested process.">INV-01</a> — split-loop butt refinery (five-stream map, falsifier 4's desk calculation, mass-balance purpose) — site page: <code>inventions/INV-01-split-loop-refinery.html</code></li>
+<li><sup class="cite"><a href="sources/kurmus-thesis-fired-clay-bricks.html" data-tip="S7 — Hossam Kurmus, PhD thesis, RMIT University — fired-clay bricks incorpo" aria-label="source 7: Hossam Kurmus, PhD thesis, RMIT University — fired-clay bricks incorpo">7</a></sup> <a class="cref" href="methods/M-08-rmit-brick.html" data-tip="action plan M-08 — RMIT fired-clay bricks with cigarette butts (Kurmus thesis + Mohajeran. a method the project turned into a step-by-step plan you could test in a lab: what is disclosed, what is an estimate, and how to check it. M-01 to M-08 are the eight priority methods.">M-08</a> — RMIT fired-clay bricks (Kurmus thesis; the published <span class="gloss" tabindex="0" data-tip="ABLP — one of the two standard leach tests that mimic acidic rainwater and landfill leachate, used to check whether a material would release metals. Used alongside TCLP.">ABLP</span> + ICP-MS precedent this plan's B1 row extends) — shelf: <code>sources/kurmus-thesis-fired-clay-bricks/</code></li>
+<li><sup class="cite" tabindex="0" data-tip="S8 — Ranking" aria-label="source 8: Ranking">8</sup> Ranking — test-first list item 1 (analyte set, sample classes, decision rule, ties) — site page: <code>ranking.html</code></li>
+<li><sup class="cite" tabindex="0" data-tip="S9 — Standard-method anchors, named for lab communication, selection : EPA " aria-label="source 9: Standard-method anchors, named for lab communication, selection : EPA ">9</sup> Standard-method anchors, named for lab communication, selection <span class="hl hl-ai_inference" tabindex="0" data-tip="ai inference — reasoned from sources; the chain is shown and the claim is falsifiable" aria-label="evidence: ai inference"><span class="tag tag-ai_inference tag-embedded" tabindex="0" data-tip="ai inference — reasoned from sources; the chain is shown and the claim is falsifiable" title="ai inference — reasoned from sources; the chain is shown and the claim is falsifiable">ai inference</span>: EPA 3052 (microwave-assisted acid digestion), EPA 6020B and ISO 17294-2 (ICP-MS determination), EPA 7473 (mercury by thermal decomposition with gold amalgamation)</span></li>
+</ul>
+  <details class="metadisc"><summary>Document metadata</summary><section class="specsheet"><div class="spec"><span>id</span><b>icp-ms-plan</b></div><div class="spec"><span>name</span><b>ICP-MS metals characterization — feed, first-run products and concentrates</b></div><div class="spec"><span>family</span><b>measurement</b></div><div class="spec"><span>priority</span><b>true</b></div><div class="spec"><span>status</span><b>Proposed — invented, not tested.</b></div><div class="spec"><span>review provenance</span><b>two review rounds arbitrated and merged (round-1 adversarial source review 2026-11-30; round-2 reader-side review 2026-12-01)</b></div><div class="spec"><span>document version</span><b>v0.1</b></div><div class="spec"><span>sources</span><b></b></div></section></details>
+  
+</article>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><a href="#0-summary-card">0. Summary card</a>
+<a href="#1-why-this-test-comes-first">1. Why this test comes first</a>
+<a href="#2-what-is-measured-and-why-these-analytes">2. What is measured, and why these analytes</a>
+<a href="#3-expected-magnitude-the-desk-calculation-before-the-lab-runs">3. Expected magnitude — the desk calculation before the lab runs</a>
+<a href="#4-samples-what-to-collect-how-much-how-kept">4. Samples — what to collect, how much, how kept</a>
+<a href="#5-how-sensitive-must-the-test-be-the-detection-limit-arithmetic">5. How sensitive must the test be — the detection-limit arithmetic</a>
+<a href="#6-quality-control-how-the-numbers-earn-trust">6. Quality control — how the numbers earn trust</a>
+<a href="#7-the-decision-rules-what-the-results-do">7. The decision rules — what the results do</a>
+<a href="#8-who-runs-it-and-what-it-costs">8. Who runs it, and what it costs</a>
+<a href="#9-falsifiers-what-would-prove-this-plan-wrong">9. Falsifiers — what would prove this plan wrong</a>
+<a href="#sources">Sources</a></nav>
+</main>
+<footer>
+  <div class="legend">
+    <span class="tag tag-source_supported" tabindex="0" data-tip="source supported — stated by a cited primary source (URL/section, units, mass basis)">source supported</span>
+    <span class="tag tag-ai_inference" tabindex="0" data-tip="ai inference — reasoned from sources; the chain is shown and the claim is falsifiable">ai inference</span>
+    <span class="tag tag-ai_proposal" tabindex="0" data-tip="ai proposal — invented or estimated by the AI; testable assumption; needs reasoning + falsifier">ai proposal</span>
+    <span class="tag tag-parameter_not_located" tabindex="0" data-tip="parameter not located — no number exists at the required basis; what to measure is stated instead">parameter not located</span>
+  </div>
+  <p>Desk research only — no physical trials, no clean/safe/validated claims. Stop-conditions bind all product-facing work. Built by the <a href="../../playbook.html">Recycling Empire playbook</a>; markdown is the source of truth.</p>
+  <p><a href="https://github.com/abdo2048/recycling-empire" rel="noopener">GitHub</a> · <a href="https://github.com/abdo2048/butt-lab" rel="noopener">butt-lab archive</a> · <a href="../../site-design.html">Design</a></p>
+</footer>
+<div class="soverlay" id="soverlay" hidden>
+  <div class="sbox">
+    <input id="sinput" type="search" placeholder="Search the knowledge base…" autocomplete="off">
+    <div id="sresults" class="sresults"></div>
+    <p class="shint">Esc to close · results come from the built index</p>
+  </div>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

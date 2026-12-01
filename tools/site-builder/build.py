@@ -881,6 +881,34 @@ class Material:
     def has(self, rel):
         return os.path.exists(os.path.join(self.abs, rel.replace("/", os.sep)))
 
+    def page_by_html(self, html_rel):
+        """Map a BUILT-page path relative to the material dir ('ranking.html',
+        'methods/M-01-mego-wash.html') to its full built URL. Session 26 fix:
+        sibling links written as .html in md sources were falling through to
+        the butt-lab archive rewrite (13 of the 29 archive 404s in the session
+        census) because resolve() only knew source .md paths."""
+        cache = getattr(self, "_html_map", None)
+        if cache is None:
+            cache = {}
+            base_prefix = self.folder + "/"
+            for md_rel, full_out in self.pages.items():
+                if full_out.startswith(base_prefix):
+                    cache[full_out[len(base_prefix):]] = md_rel
+            self._html_map = cache
+        # session 26: the build flattens reports/final/ -> reports/; try the
+        # flattened key when a source link still carries the old dir name
+        candidates = [html_rel]
+        if html_rel.startswith("reports/final/"):
+            candidates.append("reports/" + html_rel[len("reports/final/"):])
+        for cand in candidates:
+            md_rel = cache.get(cand)
+            if md_rel:
+                return self.pages.get(md_rel)
+        # generated pages with no source md (session 26): the reports index
+        if html_rel == "reports/index.html":
+            return self.folder + "/" + html_rel
+        return None
+
     def source_title(self, sid):
         return self.source_titles.get(sid, sid.replace("-", " "))
 
@@ -989,23 +1017,33 @@ class Material:
     def resolve(self, href, src_rel):
         if re.match(r"^(https?:|mailto:|#)", href):
             return None
-        if href.startswith("/"):
-            rel = posixpath.normpath(href[1:])
+        # session 26: split the #fragment so sibling built-page links with
+        # anchors ('ranking.html#test-first-for-the-team') resolve as pages
+        path, frag = href, ""
+        if "#" in href:
+            path, frag = href.split("#", 1)
+            frag = "#" + frag
+        if path.startswith("/"):
+            rel = posixpath.normpath(path[1:])
         else:
-            rel = posixpath.normpath(posixpath.join(posixpath.dirname(src_rel), href))
+            rel = posixpath.normpath(posixpath.join(posixpath.dirname(src_rel), path))
         if rel.startswith(".."):
             return None
         if self.has(rel):
             page = self.pages.get(rel)
             if page:
-                return ("page", page)
-            return ("url", ARCHIVE_RAW + rel)
+                return ("page", page + frag)
+            return ("url", ARCHIVE_RAW + rel + frag)
+        if rel.endswith(".html"):
+            page = self.page_by_html(rel)
+            if page:
+                return ("page", page + frag)
         ext = posixpath.splitext(rel)[1].lower()
         if ext == ".md":
-            return ("url", ARCHIVE_RAW + rel)
+            return ("url", ARCHIVE_RAW + rel + frag)
         if ext:
-            return ("url", ARCHIVE_BLOB + rel)
-        return ("url", ARCHIVE_TREE + rel)
+            return ("url", ARCHIVE_BLOB + rel + frag)
+        return ("url", ARCHIVE_TREE + rel + frag)
 
     def rewrite_links(self, html, src_rel, from_doc):
         def sub(m):
@@ -1077,10 +1115,13 @@ def article(out_rel, mat, src_rel, title=None, kicker=None, pager=None, sub=None
         for k, v in meta.items():
             if mat is not None and k == "status":
                 # change set D: inventions/proposals read "Proposed", everything
-                # else "Reviewed"; the review-round provenance moves below it,
-                # still inside the collapsed disclosure where reviewers need it
+                # else "Reviewed"; session 26: a document may also declare itself
+                # proposed explicitly (meta `status: proposed`) — the ICP-MS plan
+                # is a desk-authored protocol, not a reviewed artifact
                 disp["status"] = (mat.status_proposed
-                                  if src_rel.startswith("inventions/") else mat.status_reviewed)
+                                  if (src_rel.startswith("inventions/")
+                                      or str(v).strip().lower() == "proposed")
+                                  else mat.status_reviewed)
                 if mat.review_provenance:
                     disp["review provenance"] = mat.review_provenance
             elif mat is not None and k == "version":
@@ -1272,6 +1313,9 @@ def build_material(mat):
     if mat.has("metals-gate.md"):
         journey.insert(1, ("2", "The metals gate — the one wall every route hits",
                            "What has and has not been measured, what would lift the stop-condition, and why the top three routes all stop at the same place.", "metals-gate.html", "short read"))
+    if mat.has("icp-ms-plan.md"):
+        journey.insert(2, ("2", "The ICP-MS plan — the test that lifts the gate",
+                           "The concrete protocol for the measurement every route waits on: which samples, which metals, how sensitive, and what the results decide.", "icp-ms-plan.html", "the protocol"))
     # change set A: the seven "Start here" cards fold into a collapsed "Browse
     # every section" under the two routes — one entry system, not two
     jcards = "".join(f'<a class="jcard" href="{u}"><span class="jn">{i}</span><b>{esc(t)}</b><p>{esc(d)}</p><span class="jl">{l}</span></a>'
@@ -1344,6 +1388,8 @@ def build_material(mat):
         r2.append(("ranking.html#test-first-for-the-team", "The test-first list", "ordered by information value"))
     if mat.has("metals-gate.md"):
         r2.append(("metals-gate.html", "The measurement that unlocks everything", "what to assay first, and why every route waits on it"))
+    if mat.has("icp-ms-plan.md"):
+        r2.append(("icp-ms-plan.html", "The protocol for test #1", "samples, detection limits, decision rules"))
     for slug, label in (("M-08-rmit-brick", "M-08 — fired-clay bricks: the only published metals-gate pass"),
                         ("M-03-unb-alkaline-pulping", "M-03 — alkaline pulping: next route by total score")):
         if mat.pages.get(f"methods/{slug}.md"):
@@ -1576,6 +1622,7 @@ def build_material(mat):
                            ("GLOSSARY.md", "glossary.html", "Glossary", "Vocabulary"),
                            ("problem.md", "problem.html", "The problem in five paragraphs", "The subject"),
                            ("metals-gate.md", "metals-gate.html", "The metals gate", "The gate"),
+                           ("icp-ms-plan.md", "icp-ms-plan.html", "The ICP-MS plan", "The measurement plan"),
                            ("health.md", "health.html", "Health and exposure — what is known, what is not", "Health & exposure"),
                            ("MIGRATION-NOTE.md", "migration-note.html", "Migration note", "History")]:
         if mat.has(rel):
@@ -1661,7 +1708,8 @@ $toc
 # R9: the sidebar splits into a reader path (first) and project internals —
 # on mobile this collapses behind a "Sections" control (site.js + CSS).
 READER_SECTIONS = [("index.html", "Overview"), ("problem.html", "The problem"),
-                   ("metals-gate.html", "The metals gate"), ("ranking.html", "Ranking"),
+                   ("metals-gate.html", "The metals gate"), ("icp-ms-plan.html", "ICP-MS plan"),
+                   ("ranking.html", "Ranking"),
                    ("methods/index.html", "Action plans"), ("glossary.html", "Glossary"),
                    ("reports/index.html", "Final reports")]
 INTERNALS_SECTIONS = [("methods/cards.html", "Summary cards"), ("registry.html", "Registry"),

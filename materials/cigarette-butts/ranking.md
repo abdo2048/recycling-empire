@@ -48,7 +48,7 @@ Material-specific factors: the ranking template allows extra columns from materi
 Each bullet is the one-line justification for that factor's score.
 
 **M-08 RMIT fired-clay bricks — 27**
-- Cost & equipment 4: brick-lab equipment is ordinary (Hobart mixer, 105 degC oven, 1050 degC chamber furnace — Kurmus Ch.4); no solvents, no pressure; ICP-MS/GC-MS via partner lab.
+- Cost & equipment 4: brick-lab equipment is ordinary (Hobart mixer, 105 °C oven, 1050 °C chamber furnace — Kurmus Ch.4); no solvents, no pressure; ICP-MS/GC-MS via partner lab.
 - Small-scale feasibility 5: the entire published program is lab bricks at kg-batch scale (Ch.3-4); no continuous line involved.
 - Safety 4: clay work is benign, but firing elevates CO/CO2/HCN vs plain bricks (5% CBs: CO 5.8x, Mohajerani 2016 via Torkashvand) — exhaust extraction; unfired/shredded CB material leaches metals (Ch.5) — fired-only rule.
 - Evidence strength 5: the registry's only standards-based multi-gate program — strength/density/conductivity (Ch.3-4), furnace-logged energy (Ch.4), ABLP/TCLP ICP-MS leaching pH 2.5-9.2 (Ch.5), 16-EPA-PAH screen below hazard thresholds (Ch.6), bacteriology + UVC odor (Ch.7-8).
@@ -66,8 +66,8 @@ Each bullet is the one-line justification for that factor's score.
 **M-02 De Fenzo wash + film — 25**
 - Cost & equipment 5: water/ethanol/acetone + beakers + oven — the cheapest chemistry on the registry.
 - Small-scale feasibility 5: designed at grams; kg batches are repetitions of the same bench sequence; solvent cost is the scale driver (row 10), not feasibility.
-- Safety 3: acetone flash ~-20 degC, ethanol ~13 degC — fume hood; spent liquors carry nicotine/PAHs = hazardous wastewater; no severe acute hazard beyond flammability + nicotine.
-- Evidence strength 4: peer-reviewed with full product characterization (FTIR bands; Tg 192 vs 193 degC; 367 degC degradation peak; TGA residue ~10%) and a replicable published recipe; no removal-efficiency numbers (row 8) keep it below 5.
+- Safety 3: acetone flash ~-20 °C, ethanol ~13 °C — fume hood; spent liquors carry nicotine/PAHs = hazardous wastewater; no severe acute hazard beyond flammability + nicotine.
+- Evidence strength 4: peer-reviewed with full product characterization (FTIR bands; Tg 192 vs 193 °C; 367 °C degradation peak; TGA residue ~10%) and a replicable published recipe; no removal-efficiency numbers (row 8) keep it below 5.
 - Product usefulness 3: recovered CA proven chemically equivalent to virgin CA; film demonstrated but brittle (plasticizer proposal: triacetin 20 wt%, row 6); product value conditional on the metals gate (row 9: never measured).
 - Legal status 5: no known blocking patent (registry).
 
@@ -75,14 +75,14 @@ Each bullet is the one-line justification for that factor's score.
 - Cost & equipment 4: bench equivalents are cheap (20-50 L tanks, pump, sieve shaker, oven, bench mill); the 314 t press variant is optional, not required.
 - Small-scale feasibility 4: batch tanks at kg scale work; the patent's continuous 1 kg/min line miniaturizes naturally.
 - Safety 3: water-based core, but spent washes are nicotine-bearing hazardous wastewater, dry-milling dust is explosible and toxic, ethanol polish is flammable.
-- Evidence strength 2: the granted B1 is the most complete numeric protocol among patents yet discloses NO yield/purity/removal numbers ("decrease drastically" only); mechanism corroborated externally (De Fenzo 50 degC stage; C-16 recipe) but the process itself has zero quantitative support.
-- Product usefulness 4: a named product spec exists (<1500 um CA fine particles; optional 350 degC plates) matching demonstrated CA-recovery products; row 11 gate binds (metals never measured).
+- Evidence strength 2: the granted B1 is the most complete numeric protocol among patents yet discloses NO yield/purity/removal numbers ("decrease drastically" only); mechanism corroborated externally (De Fenzo 50 °C stage; C-16 recipe) but the process itself has zero quantitative support.
+- Product usefulness 4: a named product spec exists (<1500 um CA fine particles; optional 350 °C plates) matching demonstrated CA-recovery products; row 11 gate binds (metals never measured).
 - Legal status 2: active granted FR patent, expiry 2037-05-15 (annuities paid through 2026-04-16); blocks commercial use in France; lab verification only as French law allows.
 
 **M-07 whole-butt pyrolysis — 18**
 - Cost & equipment 2: fixed-bed furnace + GC-TCD/GC-MS + gas analyser + scrubber train = instrument lab; a partner facility is the realistic path.
 - Small-scale feasibility 3: the 200 g fixed bed is the largest whole-butt reactor in the field (Chemosphere 2026); batchable but instrumentation-heavy; no continuous-run data.
-- Safety 2: 650-750 degC on toxic waste; CO measured at 8% of product gas, HCN class unmeasured; PAH-laden condenser tars; oil carries nicotine-derived alkaloids 7.95-11.17% area.
+- Safety 2: 650-750 °C on toxic waste; CO measured at 8% of product gas, HCN class unmeasured; PAH-laden condenser tars; oil carries nicotine-derived alkaloids 7.95-11.17% area.
 - Evidence strength 4: peer-reviewed full text (JAAP 2023) with exact yield triplets each summing ~100 wt%, independently confirmed post-dating by Chemosphere 2026; single group, no independent replication, no pilot — not 5.
 - Product usefulness 2: oil is NOT blend-ready (alkaloids + phenols; purification uncosted); char adsorbent candidacy gated by uncharacterized trace metals (row 4); gas CV never measured — today the route yields assay streams, not products.
 - Legal status 5: research publications; no known patent blocking.
@@ -90,7 +90,7 @@ Each bullet is the one-line justification for that factor's score.
 **INV-01 split-loop refinery — 17**
 - Cost & equipment 3: integrates M-01 tanks + M-02 ethanol polish + M-03 cook + chitosan jar tests + a partner furnace and partner assays — more unit operations than any single route, all bench-class except S5/assays.
 - Small-scale feasibility 4: explicitly pilot-shaped (10 kg batch cycle, five weighed streams); its core deliverable — the weighed toxicant mass balance — works best small.
-- Safety 2: inherits every component hazard (nicotine liquors to 35.4 g/L, caustic cook, flammable ethanol, explosible fines, 650 degC destructor) and adds integration complexity; no pressure anywhere and each unit op bounded — still the widest hazard surface of the wet routes.
+- Safety 2: inherits every component hazard (nicotine liquors to 35.4 g/L, caustic cook, flammable ethanol, explosible fines, 650 °C destructor) and adds integration complexity; no pressure anywhere and each unit op bounded — still the widest hazard surface of the wet routes.
 - Evidence strength 2: an invented composite — every component source-backed, but the integration claims (sink-stream cook, unified liquor train, two-stage condensate) are untested, exactly as its 6-row falsifier ledger states.
 - Product usefulness 3: up to three product streams (S1 CA, S2 pulp, S5 condensate), ALL conditional on the ICP-MS gate and falsifiers 1/2/5; the route's guaranteed output is the mass-balance dataset itself.
 - Legal status 3: built from expired (UnB) and patent-free components, but Stage B/C replicate the ACTIVE Mego disclosure — commercial use needs an FTO check; research use plausible.
@@ -98,8 +98,8 @@ Each bullet is the one-line justification for that factor's score.
 **M-04 Keenat dry thermal — 15**
 - Cost & equipment 3: oven + grinder are cheap; extruder compounding plus DESIGNED off-gas capture are polymer-lab items.
 - Small-scale feasibility 3: batchable (3-12 h oven dwell is slow); extrusion bench-scale fine.
-- Safety 2: the route evaporates toxics BY DESIGN (PAHs named; nicotine bp ~247 degC is not destroyed at 80-240 degC) with no capture spec in the patent; dry nicotine-bearing dust; condensate/carbon = hazardous waste.
-- Evidence strength 2: mechanical properties ISO-measured in the patent examples (PA11+30%: 48 MPa max stress), but the decontamination premise has zero measured support — the "~200 degC destroys nicotine/phenol/pesticides" claim is NOT in the primary text (Phase 5 registry correction); the operator abandoned the route on its own LCA.
+- Safety 2: the route evaporates toxics BY DESIGN (PAHs named; nicotine bp ~247 °C is not destroyed at 80-240 °C) with no capture spec in the patent; dry nicotine-bearing dust; condensate/carbon = hazardous waste.
+- Evidence strength 2: mechanical properties ISO-measured in the patent examples (PA11+30%: 48 MPa max stress), but the decontamination premise has zero measured support — the "~200 °C destroys nicotine/phenol/pesticides" claim is NOT in the primary text (Phase 5 registry correction); the operator abandoned the route on its own LCA.
 - Product usefulness 2: pellets for street furniture are real (mechanical data published) but the operator ceased material recycling (cost + pollutant-fate, self-report) and the metals gate binds (row 10).
 - Legal status 3: FR3110470A1 shows no grant event in the A1 file; EP3912739 unverified; X citations against composite claims 15-17 — uncertainty, not freedom.
 
@@ -116,7 +116,7 @@ Each bullet is the one-line justification for that factor's score.
 - Small-scale feasibility 2: 5-20 L lab extractors exist at partner facilities; batch contact 1 min-8 h; never student-lab equipment.
 - Safety 2: 300 bar stored energy is lethal-class; CO2 asphyxiation; flammable co-solvent under pressure; HP6/HP14 concentrate stream.
 - Evidence strength 2: granted family (FR3102075B1, FR3102076B3, US12065781B2) with ZERO quantitative performance data in any of the four primary documents (M-05's verdict); the circulating 99.7%/0.3% figures are not in the patents (Phase 5 correction).
-- Product usefulness 3: insulation boards (15% Trevira binder, 170 degC/15 min cure) carry granted use claims and a real product shape; no thermal/fire numbers anywhere; metals gate binds.
+- Product usefulness 3: insulation boards (15% Trevira binder, 170 °C/15 min cure) carry granted use claims and a real product shape; no thermal/fire numbers anywhere; metals gate binds.
 - Legal status 1: active multi-jurisdiction granted family, ~2039-2040 expiry — the broadest active blocking family on the registry.
 
 ## Table B — batch-02 invention proposals (scored for comparison; components, not routes)
@@ -144,13 +144,13 @@ Compact form: scores in the table; the Note column carries the justifications co
 
 | Card | Cost & equipment | Small-scale feasibility | Safety | Evidence strength | Product usefulness | Legal status | Total | Note (justifications) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C-16 academic-green-ethanol-wash | 5 | 5 | 3 | 4 | 3 | 5 | 25 | Cost/Scale 5 beaker chemistry; Evidence 4 peer-reviewed recipe (50 degC/60 min -> 3 rinses -> 2x ethanol 99%); Legal 5 no block. DUPLICATE of M-02's source — already folded into M-01 row 6 / INV-01 Stage C; never run as a separate route |
+| C-16 academic-green-ethanol-wash | 5 | 5 | 3 | 4 | 3 | 5 | 25 | Cost/Scale 5 beaker chemistry; Evidence 4 peer-reviewed recipe (50 °C/60 min -> 3 rinses -> 2x ethanol 99%); Legal 5 no block. DUPLICATE of M-02's source — already folded into M-01 row 6 / INV-01 Stage C; never run as a separate route |
 | C-05 us20140287144-abandoned | 4 | 4 | 3 | 2 | 2 | 5 | 20 | Legal 5 ABANDONED — free to use; Evidence 2 short abandoned filing; Product 2 covers FACTORY acetate waste, not post-consumer butts |
 | C-06 us5504119-expired | 4 | 4 | 3 | 2 | 2 | 5 | 20 | Legal 5 EXPIRED (1994) — the free-to-use prior-art backbone for any team solvent route; Evidence 2 unextracted but only needed as prior art |
 | C-17 academic-acetic-acid-route | 4 | 3 | 3 | 2 | 3 | 5 | 20 | Cost 4 green commodity solvent; Evidence 2 abstract-level (2025); overlaps C-07 chemistry with academic rigor; Legal 5 |
 | C-18 academic-ca-membranes | 3 | 3 | 3 | 2 | 3 | 5 | 19 | Product 3 high-value end-use but performance vs virgin CA `parameter_not_located`; Evidence 2 two peer-reviewed papers, specs unextracted; Legal 5 |
 | C-13 kalabak-ethanol-fuel | 4 | 4 | 3 | 2 | 2 | 3 | 18 | Cost 4 recipe fully published (5-320 g/L, 5-60 min); Evidence 2 quantities disclosed, endpoint unvalidated; Product 2 uncharacterized extract is not a fuel product (M-07 row 2 concern class); Legal 3 EP pending |
-| C-19 cigarette-butt-asphalt | 3 | 2 | 3 | 2 | 3 | 5 | 18 | Scale 2 road-scale; Evidence 2 registry-level, Marshall stability unverified; Product 3 encapsulation (105 degC/24 h) mandatory because CBs are toxic — shares M-08's encapsulation logic; Legal 5 |
+| C-19 cigarette-butt-asphalt | 3 | 2 | 3 | 2 | 3 | 5 | 18 | Scale 2 road-scale; Evidence 2 registry-level, Marshall stability unverified; Product 3 encapsulation (105 °C/24 h) mandatory because CBs are toxic — shares M-08's encapsulation logic; Legal 5 |
 | C-20 concrete-additive | 4 | 3 | 3 | 1 | 2 | 5 | 18 | Evidence 1 no specific study read — weakest construction card; Product 2 water-absorption/degradation risk (`ai_inference`); Cost 4; Legal 5 |
 | C-22 cnr-knowledge-share-ca-recovery | 3 | 3 | 3 | 2 | 3 | 4 | 18 | Evidence 2 evidence file exists but offering-stage TRL unverified; Product 3 claimed uses match the CNR ecosystem (M-02/C-01 adjacency); Legal 4 licensing route, status unclear on page |
 | C-14 matteri-ep2520184a1 | 3 | 3 | 3 | 1 | 2 | 5 | 17 | Legal 5 deemed withdrawn 2013 — free to use; Evidence 1 washing parameters never extracted; Product 2 |
@@ -190,7 +190,7 @@ Material-specific factors (if any) are listed in material.yaml and appended as e
 
 Ordered by information value; each tied to the gap-fill rows it confirms or kills, with the expected measurement and the decision rule. Desk research authorizes no physical trial — every item needs a qualified facility, a risk assessment, lawful waste handling and a named human actor before it runs.
 
-1. **Metals characterization gate — ICP-MS (Cd, Pb, As, Hg + Cr, Ni, Se) on the feed, then on first-run product streams.**
+1. **Metals characterization gate — ICP-MS (Cd, Pb, As, Hg + Cr, Ni, Se) on the feed, then on first-run product streams.** The concrete protocol now has its own page: [the ICP-MS plan](icp-ms-plan.html) (samples, detection-limit arithmetic, QC block, decision rules).
     - Ties: charter stop-condition; M-01 row 11, M-02 row 9, M-03 row 8, M-04 row 10, M-05 row 6, M-06 row 10, M-07 row 4; INV-01 falsifier 4.
     - Expected measurement: mg/kg dry basis per metal in (a) raw local feedstock, (b) whichever product stream runs first (S1 CA / washed pulp / cleaned fiber / pellets), (c) the concentrate streams (S4 sludges, pyrolysis char, recycler sludge), (d) M-08 fired vs unfired bricks if the matrix runs.
     - Decision rule: any gate metal above the team's use-gate in a PRODUCT stream keeps the stop-condition on for that route (the route then produces characterization data, not products); concentration into S4/char confirms INV-01's routing prediction; fired-brick leach results re-verify the only published metals pass on local feedstock. Cheapest first step: characterize the raw feed — it needs no processing line.
@@ -198,12 +198,12 @@ Ordered by information value; each tied to the gap-fill rows it confirms or kill
     - Ties: INV-01 falsifiers 1 and 3 (the float/sink pre-step is M-01 row 3's criterion); M-03 rows 2, 4, 10 re-based to the sink stream.
     - Expected measurement: sunken-paper removal (<10% residual paper in the floated CA after pass 1) and hand-sheet traction index vs the Teixeira Table-4 band (5-12 kNm/kg, partner-lab tensile).
     - Decision rule: sheet collapses after ratio adjustment (10 -> 32 L/kg) → drop Stage D; the route falls back to M-01+M-02 with a destructor tail (fallback documented in INV-01 9.1); sheet holds → the unified-loop drift test becomes the next kill shot.
-3. **M-08 replication matrix on LOCAL clay + local butts (0.5 / 1 / 1.5 / 2 wt%, 1050 degC / 3 h) with the leaching gate.**
+3. **M-08 replication matrix on LOCAL clay + local butts (0.5 / 1 / 1.5 / 2 wt%, 1050 °C / 3 h) with the leaching gate.**
     - Ties: M-08 rows 1, 4, 5, 9, 10; the ranking's top route.
     - Expected measurement: compressive strength vs the 30.8 MPa (1 wt%) band; thermal conductivity vs the -15.1% drop; furnace kWh vs the measured -8.0%; ABLP/ICP-MS leachate with per-metal margin-to-limit computed at each pH 2.5-9.2 (row 5).
     - Decision rule: local feedstock reproduces the sweet spot AND fired bricks leach below limits with quantified margins → M-08 stays the only route through the metals gate; margins tighter than the thesis figures → the bitumen/paraffin encapsulation pre-tests (Kurmus Ch.5) enter the queue before any use claim.
 
-**Next queue (after the top three):** (4) unified-loop 5-cycle drift test (INV-01 falsifier 2; M-01 row 7; M-03 row 7 — plateau below the 50 mg/L nicotine cap at 20% bleed, else split trains); (5) M-02 50 g wash replication + product-equivalence QC (M-02 verify items 1-2), then film/triacetin trials (rows 5-6); (6) Stage-F condensate calibrated GC-MS — is triacetin actually in the 150-200 degC fraction? (INV-01 falsifier 5); (7) S4 mass-band weigh vs the 3-7 wt% proposal (INV-01 falsifier 6); (8) M-07 oil truth test — calibrated GC-MS + fuel-spec panel at 650 vs 750 degC (M-07 rows 2, 5, 8); (9) M-04 stage-b truth test (M-04 rows 1, 2, 4) only if the team ever takes a dry-thermal route; (10) M-05 partner-facility decontamination matrix (M-05 rows 1, 2, 4, 5) only with a certified extractor partner.
+**Next queue (after the top three):** (4) unified-loop 5-cycle drift test (INV-01 falsifier 2; M-01 row 7; M-03 row 7 — plateau below the 50 mg/L nicotine cap at 20% bleed, else split trains); (5) M-02 50 g wash replication + product-equivalence QC (M-02 verify items 1-2), then film/triacetin trials (rows 5-6); (6) Stage-F condensate calibrated GC-MS — is triacetin actually in the 150-200 °C fraction? (INV-01 falsifier 5); (7) S4 mass-band weigh vs the 3-7 wt% proposal (INV-01 falsifier 6); (8) M-07 oil truth test — calibrated GC-MS + fuel-spec panel at 650 vs 750 °C (M-07 rows 2, 5, 8); (9) M-04 stage-b truth test (M-04 rows 1, 2, 4) only if the team ever takes a dry-thermal route; (10) M-05 partner-facility decontamination matrix (M-05 rows 1, 2, 4, 5) only with a certified extractor partner.
 
 **Next:** open any [action plan](methods/M-01-mego-wash.html) to see a route as a step-by-step
 lab plan, or read [the invention](inventions/INV-01-split-loop-refinery.html) that combines the

@@ -1,13 +1,66 @@
 # STATE — cigarette-butts (materials/cigarette-butts/ in recycling-empire; migrated from butt-lab 2026-11-26)
-Updated: 2026-12-02 (session 25) | Phase: 6 complete + Phase 7 reviewer week-4 diagrams merged (site v0.13.0; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.13.0
+Updated: 2026-12-02 (session 26) | Phase: 6 complete + Phase 7 measurement-plan session merged (site v0.14.0; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.14.0
 
 ## In flight right now
-The reader-facing pass (minimax's third pass, owner-decisioned 1-8 on 2026-12-01) is COMPLETE and merged (session 23, v0.10.0 -> v0.11.0): change sets A-F of reviews/reader-facing-pass-2026-12-01/ landed with the arbitration's corrections (fabricated 64.4 L/kg quote dropped; rubric committed as a real file; chip census corrected; stale P2/P4-basis claim dropped — round-1 F15b already carried it; card-family rule corrected against the registry). INV-01 § 10 now carries the four red-team scores as scored (6/7/3/9) with the claim-by-claim verdict table; the two wording deductions (§0 "individually verified components; the combination is not verified", §7 retitled "Bench checks (qualified facility)") were applied before the merge. New page: metals-gate.html (shelf sources only; search "cadmium" now hits it first). Two inline SVG diagrams shipped (one-butt-four-parts on dashboard+problem; inv01-five-streams on INV-01) with the visual-language rules written into template/HOUSE-STYLE.md § 9. Builder: no label ever renders as a bare word (highlight/embed/dot forms; vocabulary pages keep their words), F0-F6 + S1-S5 + 40-term tooltip layer with first-use-per-page, dashboard folds the seven Start-here cards into a collapsed "Browse every section", per-page visible status = Reviewed/Proposed with provenance in the collapsed metadata, methods-index draft badges replaced by the four-state badges. Queue: week-2 of the reviewer's plan (extend the lead template to M-02..M-08, ranking, reports), then the seven remaining M-diagrams; desk hunt (b) rerun_task1.sh on/after 2026-12-16; ICP-MS plan design is the headline next measurement.
-Reviewer week-4 (the seven M-diagrams) is COMPLETE and merged (session 25, v0.12.0 -> v0.13.0): one inline SVG per method page M-02..M-08, built per template/HOUSE-STYLE.md § 9 — same tokens as the two shipped reference diagrams (gate amber / green reuse / white process cards / dark-border non-product streams), Fraunces titles + Inter body, per-diagram marker ids (arrM2..arrM8), `<title>` + aria-label, LEGEND row and a "Where these numbers come from" sources line naming the shelf sections plus the labeled proposals each diagram carries. Every number/claim drawn is verbatim from its plan (diagram text never re-glossed — the builder embeds SVG after all transforms; figure names must avoid tooltip terms: m07-pyrolysis-split was renamed m07-three-streams because "pyrolysis" got glossed inside the placeholder). Source diffs are exactly two inserted lines per plan (`<!--FIG:...-->` after the lead) — no body text or number touched; built diffs purely additive (736 insertions, 1 search-index serialization line; index entry set unchanged at 843). Queue: optional ranking diagram ("why the top three stop at the same wall", § 9 "if it earns its place") stays queued pending owner/reviewer call; degC -> °C body-wide sweep; desk hunt (b) rerun_task1.sh on/after 2026-12-16; ICP-MS plan design is the headline next measurement.
-Week-2 of the reviewer's plan is COMPLETE and merged (session 24, v0.11.0 -> v0.12.0): the house-style lead (45-70 words, no codes, honest limit stated) now opens every M-plan page and the ranking; the seven remaining summary cards (M-02..M-08) are restructured into the four reader questions (What it does / How it works / How well it is proven / What could go wrong / What a team would do next) with every fact, label and [S#] citation carried over; '**Next:**' reading-route closing lines added to M-01..M-08, the ranking and both reports; first-use glosses added (FTIR, Jokro mill, Schopper-Riegler, PAHs, solid recovered fuel, deacetylation in-card). Two judge corrections to the session-23 pilots: the M-01 lead (88 words) and INV-01 lead (79 words) exceeded the house style's own 45-70 rule — trimmed to 65/68 keeping all substance; M-06's one-paragraph card (a v0.2-v0.5 session-history wall) restructured — every fact survives in the body sections and the superseded 0.016% 12-yr capture-rate figure is deliberately kept as the round-1 F3 audit trail. Report leads kept as round-2 R4 artifacts (90-106 words, labeled ai_inference) — recorded as a deliberate deviation, compression queued optional. Gate: verify_session24.py 41 checks PASS (leads 45-70 + no code names on all 8 M-pages + ranking; Next lines in md and built pages; context-aware numeric set-equality vs HEAD per edited file — no evidence number added or lost; visible-label grep 0; tooltip layer intact) + verify_session23.py 37 checks PASS + link check 0 broken. Queue: the seven remaining M-diagrams (reviewer week-4, per template/HOUSE-STYLE.md § 9); degC -> °C body-wide sweep (new text uses °C per the M-01 pilot; older body keeps degC); desk hunt (b) rerun_task1.sh on/after 2026-12-16; ICP-MS plan design is the headline next measurement.
-
+Session 26 (this session) merged the degC -> °C body-wide sweep (229 conversions across 15 source
+files: all eight M-plans, _cards, ranking, INV-01, four SOURCE.md notes; numeric set-equality per
+file vs HEAD; every built diff a pure unit swap — gates: balanced 137/137 line diff on 17 built
+files, exact-diff check, search-index entry set unchanged modulo serialization, local links
+291/291 resolve; °C is now site-wide EXCEPT the STATE/LOG historical records, which keep degC
+deliberately as records) and the ICP-MS plan page (icp-ms-plan.md -> icp-ms-plan.html): the
+concrete protocol for ranking test-first item 1 — analytes Cd/Pb/As/Hg + Cr/Ni/Se plus the
+Ni/Cu/Zn/Mn/Fe enrichers free on the same scan; 9-row sample table (feed first — no processing
+line needed); detection-limit arithmetic against the litter anchors (MDL <= 5 ng/g for
+Cd/As/Pb = 24-1,726x headroom below the documented floors; Hg MDL <= 1 ng/g sees the 2.5 ng/g
+floor 2.5x over, and 10%-of-floor sensitivity needs <= 0.25 ng/g — stated as the plan's thin
+margin, with the mass balance as the partner check); QC block (blank/CRM 80-120%/spike 70-130%/
+RPD <= 20%, all ai_proposal, lab QA governs); six decision rules (gate lift = characterisation
+exists; product claims still wait on a limit set = parameter_not_located; concentration-sizing
+rule; the corpus's first measured metals mass balance, closure >= 70% proposal; mercury
+thin-margin rule; anchor-supersession rule); § 3 desk calculation of expected mg per 10 kg feed
+(9-98 mg of gate metals, < 0.001 wt%) — this settles INV-01 falsifier 4's "cheap desk
+calculation" ask; the falsifier LEDGER row itself is untouched (update queued, see below). Four
+plan falsifiers; standard methods named for lab communication (EPA 3052 / 6020B / 7473,
+ISO 17294-2, selection ai_inference); page status `proposed` (builder now honors explicit
+`status: proposed` in a document's meta block — only this page sets it). Builder wiring: page
+map, reader-path entry, dashboard journey card, test-first reading-route card. Cross-links:
+metals-gate Next line and ranking test-first item 1 now point to the plan.
+Open queue, in order: (1) FINDING, PARTLY FIXED THIS SESSION, owner decision still needed for the rest — butt-lab
+archive link rot: the external-link census found 29 hard-404 links into github.com/abdo2048/butt-lab
+(13 blob page links, 14 raw text.md links, 2 tree links). 13 of them are HEALED in this session:
+they were sibling links written as .html in md sources, which the builder's resolve() sent to the
+archive because it only knew source .md paths — resolve() now maps .html links (incl. #fragments)
+through the page map, flattens reports/final/ -> reports/, aliases the generated reports index, and
+the two report Next lines' stale ../ paths (plus the pre-existing "etals gate" typo in the
+validation report) are corrected. Remaining 15 (13 raw sources/<id>/text.md + 2 tree dirs) point at
+artifacts that exist nowhere public: the old repo's source dirs hold SOURCE.md only (no text.md or
+PDFs), and its Pages site is off. Decision needed: repoint into recycling-empire, drop with an
+access-note in each SOURCE.md, or restore the files. NOT a session-26 regression — pre-existing
+since the migration; surfaced by this session's full external-link census (756 unique refs; the
+16th "hard" is a flaky kab.org connection, not a dead link; archive.org unreachable from this
+sandbox = 13 unverifiable, mostly inside research transcripts). (2) desk hunt (b) rerun_task1.sh on/after 2026-12-16.
+(3) optional ranking diagram ("why the top three stop at the same wall") per house-style § 9 —
+pending owner/reviewer call. (4) INV-01 falsifier-4 ledger row update — its settle action (the
+desk calculation) now lives in icp-ms-plan § 3; the row's status word should move from "wobbled"
+when the owner/reviewer pass next opens INV-01. (5) two research transcripts carry
+double-escaped &amp; in web.archive.org CDX links — archival records, left verbatim.
 
 ## Done
+
+- 2026-12-02 (session 26): **degC -> °C sweep + the ICP-MS plan landed — site v0.14.0.** Sweep:
+  229 conversions in 15 files (M-01..M-08, _cards, ranking, INV-01, 4 SOURCE.md notes); numeric
+  set-equality per file vs HEAD; built diffs pure unit swaps (17 files, 137/137 lines);
+  search-index entry set unchanged modulo serialization; local links 291/291. Plan: icp-ms-plan.md
+  (protocol for ranking test-first #1 — analytes, sample table, MDL arithmetic vs litter anchors,
+  QC, six decision rules, § 3 desk magnitudes per 10 kg feed, 4 falsifiers, standard methods named
+  ai_inference) + builder wiring (page map, reader path, journey card, route card, explicit
+  `status: proposed` honored) + metals-gate/ranking cross-links. External-link census: 29 butt-lab
+  archive 404s found; 13 healed this session (builder resolve() now maps sibling .html links incl.
+  #fragments through the page map, reports/final/ flattening, reports-index alias, two stale ../
+  paths + the "etals gate" typo fixed in the validation report); 15 remain — artifacts that exist
+  nowhere public (owner decision queued; see In flight). Gate scripts shelved at
+  tools/site-builder/gates/ (session26_sweep_gate.py, session26_plan_gate.py). STATE/LOG session 26;
+  material.yaml v0.13.0 -> v0.14.0.
 
 - 2026-12-02 (session 25): **Reviewer week-4 landed — the seven M-diagrams, site v0.13.0.** One inline SVG per method page (m02-wash-train, m03-alkaline-cook, m04-dry-thermal, m05-sc-co2-loop, m06-collection-chain, m07-three-streams, m08-brick-gates), authored per template/HOUSE-STYLE.md § 9 and embedded via `<!--FIG:name-->` after each plan's lead. Content discipline: diagrams arrange claims already on the shelf, verbatim — M-02's measured QC (FTIR 1739 cm-1, Tg 192/193 °C, 367 °C) with the film gated; M-03's cook/split with the dark-liquor numbers (35.4 g/L nicotine, COD 29,986 mg/L), the pH-3 + chitosan treatment, the 7-cycle green reuse arrow and the pulp gated while liquor metals pass CONAMA; M-04's sort/heat/grind/extrude train with the temperature contradiction kept, the CSS fuel stream dark-bordered and the company-abandonment self-report box; M-05's closed CO2 loop (green recirculation arrow), the 0.03–0.1 wt% concentrate vs the not-in-patent 0.3% press figure and the granted-in-part status; M-06's collection chain (6,172 locations / 25,768,769 units, gamma-first partner disclosure) with the Bloomberg credibility record, the 118.4 t / ~52 t pair and ≥0.019% capture; M-07's three measured streams (Table 1 triplets, triacetin 31.23/33.26/42.99% area, Ca 2.15→31.85 wt%) with the staged frame and the 37-study field record; M-08's brick line with results above standard and the gates box green (leaching pH 2.5–9.2 + PAH 16-EPA) — the metals gate shown as CONDITIONALLY passed (fired only; local re-verify row 10). All seven carry LEGEND + sources lines; labeled proposals (ai_inference/ai_proposal rows) are named as such in the diagram or its sources line. Mechanics: builder FIG embedding is after-transforms, so figure names must avoid TERM_TIPS (m07-pyrolysis-split -> m07-three-streams; "pyrolysis" was glossed inside the placeholder). Gate: link check 4,698 refs 0 broken; search-index entry set unchanged (843, byte diff is re-serialization); md diffs = +2 lines/file; headless desktop (1440) renders of M-02/M-04/M-07 figures verified + mobile 390 scroll behavior (348 client / 900 scroll width, per § 9 min-width rule). Optional ranking diagram stays queued (§ 9 "if it earns its place").
 - 2026-12-01 (session 24): **Week-2 of the reviewer's plan merged — site v0.12.0.** The house-style lead template extended to all eight M-plans plus the ranking (45-70 words, no code names, one number max, honest limit stated); M-02..M-08 summary cards restructured into the four reader questions with every fact, label and [S#] citation carried; '**Next:**' closing lines added to M-02..M-08, ranking and both reports (M-01 already had one); first-use glosses (M-02 FTIR; M-03 Jokro mill + Schopper-Riegler + deacetylation; M-04 PAHs + solid recovered fuel). Judge corrections to the session-23 pilots: M-01 lead 88 -> 65 words, INV-01 lead 79 -> 68 (both exceeded the house style's own 45-70 rule — the reviewer's drop-in blocks ran long; his house-style § 2 worked examples are <= 70); M-06's giant card (a v0.2-v0.5 session-history wall) restructured with all facts surviving in § 1/1b/1c/1d and the superseded 0.016% figure deliberately kept (round-1 F3 audit trail). No numeric literal added or lost anywhere (context-aware set-equality numeric gate per edited file vs HEAD; code tokens like M-07/INV-01/S15 excluded from the token set). Report leads kept as round-2 R4 artifacts (90-106 words, labeled ai_inference) — deliberate deviation, compression queued optional. Verification: verify_session24.py 41 PASS + verify_session23.py 37 PASS + link check 0 broken. STATE housekeeping: the session-23 Done bullet (which sat above the '## Done' heading as a stray paragraph) is folded into the list here.
