@@ -17,6 +17,8 @@ use less firing energy, and leach below the legal limits. It does not solve the 
 — someone still has to collect the butts — and the bricks have never been made outside a
 laboratory.
 
+<!--FIG:m08-brick-gates-->
+
 ## 0. Summary card
 **What it does.** RMIT University (Melbourne) is the only group that took a butt-recycling
 route through a FULL experimental program: two generations of fired-clay-brick studies, with

@@ -17,6 +17,8 @@ benches. The recycling itself is contracted out, the chemistry is a trade secret
 process number from it has ever been published — the only route documented at city scale is
 also the best-documented cautionary tale.
 
+<!--FIG:m06-collection-chain-->
+
 ## 0. Summary card
 **What it does.** TerraCycle (Trenton, NJ, founded by Tom Szaky) ran the first worldwide
 cigarette-butt collection and recycling program, from 2012, first sponsored by Santa Fe

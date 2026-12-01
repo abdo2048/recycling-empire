@@ -17,6 +17,8 @@ The company then abandoned material recycling itself — its own report says the
 prohibitive. The patent proves the steps exist; no removal number appears anywhere, and the
 metals are unmeasured.
 
+<!--FIG:m04-dry-thermal-->
+
 ## 0. Summary card
 **What it does.** A French company (Keenat SAS, inventor Teddy Fournier) patented the only
 water-free, solvent-free route here: mechanically sort the butts and eject the tobacco, heat the

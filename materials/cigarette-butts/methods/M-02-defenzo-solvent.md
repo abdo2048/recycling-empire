@@ -17,6 +17,8 @@ recovered filter plastic matches unused plastic. The reagents are benign — wat
 solvent. It does not tell you how well the washing removes toxins: no yield, no removal
 figures, and the metals in the product have never been measured.
 
+<!--FIG:m02-wash-train-->
+
 ## 0. Summary card
 **What it does.** A peer-reviewed, experimentally characterised route from the University of Napoli
 Federico II and CNR Portici (with eyewear maker Essequadro supplying the feedstock) washes

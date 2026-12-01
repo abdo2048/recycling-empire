@@ -17,6 +17,8 @@ only route that needs no cleaning chemistry before the furnace. It does not sett
 anything is usable: the oil carries nicotine compounds, the char's metals are unmeasured, and
 no study has weighed where the toxins went.
 
+<!--FIG:m07-three-streams-->
+
 ## 0. Summary card
 **What it does.** Slow pyrolysis — heating without oxygen — of whole cigarette butts in a 200 g
 fixed-bed reactor at 650/700/750 °C splits each butt into three recoverable streams: an oil

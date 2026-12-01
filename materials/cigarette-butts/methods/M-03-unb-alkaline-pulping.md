@@ -17,6 +17,8 @@ to a company whose pilot plant has sold the pulp to a cardboard factory since 20
 not close the safety loop: the pulp's metals have never been measured, and the dark cooking
 liquor is intensely nicotine-laden waste.
 
+<!--FIG:m03-alkaline-cook-->
+
 ## 0. Summary card
 **What it does.** A Brazilian university's patented, peer-reviewed route cooks whole collected
 butts — filter, paper, tobacco and ash together, no pre-sorting — in dilute NaOH at boiling

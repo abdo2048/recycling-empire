@@ -17,6 +17,8 @@ gas-recycling loop. The patents are granted in part and describe the equipment, 
 in the family holds a single measured result: every cleaning claim is qualitative, and the
 metals are unmeasured.
 
+<!--FIG:m05-sc-co2-loop-->
+
 ## 0. Summary card
 **What it does.** A French company (TchaoMegot, inventor Julien Paque) cleans cellulose-acetate
 fibers recovered from butts with supercritical CO2 — carbon dioxide pressurized and heated past
