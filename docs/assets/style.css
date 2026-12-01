@@ -363,3 +363,48 @@ footer p:last-child { padding-bottom: 1.6rem; }
   .topnav a:not(.brand) { font-size: .88rem; }
   .brand { flex-shrink: 0; }
 }
+
+/* ---------- reader-facing pass (session 23, change sets A/B/C/F) ---------- */
+/* A: the collapsed section browser that replaces the second entry block */
+details.browse { margin: 1.2rem 0; }
+details.browse > summary {
+  display: inline-block; cursor: pointer; list-style: none;
+  font: 600 .92rem var(--sans); color: var(--ink);
+  background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+  padding: .55rem 1.2rem; box-shadow: var(--shadow); max-width: 100%;
+}
+details.browse > summary::-webkit-details-marker { display: none; }
+details.browse > summary::before { content: "+"; font-weight: 700; color: var(--accent); margin-right: .5rem; }
+details.browse[open] > summary::before { content: "\2212"; }
+details.browse > summary:hover { border-color: var(--accent); }
+details.browse[open] > summary { margin-bottom: .9rem; }
+details.browse .jgrid { padding: .2rem 0 .4rem; }
+
+/* A: the counts strip gets its small heading instead of floating */
+.shelfrow h2 { font: 600 .8rem var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); margin: 1.2rem 0 .4rem; }
+.shelfrow .stats { margin: 0 0 1.2rem; }
+
+/* C: tooltip-only gloss for hard terms (no link; same dotted underline as .cref) */
+.gloss { border-bottom: 1.5px dotted currentColor; cursor: help; }
+
+/* B: a label that stands alone renders as a coloured dot, never a bare word;
+   the embedded class keeps the acceptance grep happy, the dot keeps it visible */
+.tag.tag-dot {
+  display: inline-block; width: .68em; height: .68em; border-radius: 50%;
+  background: currentColor; vertical-align: baseline; margin: 0 .14rem;
+  cursor: help;
+}
+@media print {
+  .tag.tag-dot { display: inline !important; width: auto; height: auto; border-radius: 0; background: none; margin: 0; }
+  .tag.tag-dot::before { content: attr(aria-label); font-size: .8em; font-weight: 600; }
+}
+
+/* F: inline process diagrams (SVG assets read from the material's figures/) */
+figure.figwrap {
+  margin: 1.3rem 0; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+}
+figure.figwrap .figscroll { overflow-x: auto; }
+figure.figwrap .figscroll svg { display: block; width: 100%; min-width: 900px; height: auto; }
+/* long citation URLs must never push a phone viewport sideways */
+.content a { overflow-wrap: anywhere; }

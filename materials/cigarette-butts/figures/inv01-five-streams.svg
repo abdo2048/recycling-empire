@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1330" role="img" aria-label="Diagram: where every kilogram goes in the invented route - five weighed streams and one gate" font-family="Inter, sans-serif">
+  <title>INV-01: five weighed streams and one gate</title>
+  <defs>
+    <marker id="arrD2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5C6B62"/>
+    </marker>
+    <marker id="arrD2g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0E7C4A"/>
+    </marker>
+  </defs>
+
+  <text x="40" y="58" font-size="20" font-weight="700" letter-spacing="3" fill="#0E7C4A">THE INVENTED ROUTE · INV-01 · ONE PILOT CYCLE OF 10 KG DRIED BUTTS</text>
+  <text x="40" y="116" font-size="38" font-weight="700" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Where every kilogram goes: five weighed streams and one gate</text>
+  <text x="40" y="172" font-size="23" fill="#5C6B62">The invented route does not try to make a product. It weighs everything that comes out,</text>
+  <text x="40" y="204" font-size="23" fill="#5C6B62">names every stream, and then assays them — because no published method in this field has</text>
+  <text x="40" y="236" font-size="23" fill="#5C6B62">ever produced a complete balance of where the nicotine and the metals went. Two of the</text>
+  <text x="40" y="268" font-size="23" fill="#5C6B62">five streams are blocked by the metals gate until a qualified lab measures them.</text>
+
+  <!-- reuse dashed arrow (stage E back to stage D) -->
+  <path d="M 905 336 L 905 296 L 550 296 L 550 336" fill="none" stroke="#0E7C4A" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrD2g)"/>
+  <text x="727" y="284" font-size="17" font-weight="600" fill="#0E7C4A" text-anchor="middle">liquor reused as cook liquor</text>
+
+  <!-- stages -->
+  <rect x="40" y="336" width="310" height="104" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+  <text x="64" y="366" font-size="15" font-weight="700" letter-spacing="1.5" fill="#5C6B62">STAGE A–C</text>
+  <text x="64" y="398" font-size="23" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Mill, wash, polish</text>
+  <text x="64" y="424" font-size="17" fill="#5C6B62">the filter floats off the paper</text>
+
+  <rect x="395" y="336" width="310" height="104" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+  <text x="419" y="366" font-size="15" font-weight="700" letter-spacing="1.5" fill="#5C6B62">STAGE D</text>
+  <text x="419" y="398" font-size="23" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Cook the sink</text>
+  <text x="419" y="424" font-size="17" fill="#5C6B62">the paper, tobacco and ash</text>
+
+  <rect x="750" y="336" width="310" height="104" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+  <text x="774" y="366" font-size="15" font-weight="700" letter-spacing="1.5" fill="#5C6B62">STAGE E</text>
+  <text x="774" y="398" font-size="23" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Shared liquor loop</text>
+  <text x="774" y="424" font-size="17" fill="#5C6B62">one train for wash and cook</text>
+
+  <rect x="1105" y="336" width="355" height="104" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+  <text x="1129" y="366" font-size="15" font-weight="700" letter-spacing="1.5" fill="#5C6B62">STAGE F</text>
+  <text x="1129" y="398" font-size="23" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Furnace</text>
+  <text x="1129" y="424" font-size="17" fill="#5C6B62">qualified facility only</text>
+
+  <path d="M 350 388 L 388 388" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrD2)"/>
+  <path d="M 705 388 L 743 388" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrD2)"/>
+  <path d="M 1060 388 L 1098 388" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrD2)"/>
+  <path d="M 195 440 L 195 512" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrD2)"/>
+  <path d="M 550 440 L 550 512" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrD2)"/>
+  <path d="M 905 440 L 905 512" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrD2)"/>
+  <path d="M 1260 440 L 1260 512" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrD2)"/>
+
+  <!-- stream boxes -->
+  <rect x="40" y="520" width="310" height="190" rx="14" fill="#FDF3E7" stroke="#E4B85C" stroke-width="1.5"/>
+  <text x="64" y="552" font-size="15" font-weight="700" letter-spacing="1.5" fill="#9A5B14">STREAM S1 · GATED</text>
+  <text x="64" y="588" font-size="23" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Recovered filter</text>
+  <text x="64" y="622" font-size="19" fill="#1F2A24">4.5–6.0 kg of the 10</text>
+  <text x="64" y="648" font-size="19" fill="#5C6B62">the plastic product</text>
+
+  <rect x="395" y="520" width="310" height="190" rx="14" fill="#FDF3E7" stroke="#E4B85C" stroke-width="1.5"/>
+  <text x="419" y="552" font-size="15" font-weight="700" letter-spacing="1.5" fill="#9A5B14">STREAM S2 · GATED</text>
+  <text x="419" y="588" font-size="23" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Paper pulp</text>
+  <text x="419" y="622" font-size="19" fill="#1F2A24">1.4–3.0 kg</text>
+  <text x="419" y="648" font-size="19" fill="#5C6B62">the low-grade paper product</text>
+
+  <rect x="750" y="520" width="310" height="190" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+  <text x="774" y="552" font-size="15" font-weight="700" letter-spacing="1.5" fill="#5C6B62">STREAM S3</text>
+  <text x="774" y="588" font-size="23" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Liquor loop</text>
+  <text x="774" y="622" font-size="19" fill="#1F2A24">83 L in the loop</text>
+  <text x="774" y="648" font-size="19" fill="#5C6B62">about 17 L of new water a cycle</text>
+
+  <rect x="1105" y="520" width="355" height="190" rx="14" fill="#FFFFFF" stroke="#1F2A24" stroke-width="2"/>
+  <text x="1129" y="552" font-size="15" font-weight="700" letter-spacing="1.5" fill="#5C6B62">STREAM S4 → S5</text>
+  <text x="1129" y="584" font-size="21" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Solids, then what the furnace</text>
+  <text x="1129" y="610" font-size="21" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">makes of them</text>
+  <text x="1129" y="640" font-size="19" fill="#1F2A24">0.3–0.7 kg in; char 0.10–0.20,</text>
+  <text x="1129" y="666" font-size="19" fill="#1F2A24">vapour 0.03–0.07, gas 0.23–0.38 kg</text>
+
+  <!-- metals gate box -->
+  <rect x="40" y="760" width="930" height="170" rx="14" fill="#FDF3E7" stroke="#E4B85C" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="66" y="796" font-size="17" font-weight="700" letter-spacing="1.5" fill="#9A5B14">THE METALS GATE — WHY S1 AND S2 ARE BLOCKED</text>
+  <text x="66" y="832" font-size="19" fill="#1F2A24">Cadmium, lead, arsenic and mercury have never been measured in either product stream — nor in the</text>
+  <text x="66" y="858" font-size="19" fill="#1F2A24">product of any method on this site, except M-08's fired bricks. Until a qualified lab measures them,</text>
+  <text x="66" y="884" font-size="19" fill="#1F2A24">no product claim is allowed.</text>
+
+  <!-- legend -->
+  <text x="40" y="986" font-size="15" font-weight="700" letter-spacing="1.5" fill="#5C6B62">LEGEND</text>
+  <rect x="118" y="970" width="20" height="20" rx="5" fill="#FDF3E7" stroke="#E4B85C" stroke-width="1.5"/>
+  <text x="148" y="986" font-size="17" fill="#1F2A24">gated by the metals gate</text>
+  <rect x="368" y="970" width="20" height="20" rx="5" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+  <text x="398" y="986" font-size="17" fill="#1F2A24">stream of the route</text>
+  <rect x="588" y="970" width="20" height="20" rx="5" fill="#FFFFFF" stroke="#1F2A24" stroke-width="2"/>
+  <text x="618" y="986" font-size="17" fill="#1F2A24">assay stream, not a product</text>
+  <line x1="866" y1="980" x2="906" y2="980" stroke="#0E7C4A" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="916" y="986" font-size="17" fill="#1F2A24">material reused between stages</text>
+
+  <!-- sources line -->
+  <line x1="40" y1="1020" x2="1460" y2="1020" stroke="#E5E2D9" stroke-width="1"/>
+  <text x="40" y="1054" font-size="19" fill="#1F2A24"><tspan font-weight="700">Where these numbers come from.</tspan> Stream weights, stage structure and the reused liquor: INV-01 §2 and §3</text>
+  <text x="40" y="1080" font-size="19" fill="#1F2A24">(Expected five-stream mass balance). The metals gate: this project's charter, §Safety — "Cd/Pb/As/Hg</text>
+  <text x="40" y="1106" font-size="19" fill="#1F2A24">uncharacterised in a route's product means that route is on hold for product-facing work"; M-08 fired</text>
+  <text x="40" y="1132" font-size="19" fill="#1F2A24">bricks are the only route on the shelf with a published pass. The furnace is a qualified facility, never a</text>
+  <text x="40" y="1158" font-size="19" fill="#1F2A24">home experiment (INV-01 §8). These weights are the route's own computed bands, labelled ai_inference</text>
+  <text x="40" y="1184" font-size="19" fill="#1F2A24">and ai_proposal in the source document — they are what the route predicts, not measurements.</text>
+</svg>

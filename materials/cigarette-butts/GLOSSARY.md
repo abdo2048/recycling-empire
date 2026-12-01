@@ -44,17 +44,21 @@ all three.
 
 A family is defined by what physically or chemically happens to the butt — not by who does it.
 
-| Code | Family | In one line |
-|---|---|---|
-| **F0** | Staged washing | Wash the collected butts in stages (water, optionally ethanol), rinse, dry, mill. The simplest mechanical route; no published protocol fixes temperatures, ratios or stage counts. |
-| **F1** | Mechanical / physical | Grind, sieve and wash to separate cellulose acetate from paper, tobacco and ash. |
-| **F2** | Thermal | Dry, heat or extrude; includes pyrolysis and energy recovery. |
-| **F3** | Chemical | Dissolve the acetate in a solvent and recover it by precipitation. |
-| **F4** | Biological | Microbial or enzymatic breakdown or composting. |
-| **F5** | Material incorporation | Use the treated fibre as a filler or modifier inside another material — asphalt, concrete, composites. |
-| **F6** | Product routes | Turn the recovered material into a sellable object. |
+| Code | Family | In one line | On this site (method anchors) |
+|---|---|---|---|
+| **F0** | Staged washing | Wash the collected butts in stages (water, optionally ethanol), rinse, dry, mill. The simplest mechanical route; no published protocol fixes temperatures, ratios or stage counts. | M-02 (De Fenzo staged water/ethanol wash), C-14 (Matteri wash), C-16 |
+| **F1** | Mechanical / physical | Grind, sieve and wash to separate cellulose acetate from paper, tobacco and ash. | M-01 (MéGo! — mill, sieve, float/sink), M-06 (shredding half) |
+| **F2** | Thermal | Dry, heat or extrude; includes pyrolysis and energy recovery. | M-04 (Keenat dry thermal), M-07 (pyrolysis), C-09, C-10, C-11 |
+| **F3** | Chemical | Dissolve the acetate in a solvent and recover it by precipitation. | M-05 (SC-CO₂ — batch-01 alias B1-F4), C-01, C-02, C-05, C-06, C-07, C-13, C-17, C-22 |
+| **F4** | Biological | Microbial or enzymatic breakdown or composting. | C-15 (KR microbial composting) |
+| **F5** | Material incorporation | Use the treated fibre as a filler or modifier inside another material — asphalt, concrete, composites. | M-08 (RMIT fired bricks), C-19 (asphalt), C-20 (concrete), C-21 (3D-printing filament) |
+| **F6** | Product routes | Turn the recovered material into a sellable object. | Product-facing outputs: M-01's pressed plates, M-04's extruded composite, M-07's oil and char |
 
 F0 is the newest family and sits at the simple end of F1; the other six are published alongside it.
+
+**Method → family assignments** are `ai_inference` unless the batch-01 record states them; the registry's own `mechanism_class` field drives the card rows, and a card with no family is more honest than a guessed one — not assignable from the registry: M-06 (its sanitize step is a trade secret), C-03, C-04, C-08, C-10, C-12, C-18. **One contested cell:** M-03 (UnB alkaline pulping) is F5 material incorporation by product (pulp sold into cardboard), F3 chemical by mechanism, and B1-F5 in the batch-01 record — recorded here as F5 (material incorporation), mechanism F3.
+
+**Batch-01 alias.** In the batch-01 synthesis report the same letters mean a five-family enumeration, cited there as **B1-F0 … B1-F5**. The two agree on F0–F3; they disagree on F4 and F5: the batch-01 record's B1-F4 is dense/pressurised-fluid extraction and its B1-F5 is pulping/deacetylation, while this glossary's F4 is biological and F5 is material incorporation.
 
 **One collision worth knowing.** In the batch-01 files, `F3` means a minority-dissent recycling
 position argued by one panel worker. In the batch-02 method files, `F3` is the chemical family.

@@ -5,7 +5,7 @@ id: M-03
 name: "UnB alkaline pulping of cigarette butts to cellulose pulp (BR0305004B1 / Teixeira 2017)"
 family: wet-chemical
 priority: true
-status: draft
+status: reviewed
 version: v0.1
 sources: [br0305004b1, teixeira-cellulose-pulp, teixeira-2016-thesis]
 ```

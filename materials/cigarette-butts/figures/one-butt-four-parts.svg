@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1330" role="img" aria-label="Diagram: what a cigarette butt is made of, and why each part is hard to recycle" font-family="Inter, sans-serif">
+  <title>One cigarette butt, four parts — and why each part is hard to recycle</title>
+  <defs>
+    <marker id="arrD1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5C6B62"/>
+    </marker>
+  </defs>
+
+  <text x="40" y="58" font-size="20" font-weight="700" letter-spacing="3" fill="#0E7C4A">ONE CIGARETTE BUTT · FOUR PARTS</text>
+  <text x="40" y="116" font-size="37" font-weight="700" font-family="Fraunces, Georgia, serif" fill="#1F2A24">What a cigarette butt is made of — and why each part is hard to recycle</text>
+  <text x="40" y="172" font-size="23" fill="#5C6B62">A butt is not one material. It is four materials that want different things, and every</text>
+  <text x="40" y="204" font-size="23" fill="#5C6B62">method on this site is a different answer to one question: how do you separate them</text>
+  <text x="40" y="236" font-size="23" fill="#5C6B62">without losing the filter or carrying the toxins along?</text>
+
+  <!-- start node -->
+  <rect x="40" y="320" width="310" height="190" rx="14" fill="#E7F2EC" stroke="#0E7C4A" stroke-width="1.5"/>
+  <text x="66" y="356" font-size="17" font-weight="700" letter-spacing="2" fill="#0E7C4A">START</text>
+  <text x="66" y="394" font-size="27" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">1 cigarette butt</text>
+  <text x="66" y="430" font-size="18" fill="#5C6B62">about 0.20 g, dried,</text>
+  <text x="66" y="456" font-size="18" fill="#5C6B62">after the smoke has burned off</text>
+
+  <!-- connectors start -> parts -->
+  <path d="M 350 385 L 412 385 L 412 350 L 462 350" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrD1)"/>
+  <path d="M 350 415 L 432 415 L 432 640 L 462 640" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrD1)"/>
+  <path d="M 350 470 L 392 470 L 392 890 L 462 890" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrD1)"/>
+  <path d="M 195 510 L 195 1105 L 1285 1105 L 1285 1042" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrD1)"/>
+
+  <!-- filter box -->
+  <rect x="470" y="300" width="990" height="260" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+  <rect x="470" y="300" width="8" height="260" rx="4" fill="#0E7C4A"/>
+  <text x="500" y="342" font-size="18" font-weight="700" letter-spacing="2" fill="#0E7C4A">~62% OF THE WEIGHT</text>
+  <text x="500" y="380" font-size="27" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">The filter — cellulose acetate</text>
+  <text x="500" y="416" font-size="19" fill="#1F2A24">A plastic that does not biodegrade: it breaks into microplastics instead. This is the part every</text>
+  <text x="500" y="442" font-size="19" fill="#1F2A24">method here is trying to rescue — and the reason the recovered plastic cannot go into food</text>
+  <text x="500" y="468" font-size="19" fill="#1F2A24">packaging or drink bottles.</text>
+  <text x="500" y="504" font-size="18" fill="#5C6B62">Covered by M-01 (wash it out), M-02 (purify it), M-05 (dissolve it out) and INV-01 (the invented route).</text>
+  <text x="500" y="530" font-size="18" fill="#5C6B62">No published method on this site measures the metals left in it.</text>
+
+  <!-- paper box -->
+  <rect x="470" y="585" width="990" height="230" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+  <rect x="470" y="585" width="8" height="230" rx="4" fill="#546E7A"/>
+  <text x="500" y="627" font-size="18" font-weight="700" letter-spacing="2" fill="#546E7A">~20% OF THE WEIGHT</text>
+  <text x="500" y="665" font-size="27" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">The paper — the easy half</text>
+  <text x="500" y="701" font-size="19" fill="#1F2A24">Paper is heavier than the plastic filter, so in water it sinks while the filter floats. That single physical</text>
+  <text x="500" y="727" font-size="19" fill="#1F2A24">difference is what lets a water wash separate the two without any solvent. It can also be composted</text>
+  <text x="500" y="753" font-size="19" fill="#1F2A24">or sent back to paper recycling.</text>
+  <text x="500" y="789" font-size="18" fill="#5C6B62">Covered by M-01 step 5 and by the TerraCycle route (M-06).</text>
+
+  <!-- tobacco box -->
+  <rect x="470" y="840" width="610" height="200" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+  <rect x="470" y="840" width="8" height="200" rx="4" fill="#1D5FBF"/>
+  <text x="500" y="882" font-size="18" font-weight="700" letter-spacing="2" fill="#1D5FBF">~18% OF THE WEIGHT</text>
+  <text x="500" y="920" font-size="27" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">The tobacco</text>
+  <text x="500" y="956" font-size="19" fill="#1F2A24">It holds the nicotine: one published route</text>
+  <text x="500" y="982" font-size="19" fill="#1F2A24">measured 35.4 g per litre in the liquid its</text>
+  <text x="500" y="1008" font-size="19" fill="#1F2A24">cook produced.</text>
+
+  <!-- ash box -->
+  <rect x="1110" y="840" width="350" height="200" rx="14" fill="#FDF3E7" stroke="#E4B85C" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="1136" y="876" font-size="15" font-weight="700" letter-spacing="1.5" fill="#9A5B14">THE SMALL PART THAT</text>
+  <text x="1136" y="898" font-size="15" font-weight="700" letter-spacing="1.5" fill="#9A5B14">BLOCKS EVERYTHING</text>
+  <text x="1136" y="932" font-size="22" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">The ash — the unmeasured part</text>
+  <text x="1136" y="960" font-size="17" fill="#1F2A24">Cadmium, lead, arsenic and mercury are</text>
+  <text x="1136" y="982" font-size="17" fill="#1F2A24">documented in butt litter and are expected</text>
+  <text x="1136" y="1004" font-size="17" fill="#1F2A24">to ride with the ash and the fines. No</text>
+  <text x="1136" y="1026" font-size="17" fill="#1F2A24">method has measured them in its product.</text>
+
+  <!-- sources line -->
+  <line x1="40" y1="1128" x2="1460" y2="1128" stroke="#E5E2D9" stroke-width="1"/>
+  <text x="40" y="1162" font-size="19" fill="#1F2A24"><tspan font-weight="700">Where these numbers come from.</tspan> Weight shares (filter 62%, paper 20%, tobacco 18%): Yousef et al. 2023, JAAP 175,</text>
+  <text x="40" y="1188" font-size="19" fill="#1F2A24">106167, §2 (Materials and methods) — the same feed M-07 measured. Mean 0.20 g per dried butt: Green 2014 (4,787</text>
+  <text x="40" y="1214" font-size="19" fill="#1F2A24">weighed butts, Berlin) — the site's litter-divisor anchor. Filter plastic content and non-biodegradation: Surfrider</text>
+  <text x="40" y="1240" font-size="19" fill="#1F2A24">Foundation SF, "Cigarette Litter FAQ", 15 Mar 2017 (partner FAQ). Nicotine in dark liquor: Teixeira et al. 2017, as recorded</text>
+  <text x="40" y="1266" font-size="19" fill="#1F2A24">in M-03. Metals in butt litter: Dobaradaran 2017/2018 (the corpus's litter-matrix anchors); the stop-condition: the</text>
+  <text x="40" y="1292" font-size="19" fill="#1F2A24">project's charter, §Safety. The ash box is shaded in the gate colour used across the site for anything the gate blocks.</text>
+</svg>

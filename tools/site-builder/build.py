@@ -186,7 +186,63 @@ def _block_text_map(toks, b0, b1):
 CHIP_RE = r'class="tag tag-(source_supported|ai_inference|ai_proposal|parameter_not_located)'
 
 
-def wrap_evidence(html):
+# Change set C: the symbol and terminology layer — tooltip-only glosses for the
+# terms, concepts and column headers a reader meets (from the reader-facing
+# pass's reader-glossary.csv, with the arbitration's wording deltas). Codes
+# (M/INV/C/P/F/S) get LINKS via the codemap; these get a dotted underline.
+# Bare "CA", "stage" and "round" are deliberately absent: each collides with an
+# unrelated meaning in the corpus (Belmont CA 2021 = California; INV-01's
+# process stages vs batch-01's run stages; retrieval rounds vs review rounds).
+TERM_TIPS = {
+    "Ties": "Ties — which open question this test would settle, named by its row in the method's gap-fill table.",
+    "Expected measurement": "Expected measurement — what the team should write down when the experiment runs, with its units and basis.",
+    "Decision rule": "Decision rule — the result that would change what the project does next: the pass mark, and what happens if it is not met.",
+    "ICP-MS": "ICP-MS — inductively coupled plasma mass spectrometry, the machine that measures metals at the parts-per-billion level. Every metals claim on this site depends on it.",
+    "ABLP": "ABLP — one of the two standard leach tests that mimic acidic rainwater and landfill leachate, used to check whether a material would release metals. Used alongside TCLP.",
+    "TCLP": "TCLP — the Toxicity Characteristic Leaching Procedure, a standard test that mimics landfill leachate. Used alongside ABLP to check whether a material would release metals.",
+    "PAHs": "PAHs — polycyclic aromatic hydrocarbons, the ring-shaped molecules in smoke and tar that cause cancer. The 16-EPA-PAH list is the usual screen.",
+    "PAH": "PAH — polycyclic aromatic hydrocarbon, one of the ring-shaped molecules in smoke and tar that cause cancer.",
+    "COD": "COD — chemical oxygen demand, a measure of how much oxidisable organic material a liquid holds. Higher means dirtier water.",
+    "FTO": "FTO — freedom to operate: whether using a method commercially would infringe a live patent. One patent's status is not clearance to build.",
+    "wt%": "wt% — weight percent: grams of a substance per 100 grams of the material, water included unless stated otherwise.",
+    "dry basis": "Dry basis — the weight after all water has been removed, so two samples can be compared fairly.",
+    "deacetylation": "Deacetylation — the chemical step that takes the acetate coating off cellulose, so the cellulose can be made into paper pulp.",
+    "clariflocculation": "Clariflocculation — coagulating fine particles into clumps so they settle out of wash water and can be collected as hazardous waste instead of going down the drain.",
+    "clarifloculation": "Clarifloculation — the patent's spelling of clariflocculation: coagulating fine particles so they settle out of the wash water.",
+    "float/sink": "Float and sink — the plastic filter is lighter than water and floats; the paper sinks. One physical difference, the cheapest separation in the field.",
+    "float-sink": "Float and sink — the plastic filter is lighter than water and floats; the paper sinks. One physical difference, the cheapest separation in the field.",
+    "pyrolysis": "Pyrolysis — heating waste in the absence of oxygen, which breaks it into oil, gas and char instead of burning it.",
+    "SC-CO2": "SC-CO2 — supercritical carbon dioxide: CO2 held above its critical point so it behaves like a solvent and then leaves without residue. Needs certified pressure equipment.",
+    "GAC": "GAC — granular activated carbon, a porous charcoal that adsorbs dissolved chemicals; used to polish wash water.",
+    "IDA": "IDA — iminodiacetic-acid resin, a material that binds metal ions in solution; used to pull metals out of wash water.",
+    "BMED": "BMED — bipolar membrane electrodialysis, a cell that uses electricity to split a salt solution back into its acid and base, so the alkali can be reused.",
+    "pervaporation": "Pervaporation — a membrane process that drives solvent vapour from one side of a membrane to the other so it can be recovered and reused.",
+    "anti-solvent": "Anti-solvent — a liquid added to a solution so the dissolved solid falls out as crystals; the classic way to recover a polymer.",
+    "antisolvent": "Antisolvent — a liquid added to a solution so the dissolved solid falls out as crystals; the classic way to recover a polymer.",
+    "triacetin": "Triacetin — the oily plasticiser in a cigarette filter that makes it pliable; also what makes M-07's recovered oil worth recovering.",
+    "mass balance": "Mass balance — an account of where all the input mass ended up. No published method in this field has published a complete one for toxins; that gap is what the invented route exists to fill.",
+    "falsifiers": "Falsifiers — the tests whose results would prove an idea wrong. Every invented proposal here carries them, because an idea that cannot be proved wrong cannot be tested.",
+    "falsifier": "Falsifier — the test whose result would prove the idea wrong. Every invented proposal here carries one, because an idea that cannot be proved wrong cannot be tested.",
+    "ND": "ND — not detected: the measurement found nothing above the limit the lab can see. It is not the same as zero.",
+    "mg/kg": "mg/kg — milligrams per kilogram, the usual units for metal concentrations in solid material (equal to \u00b5g/g).",
+    "\u00b5g/g": "\u00b5g/g — micrograms per gram, units for metal concentrations in solid material (equal to mg/kg).",
+    "ng/g": "ng/g — nanograms per gram: one part in a billion (equal to \u00b5g/kg). The scale metals appear at in litter.",
+    "mg/L": "mg/L — milligrams per litre, the usual units for concentrations in water.",
+    "g/kg": "g/kg — grams per kilogram; 1.5 g/kg means 1,500 mg/kg.",
+    "batch-01": "batch-01 — the project's first research run (harvest, deepen, red-team, invent, synthesise). It produced the registry, the batch-01 method files and the final synthesis report.",
+    "batch-02": "batch-02 — the second research run, which re-organised the knowledge by process type and produced the pages of this site, including the five component proposals (P1\u2013P5).",
+    "round-1": "round-1 — a numbered pass. As a retrieval round: the receipted sweep around the French patent FR3066128B1. As a review round: the adversarial source review of 2026-11-30 that found and fixed 15 defects. Check which file you are in.",
+    "round-2": "round-2 — a numbered pass. As a retrieval round: the public-documents sweep over three companies. As a review round: the reader-side review of 2026-12-01 whose 14 findings are merged into this site.",
+    "gap-closing": "Gap-closing — the retrieval pass that fetched documents the first batch had cited but not held.",
+    "metals gate": "The metals gate — cadmium, lead, arsenic and mercury have never been measured in the product of any method on this site except M-08's fired bricks. Until a qualified lab measures them, that route cannot make any product claim.",
+    "stop-condition": "Stop-condition — a rule set by the project charter that stops a line of work until it is satisfied; here, the metals gate.",
+}
+TERM_RE = re.compile(
+    "(?<![A-Za-z0-9])(?:" + "|".join(re.escape(t) for t in
+                                     sorted(TERM_TIPS, key=len, reverse=True)) + ")(?![A-Za-z0-9])")
+
+
+def wrap_evidence(html, dot_pass=True):
     """Evidence labels ride ON the claim they grade: the claim text gets the
     label's background color and the hover tooltip; the bare label word is
     hidden (its meaning lives in the tooltip and a screen-reader suffix).
@@ -195,7 +251,16 @@ def wrap_evidence(html):
     carrying the description itself. Bare chips extend over the sentence or
     cell they grade - backward to the sentence start, or forward to the
     sentence end when the chip opens the sentence; parenthetical labels extend
-    over their parentheses. Build-time, so it works without JS."""
+    over their parentheses. Build-time, so it works without JS.
+
+    Change set B (reader-facing pass): a label is never a bare word.
+    - `(label): claim` inside a bold lead-in or blockquote label highlights the
+      claim after the colon and hides the word.
+    - a trailing chip with no claim after it (`... annually. `ai_inference``)
+      highlights the sentence BEFORE it.
+    - with dot_pass, any chip that would still render its word becomes a small
+      coloured dot carrying tooltip + aria-label (label alone in a table cell);
+      vocabulary pages (glossary/charter/playbook/site-design) keep their words."""
     html = re.sub(
         r"<code>(source_supported|ai_inference|ai_proposal|parameter_not_located):\s*(.*?)</code>",
         lambda m: _hl_span(m.group(1), m.group(2)), html, flags=re.S)
@@ -233,6 +298,7 @@ def wrap_evidence(html):
             return i
 
         ranges = []
+        force_embed = set()
         for i_open, chip_close in chips:
             lab = re.search(CHIP_RE, toks[i_open][2]).group(1)
             disp, tip = TAG_DEFS[lab]
@@ -242,6 +308,27 @@ def wrap_evidence(html):
                              if e and i_open < e[0] < chip_close), None)
             if chip_start is None or chip_end is None:
                 continue
+            after_txt = text[chip_end:]
+            # change set B, bolded-lead-in shape: `(label):` - the paren closes
+            # right after the chip and a colon follows; the claim after the
+            # colon is the graded text, the label word itself is hidden
+            if chip_start > 0 and text[chip_start - 1] == "(" and after_txt.startswith("):"):
+                claim = after_txt[2:].lstrip()
+                if claim[:1] and claim[:1] not in ".;!?":
+                    end, e = len(text), chip_end + 2
+                    while e < len(text) and text[e] in " \t\n":
+                        e += 1
+                    start = e
+                    while e < len(text):
+                        c = text[e]
+                        if c in ".?!" and (e + 1 >= len(text) or text[e + 1] in " \t\n"):
+                            end = e + 1
+                            break
+                        e += 1
+                    if end - start >= 3:
+                        ranges.append([start, end, lab, tip])
+                        force_embed.add(i_open)
+                        continue
             # sentence start: walk back to the nearest sentence terminator
             start, k = 0, chip_start - 1
             while k >= 0:
@@ -253,7 +340,7 @@ def wrap_evidence(html):
             while start < chip_start and text[start] in " \t\n":
                 start += 1
             chip_at_start = text[start:chip_start].strip() == ""
-            follows_colon = text[chip_end:].lstrip().startswith(":")
+            follows_colon = after_txt.lstrip().startswith(":")
             if chip_at_start or follows_colon:
                 # chip labels what FOLLOWS: extend to the sentence end
                 end, e = len(text), chip_end
@@ -263,38 +350,61 @@ def wrap_evidence(html):
                         end = e + 1
                         break
                     e += 1
-            else:
-                end = chip_end
-                # parenthetical label: extend over its parentheses
-                depth, k, opened = 0, chip_start - 1, None
-                while k >= 0:
-                    c = text[k]
-                    if c == ")":
-                        depth += 1
-                    elif c == "(":
-                        if depth == 0:
-                            opened = k
+                inner = after_txt if follows_colon else text[chip_end:end]
+                if len(inner.strip()) >= 3 and end > chip_end:
+                    ranges.append([chip_end if follows_colon else start, end, lab, tip])
+                    if follows_colon:
+                        force_embed.add(i_open)
+                    continue
+                # change set B, trailing shape: nothing to grade after the chip
+                # ("... annually. `ai_inference`") - the graded claim is the
+                # sentence BEFORE the chip
+                if chip_at_start and not follows_colon:
+                    start2, k = 0, start - 2
+                    while k >= 0:
+                        c = text[k]
+                        if c in ".;?!" and (k + 1 >= len(text) or text[k + 1] in " \t\n"):
+                            start2 = k + 1
                             break
-                        depth -= 1
-                    k -= 1
-                if opened is not None:
-                    d, e = 0, opened
-                    while e < len(text):
-                        if text[e] == "(":
-                            d += 1
-                        elif text[e] == ")":
-                            d -= 1
-                            if d == 0:
-                                end = e + 1
-                                break
-                        e += 1
+                        k -= 1
+                    while start2 < chip_start and text[start2] in " \t\n":
+                        start2 += 1
+                    if chip_start - start2 >= 3:
+                        ranges.append([start2, chip_end, lab, tip])
+                        continue
+                continue
+            end = chip_end
+            # parenthetical label: extend over its parentheses
+            depth, k, opened = 0, chip_start - 1, None
+            while k >= 0:
+                c = text[k]
+                if c == ")":
+                    depth += 1
+                elif c == "(":
+                    if depth == 0:
+                        opened = k
+                        break
+                    depth -= 1
+                k -= 1
+            if opened is not None:
+                d, e = 0, opened
+                while e < len(text):
+                    if text[e] == "(":
+                        d += 1
+                    elif text[e] == ")":
+                        d -= 1
+                        if d == 0:
+                            end = e + 1
+                            break
+                    e += 1
             while end > chip_end and text[end - 1] in " \t\n":
                 end -= 1
             # sanity: the highlight must carry claim text, not just the label
             inner = (text[start:chip_start] + text[chip_end:end]).strip()
-            if len(inner) < 3 or end <= start:
-                continue
-            ranges.append([start, end, lab, tip])
+            if len(inner) >= 3 and end > start:
+                ranges.append([start, end, lab, tip])
+            # else: no claim on either side (a label alone in a cell) - the dot
+            # pass below turns it into a coloured marker, never a bare word
         if not ranges:
             continue
         ranges.sort()
@@ -386,6 +496,7 @@ def wrap_evidence(html):
                                if e and i_open < e[0] < chip_close), None)
                     if cs is not None and ce is not None and start <= cs and ce <= end:
                         consumed.add(i_open)
+        consumed.update(force_embed)
 
     out = []
     by_tok = {}
@@ -414,7 +525,19 @@ def wrap_evidence(html):
             for off, payload in ed:
                 out.append(["t", payload])
             out.append(t)
-    return detokenize(out)
+    html = detokenize(out)
+    if dot_pass:
+        # change set B: a label is never a bare word - any chip that would still
+        # print its text becomes a coloured dot carrying tooltip + aria-label
+        # (CSS keeps it visible despite the embedded class; print shows the word)
+        html = re.sub(
+            r'<span class="tag tag-(source_supported|ai_inference|ai_proposal|parameter_not_located)"'
+            r'((?:(?!tag-embedded)[^>])*)>'
+            r'(source supported|ai inference|ai proposal|parameter not located)</span>',
+            lambda m: (f'<span class="tag tag-{m.group(1)} tag-embedded tag-dot"{m.group(2)} '
+                       f'aria-label="{m.group(3)}"></span>'),
+            html)
+    return html
 
 
 def _walk_annotated(toks):
@@ -429,16 +552,24 @@ def _walk_annotated(toks):
 
 
 def annotate_codes(html, mat, from_doc, streams=None):
-    """Make the site's internal codes self-explanatory: M-xx, INV-xx, C-xx and
-    batch-02 P-numbers become dotted-underline links with a tooltip ("M-01 -
-    Mego! water-wash recovery - action plan"). INV-xx output streams (S1..S5)
-    get tooltips on their own page. Skips links, code chips and citations."""
+    """Make the site's internal vocabulary self-explanatory (change set C).
+
+    Codes M-xx / INV-xx / C-xx / P1..P5 / F0..F6 become dotted-underline links
+    with a kind-first tooltip ("Action plan M-01 - Mego! ... - a method the
+    project turned into a step-by-step plan..."); INV-xx output streams (S1..S5)
+    get tooltips on their own page; hard terms and column headers (ICP-MS, wt%,
+    dry basis, Ties, Decision rule, ...) get a tooltip-only dotted underline,
+    glossed once per page. Skips links, code chips and citations."""
     cmap = getattr(mat, "codemap", None)
     if not cmap and not streams:
         return html
     toks = tokenize_html(html)
-    pat = re.compile(r"\b(M-\d{2}|INV-\d{2}|C-\d{2}|P[1-5])\b" +
-                     (r"|\bS([1-5])\b" if streams else ""))
+    pat = re.compile(
+        r"\b(M-\d{2}|INV-\d{2}|C-\d{2}|P[1-5])\b"
+        r"|(?<![A-Za-z-])(F[0-6])\b"
+        + (r"|\bS([1-5])\b" if streams else "")
+        + r"|" + TERM_RE.pattern)
+    seen = set()
     out = []
     for idx, t, skipped in _walk_annotated(toks):
         if t[0] != "t" or skipped:
@@ -449,23 +580,31 @@ def annotate_codes(html, mat, from_doc, streams=None):
         for m in pat.finditer(t[1]):
             code = m.group(0)
             payload = None
-            if streams and code.startswith("S") and m.groups()[-1]:
+            if streams and code.startswith("S") and len(code) == 2 and m.groups()[-1]:
                 info = streams.get(int(m.groups()[-1]))
                 if info:
                     payload = (f'<span class="cref" tabindex="0" data-tip="{esc(info)}">'
                                f'{code}</span>')
-            else:
-                info = cmap.get(code)
-                if info:
-                    cname = info[0]
-                    if cname.startswith(code + " \u2014 "):
-                        cname = cname[len(code) + 3:]  # doc H1 already leads with the code
-                    tip = f"{code} \u2014 {cname} \u00b7 {info[1]}"
-                    # codemap page paths are docs-root-relative; cref links may be
-                    # emitted from ANY page depth, so convert to page-relative here
-                    # (same conversion rewrite_links applies to markdown links)
-                    payload = (f'<a class="cref" href="{esc(url_for(from_doc, info[2]))}" '
-                               f'data-tip="{esc(tip)}">{code}</a>')
+            elif code in cmap:
+                info = cmap[code]
+                cname = info[0]
+                if cname.startswith(code + " \u2014 "):
+                    cname = cname[len(code) + 3:]  # doc H1 already leads with the code
+                kind = info[1]
+                if " \u2014 " in kind:
+                    klabel, ktip = kind.split(" \u2014 ", 1)
+                    tip = f"{klabel} {code} \u2014 {cname}. {ktip}"
+                else:
+                    tip = f"{code} \u2014 {cname}. {kind}"
+                # codemap page paths are docs-root-relative; cref links may be
+                # emitted from ANY page depth, so convert to page-relative here
+                # (same conversion rewrite_links applies to markdown links)
+                payload = (f'<a class="cref" href="{esc(url_for(from_doc, info[2]))}" '
+                           f'data-tip="{esc(tip)}">{code}</a>')
+            elif code in TERM_TIPS and code not in seen:
+                seen.add(code)
+                payload = (f'<span class="gloss" tabindex="0" data-tip="{esc(TERM_TIPS[code])}">'
+                           f'{code}</span>')
             if payload:
                 pieces.append(t[1][last:m.start()])
                 pieces.append(payload)
@@ -673,7 +812,10 @@ def badge(status):
     if not s:
         return ""
     tone = {"proposed": "b-blue", "draft": "b-amber", "pending_deep_dive": "b-slate",
-            "primary-source-read": "b-green", "experimentally-supported-in-source": "b-green"}.get(s, "b-slate")
+            "primary-source-read": "b-green", "experimentally-supported-in-source": "b-green",
+            # change set D's four states: proposed / working plan / reviewed / archived
+            "reviewed": "b-green", "working plan": "b-amber", "working_plan": "b-amber",
+            "archived": "b-slate"}.get(s, "b-slate")
     return f'<span class="badge {tone}">{esc(s.replace("_", " "))}</span>'
 
 
@@ -727,10 +869,13 @@ class Material:
                 cfg = {}
         self.cfg = cfg
         self.name = cfg.get("name") or self.slug.replace("-", " ").title()
-        # R3: one review-status string for the whole material, derived from the
-        # operator's arbitration record and stamped on every page (the meta
-        # `status:` lines of individual documents are relabelled, not deleted).
-        self.status_line = str(cfg.get("status_line") or "active desk research")
+        # Change set D (reader-facing pass): reader-facing READINESS in the visible status
+        # slot — "Reviewed — desk-verified; not yet run in a lab." on reviewed documents,
+        # "Proposed — invented, not tested." on inventions/proposals. The review-process
+        # provenance moves into the collapsed metadata; it is no longer the visible string.
+        self.status_reviewed = str(cfg.get("status_reviewed") or "Reviewed \u2014 desk-verified; not yet run in a lab.")
+        self.status_proposed = str(cfg.get("status_proposed") or "Proposed \u2014 invented, not tested.")
+        self.review_provenance = str(cfg.get("review_provenance") or cfg.get("status_line") or "")
         self.pages = {}
 
     def has(self, rel):
@@ -777,7 +922,8 @@ class Material:
                 if re.match(r"M-\d.*\.md$", f):
                     meta, _ = parse_meta_block(read(os.path.join(mdir, f)))
                     mid = str(meta.get("id") or f[:4])
-                    cm[mid] = (str(meta.get("name") or mid)[:70], "action plan \u2014 click to open",
+                    cm[mid] = (str(meta.get("name") or mid)[:70],
+                               "action plan \u2014 a method the project turned into a step-by-step plan you could test in a lab: what is disclosed, what is an estimate, and how to check it. M-01 to M-08 are the eight priority methods.",
                                self.pages.get("methods/" + f,
                                               f"{self.folder}/methods/{f[:-3]}.html"))
             cardsf = os.path.join(mdir, "_cards.md")
@@ -786,7 +932,7 @@ class Material:
                 for m in re.finditer(r"^## (C-\d{2})\s+(\S+)\s*$", read(cardsf), re.M):
                     slug = m.group(2)
                     cm[m.group(1)] = (reg_names.get(slug, slug.replace("-", " "))[:70],
-                                      "registry summary card \u2014 click to open", cards_page)
+                                      "registry summary card \u2014 a shorter record of a method found in a patent or paper but not written up as a full plan; 22 of the 30 cards are scored in the ranking.", cards_page)
         self.streams = {}
         idir = os.path.join(self.abs, "inventions")
         batch_page = self.pages.get("inventions/scientist-inventor-batch-02-proposals.md",
@@ -798,7 +944,8 @@ class Material:
                 txt = read(os.path.join(idir, f))
                 meta, _ = parse_meta_block(txt)
                 iid = str(meta.get("id") or f[:6])
-                cm[iid] = (h1_of(txt, f[:-3])[:70], "invented route \u2014 click to open",
+                cm[iid] = (h1_of(txt, f[:-3])[:70],
+                           "invented route \u2014 a method the AI designed from parts of the other methods; a proposal, not a tested process.",
                            self.pages.get("inventions/" + f,
                                           f"{self.folder}/inventions/{f[:-3]}.html"))
                 smap = {}
@@ -811,7 +958,7 @@ class Material:
                         continue
                     m = re.match(r"^S([1-5])\s+(.+)$", cells[0])
                     if m and not re.match(r"^[\s\-|:]+$", m.group(2)):
-                        smap[int(m.group(1))] = (f"{iid} output stream \u2014 {m.group(2)[:60]}")
+                        smap[int(m.group(1))] = (f"{iid} output stream \u2014 {m.group(2)[:60]}. Stream numbers are not source numbers.")
                 if smap:
                     self.streams["inventions/" + f] = smap
         if self.has("ranking.md"):
@@ -828,7 +975,15 @@ class Material:
                     m = re.match(r"^(P[1-5])\s+(.+)$", cells[0])
                     if m and not re.match(r"^[\s\-|:]+$", m.group(2)):
                         cm[m.group(1)] = (m.group(2).split(" \u2014 ")[0][:70],
-                                          "batch-02 proposal \u2014 click to open", batch_page)
+                                          "batch-02 proposal \u2014 one of five component ideas the AI produced in the inventing round; parts, not complete routes.", batch_page)
+        # change set C: the seven method families, linking to the glossary's
+        # family table (the glossary is the family taxonomy's canonical page)
+        gloss_page = self.pages.get("GLOSSARY.md", f"{self.folder}/glossary.html")
+        gloss_fam = gloss_page + "#the-seven-method-families"
+        for fid, fname in (("F0", "staged washing"), ("F1", "mechanical / physical"),
+                           ("F2", "thermal"), ("F3", "chemical"), ("F4", "biological"),
+                           ("F5", "material incorporation"), ("F6", "product routes")):
+            cm.setdefault(fid, (fname, "method family \u2014 what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.", gloss_fam))
         self.codemap = cm
 
     def resolve(self, href, src_rel):
@@ -903,10 +1058,14 @@ def article(out_rel, mat, src_rel, title=None, kicker=None, pager=None, sub=None
     if mat:
         body_html = mat.rewrite_links(body_html, src_rel, out_rel)
         body_html = cite_superscripts(body_html, citation_map(body_md, meta.get("sources") or [], mat), mat, out_rel)
-    body_html = wrap_evidence(body_html)
+    # vocabulary pages define the four labels, so their words stay visible;
+    # everywhere else wrap_evidence's dot pass guarantees no bare label word
+    vocab_page = src_rel in ("GLOSSARY.md", "charter.md") or mat is None
+    body_html = wrap_evidence(body_html, dot_pass=not vocab_page)
     if mat:
         streams = mat.streams.get(src_rel) if src_rel.startswith("inventions/") else None
         body_html = annotate_codes(body_html, mat, out_rel, streams=streams)
+        body_html = embed_figures(body_html, mat)
     section_index(out_rel, title, sub, body_html, kind=kind)
     # R2: the file-metadata block moves BELOW the body into a collapsed
     # disclosure (move, not delete — provenance stays reachable). R3: the
@@ -917,7 +1076,13 @@ def article(out_rel, mat, src_rel, title=None, kicker=None, pager=None, sub=None
         disp = {}
         for k, v in meta.items():
             if mat is not None and k == "status":
-                disp["status"] = mat.status_line
+                # change set D: inventions/proposals read "Proposed", everything
+                # else "Reviewed"; the review-round provenance moves below it,
+                # still inside the collapsed disclosure where reviewers need it
+                disp["status"] = (mat.status_proposed
+                                  if src_rel.startswith("inventions/") else mat.status_reviewed)
+                if mat.review_provenance:
+                    disp["review provenance"] = mat.review_provenance
             elif mat is not None and k == "version":
                 disp["document version"] = v
             else:
@@ -926,6 +1091,25 @@ def article(out_rel, mat, src_rel, title=None, kicker=None, pager=None, sub=None
                      + spec_sheet(disp) + "</details>")
     return out_rel, {"title": title, "doc_sub": doc_sub, "kicker": kicker, "body": body_html,
                      "toc": toc_html(toks), "pager": pager or "", "meta_html": meta_html}
+
+
+# ---------------------------------------------------------------- figures (change set F)
+
+def embed_figures(html, mat):
+    """Replace <!--FIG:name--> placeholders with the inline SVG from the
+    material's figures/ folder. Runs AFTER the text transforms (wrap_evidence,
+    annotate_codes, cite_superscripts) so the diagram text is never re-glossed
+    and the SVG's own labels stay exactly as drawn."""
+    if mat is None or "<!--FIG:" not in html:
+        return html
+
+    def repl(m):
+        p = os.path.join(mat.abs, "figures", m.group(1) + ".svg")
+        if not os.path.exists(p):
+            return ""
+        return f'<figure class="figwrap"><div class="figscroll">{read(p)}</div></figure>'
+
+    return re.sub(r"<!--FIG:([a-z0-9\-]+)-->", repl, html)
 
 
 # ---------------------------------------------------------------- safety banner (R11)
@@ -970,7 +1154,11 @@ def build_material(mat):
     # ---- page map (register before rendering so links resolve)
     for f in sorted(os.listdir(A)):
         if os.path.isfile(os.path.join(A, f)) and f.endswith(".md") and f not in ("STATE.md", "LOG.md", "README.md", "MIGRATION-NOTE.md"):
-            mat.pages[f] = f"{base}/{f[:-3]}.html"
+            # output names come from the render list below; GLOSSARY renders as
+            # glossary.html (lowercase) — keep the page map in step so codemap
+            # family links and [glossary](GLOSSARY.md) links resolve
+            out_name = "glossary.html" if f == "GLOSSARY.md" else f[:-3] + ".html"
+            mat.pages[f] = f"{base}/{out_name}"
     for d, outd in (("methods", "methods"), ("inventions", "inventions"), ("reports/final", "reports"), ("sources", "sources"), ("registry", "registry")):
         dp = os.path.join(A, d.replace("/", os.sep))
         if not os.path.isdir(dp):
@@ -1081,15 +1269,20 @@ def build_material(mat):
         journey.append(("6", "Sources shelf", "Every document behind the claims: metadata pages, archive originals, AI-readable conversions.", "sources/index.html", "reference"))
     journey.append(("7", "Charter, state & log", "The rules the research obeys, and the full session record for reviewers.", "charter.html", "reference"))
 
-    jcards = "".join(f'<a class="jcard" href="{u}"><span class="jn">{n}</span><b>{esc(t)}</b><p>{esc(d)}</p><span class="jl">{l}</span></a>'
-                     for n, t, d, u, l in journey)
+    if mat.has("metals-gate.md"):
+        journey.insert(1, ("2", "The metals gate — the one wall every route hits",
+                           "What has and has not been measured, what would lift the stop-condition, and why the top three routes all stop at the same place.", "metals-gate.html", "short read"))
+    # change set A: the seven "Start here" cards fold into a collapsed "Browse
+    # every section" under the two routes — one entry system, not two
+    jcards = "".join(f'<a class="jcard" href="{u}"><span class="jn">{i}</span><b>{esc(t)}</b><p>{esc(d)}</p><span class="jl">{l}</span></a>'
+                     for i, (n, t, d, u, l) in enumerate(journey, 1))
 
-    stat = ('<div class="stats">' +
+    stat = ('<section class="shelfrow"><h2>What is on the shelf</h2><div class="stats">' +
             f'<div class="stat"><b>{counts["sources"]}</b><span>sources</span></div>'
             f'<div class="stat"><b>{counts["registry"]}</b><span>registry entries</span></div>'
             f'<div class="stat"><b>{counts["methods"]}</b><span>action plans</span></div>'
             f'<div class="stat"><b>{counts["inventions"]}</b><span>{"invention" if counts["inventions"] == 1 else "inventions"}</span></div>'
-            f'<div class="stat"><b>{counts["cards"]}</b><span>summary cards</span></div></div>')
+            f'<div class="stat"><b>{counts["cards"]}</b><span>summary cards</span></div></div></section>')
 
     snap = ""
     if tableA:
@@ -1139,19 +1332,20 @@ def build_material(mat):
     r1, r2 = [], []
     if mat.has("problem.md"):
         r1.append(("problem.html", "The problem in five paragraphs", "what a butt is made of and why the scale matters"))
+    if mat.has("metals-gate.md"):
+        r1.append(("metals-gate.html", "Why every route stops at the same wall", "the metals gate, in plain language"))
     if mat.has("reports/final/batch-01-synthesis.md"):
         r1.append(("reports/batch-01-synthesis.html", "What the desk study established", "the plain-language lead at the top of the final report"))
-    if ranking_md:
-        r1.append(("ranking.html#how-to-read-this-ranking", "Why the top routes all hit the same wall", "the section called “How to read this ranking”"))
     if mat.has("GLOSSARY.md"):
         r1.append(("glossary.html#the-seven-method-families", "The seven method families", "one plain line each"))
     if ranking_md:
         r1.append(("ranking.html", "The full verdict", "all 36 items, scored and justified"))
     if ranking_md:
         r2.append(("ranking.html#test-first-for-the-team", "The test-first list", "ordered by information value"))
+    if mat.has("metals-gate.md"):
+        r2.append(("metals-gate.html", "The measurement that unlocks everything", "what to assay first, and why every route waits on it"))
     for slug, label in (("M-08-rmit-brick", "M-08 — fired-clay bricks: the only published metals-gate pass"),
-                        ("M-03-unb-alkaline-pulping", "M-03 — alkaline pulping: next route by total score"),
-                        ("M-02-defenzo-solvent", "M-02 — solvent recovery: next by total score")):
+                        ("M-03-unb-alkaline-pulping", "M-03 — alkaline pulping: next route by total score")):
         if mat.pages.get(f"methods/{slug}.md"):
             r2.append((f"methods/{slug}.html", label, ""))
     if mat.has("charter.md"):
@@ -1165,13 +1359,23 @@ def build_material(mat):
                           "You'll finish with an ordered measurement list, three executable plans with labeled gap-fills, and the stop-conditions the work must respect.")
                   + "</div></section>")
 
+    # change set F: the four-parts diagram sits between the routes and the
+    # collapsed section browser (dashboard placement per the reviewer's spec)
+    fig1 = ""
+    _f1 = os.path.join(A, "figures", "one-butt-four-parts.svg")
+    if os.path.exists(_f1):
+        fig1 = f'<figure class="figwrap"><div class="figscroll">{read(_f1)}</div></figure>'
+
     # R2: reader-relevant status strip first; the project-process record
     # (version/phase/updated tiles, inflight text, phase strip, migration
     # note) moves into a collapsed disclosure BELOW the summary content.
     dash_body = f"""{banner}
-<div class="readstatus"><span><b>Last reviewed</b> {esc(last_reviewed)}</span><span><b>Review status</b> {esc(mat.status_line)}</span></div>
+<div class="readstatus"><span><b>Last reviewed</b> {esc(last_reviewed)}</span><span><b>Status</b> {esc(mat.status_reviewed)}</span></div>
 {routes}
-<div class="panel"><h2>Start here</h2><div class="jgrid">{jcards}</div></div>
+{fig1}
+<details class="browse"><summary><b>Browse every section</b> — the ranking, the eight action plans, the invented route, the reports, the source shelf and the project record</summary>
+<div class="jgrid">{jcards}</div>
+</details>
 {stat}
 {snap}
 {tprev}
@@ -1181,11 +1385,13 @@ def build_material(mat):
   <div class="idrow"><span>Phase</span><b>{esc(str(hdr.get('phase', '')))}</b></div>
   <div class="idrow"><span>Updated</span><b>{esc(str(hdr.get('updated', '')))}</b></div>
   <div class="idrow"><span>Status</span><b>{esc(str(mat.cfg.get('status', 'active')))}</b></div>
+  <div class="idrow"><span>Review provenance</span><b>{esc(mat.review_provenance)}</b></div>
 </div>
 {prio_html}
 <section class="panel"><h2>Where the project stands</h2><p>{esc(inflight)}</p>{pstrip}</section>
 {mig}
 </details>"""
+    dash_body = wrap_evidence(dash_body)
     section_index(f"{base}/index.html", f"{mat.name} — material dashboard", "", dash_body)
     pages.append((f"{base}/index.html", {"title": f"{mat.name} — material dashboard", "kicker": "Material", "body": dash_body}))
 
@@ -1369,6 +1575,7 @@ def build_material(mat):
     for rel, out, t, k in [("charter.md", "charter.html", "Research charter", "Rules"),
                            ("GLOSSARY.md", "glossary.html", "Glossary", "Vocabulary"),
                            ("problem.md", "problem.html", "The problem in five paragraphs", "The subject"),
+                           ("metals-gate.md", "metals-gate.html", "The metals gate", "The gate"),
                            ("health.md", "health.html", "Health and exposure — what is known, what is not", "Health & exposure"),
                            ("MIGRATION-NOTE.md", "migration-note.html", "Migration note", "History")]:
         if mat.has(rel):
@@ -1454,8 +1661,9 @@ $toc
 # R9: the sidebar splits into a reader path (first) and project internals —
 # on mobile this collapses behind a "Sections" control (site.js + CSS).
 READER_SECTIONS = [("index.html", "Overview"), ("problem.html", "The problem"),
-                   ("ranking.html", "Ranking"), ("methods/index.html", "Action plans"),
-                   ("glossary.html", "Glossary"), ("reports/index.html", "Final reports")]
+                   ("metals-gate.html", "The metals gate"), ("ranking.html", "Ranking"),
+                   ("methods/index.html", "Action plans"), ("glossary.html", "Glossary"),
+                   ("reports/index.html", "Final reports")]
 INTERNALS_SECTIONS = [("methods/cards.html", "Summary cards"), ("registry.html", "Registry"),
                       ("inventions/index.html", "Inventions"), ("sources/index.html", "Sources"),
                       ("research/index.html", "Research shelf"), ("charter.html", "Charter"),

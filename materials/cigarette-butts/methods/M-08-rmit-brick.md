@@ -5,7 +5,7 @@ id: M-08
 name: "RMIT fired-clay bricks with cigarette butts (Kurmus thesis + Mohajerani/Kadir studies)"
 family: thermal
 priority: true
-status: draft
+status: reviewed
 version: v0.1
 sources: [kurmus-thesis-fired-clay-bricks, torkashvand-2019-review, shah-2023-review, registry/rmit-brick-making]
 ```

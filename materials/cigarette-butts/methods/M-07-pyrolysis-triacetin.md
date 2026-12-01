@@ -5,7 +5,7 @@ id: M-07
 name: "Pyrolysis energy/product recovery from cigarette butts (Yousef 2023 JAAP + carbon-material literature)"
 family: thermal
 priority: true
-status: draft
+status: reviewed
 version: v0.3
 sources: [yousef-2023-jaap, chemosphere-2026-145131, torkashvand-2019-review, shah-2023-review, registry/pyrolysis-energy-recovery]
 ```

@@ -16,6 +16,8 @@ composition is the starting condition for every "recycling" idea on this site: t
 part is a plastic that was engineered not to fall apart, and the contaminating part is everything
 the smoke left behind.
 
+<!--FIG:one-butt-four-parts-->
+
 ## 2. The scale
 
 More than 6 trillion cigarettes are produced annually. `source_supported` An estimated 5.7

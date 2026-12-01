@@ -5,14 +5,57 @@ id: M-01
 name: "Mego! water-wash cellulose acetate recovery (FR3066128B1)"
 family: wet-chemical
 priority: true
-status: draft
+status: reviewed
 version: v0.1
 sources: [fr3066128a1-granted]
 ```
 (Keep the block above as the file's metadata; the site builder reads it.)
 
+This is the best-documented method anyone has published for cigarette-butt recycling: a granted
+French patent that describes the whole process step by step, and no numbers anywhere for how well
+it actually works. We turned it into a plan a lab could follow, and marked every step the patent
+left out as an estimate rather than a fact. It does not tell you whether the recovered plastic is
+safe to use — the metals in it have never been measured, and that is the reason it sits on hold.
+
 ## 0. Summary card
-Mego! (FR company) converts collected cigarette butts into clean fibrous cellulose acetate (CA) fine particles, and optionally thermo-compresses them into CA plates for handling pallets and urban furniture. Mechanism: continuous grinding and multi-level sieving separate the filter from organic material; density separation in a water wash tank floats CA off from paper; three decontamination tanks in series wash out water-soluble toxins; a clarifloculation recycler treats up to 1000 L of wash water per 2-hour cycle; drying at 100-120 degC; second milling to <1500 um particles. Priority because it is the only butt-recycling patent on our registry whose granted specification discloses a near-complete numeric protocol, because it uses water (cheap, low-hazard) rather than solvents, and because its plate-making variant gives a product the team could plausibly form at pilot scale. Legal: granted FR patent, active, expires 2037-05-15 — commercial operation in France is blocked until expiry; lab verification and non-commercial research are outside the patent's prohibition scope only to the extent French law allows; verify before any use. [S1]
+
+**What it does.** Mego! (a French company) washes collected cigarette butts to recover the plastic
+filter — cellulose acetate — as a fine powder, and can then press that powder into plates for
+pallets and street furniture.
+
+**How it works, step by step.**
+- **Mill and sieve.** Butts are ground at about 1 kg per minute and passed through a three-level
+  vibrating sieve. The filter fraction is kept; the paper, tobacco and ash go another way.
+- **Float and sink.** In a water tank the plastic filter floats and the paper sinks — one physical
+  difference, no solvent needed. The filter needs at least 20 minutes in the water (30 preferred).
+- **Three wash tanks.** The filter moves through three tanks in series to wash out the
+  water-soluble toxins, especially nicotine. The patent admits its own limit: some residues, "such
+  as tar", need a different solvent that water cannot supply. [S1 p.7-8, p.10]
+- **Water recycling.** A clarifloculation unit (coagulating fine particles so they settle) treats
+  up to 1,000 litres of wash water per two-hour cycle, using about 1 kW. [S1 p.7]
+- **Dry, then mill again.** Drying at 100–120 °C, then milling to below 1,500 µm — around 1,000 µm
+  preferred. [S1 p.7-8]
+- **Optional: plates.** The powder can be pressed into plates at 350 °C with a 314-tonne press, for
+  pallets, benches and ashtrays. [S1 p.8-9]
+
+**How well it is proven.** The patent is the most complete numeric protocol in this field — and it
+contains no yield, no purity and no removal-efficiency figures at all. Its only statement about
+performance is that harmful pollutants "decrease drastically" [S1 p.3, p.7]. A bench team would
+have to measure that for itself. Priority because it is the only butt-recycling patent on our
+registry whose granted specification discloses a near-complete numeric protocol, and because it
+uses water (cheap, low-hazard) rather than solvents.
+
+**What could go wrong.** Spent washes carry nicotine and are hazardous wastewater. Dry milled
+powder is an explosible dust. Ethanol, if used to polish, is flammable. Nothing here is a home
+experiment — see the safety section below.
+
+**What a team would do next.** Measure the things the patent does not: how much plastic comes out,
+how clean it is, how much nicotine survives the three tanks, and — the one that blocks everything
+else — whether cadmium, lead, arsenic and mercury are in it (row 11).
+
+**Legal.** Granted French patent FR3066128B1, active, expiring 2037-05-15. Commercial operation
+in France is blocked until then. Lab verification and non-commercial research sit outside the
+patent's prohibition only to the extent French law allows — verify before any use. [S1]
 
 ## 1. What the sources disclose — step by step
 All page references are to the granted B1 specification text on the shelf (sources/fr3066128a1-granted/text.md). Steps 20 and 21 appear in the figure-2 embodiment.
@@ -35,7 +78,7 @@ No yield, purity percentage, or contaminant-removal efficiency is disclosed anyw
 - Vibrating sieve with motor, three-level gradient [S1 p.6]
 - Wash tank (water), with paper-removal means at the bottom [S1 p.6]
 - Three decontamination tanks in series + transfer pump [S1 p.10]
-- Clarifloculation water recycler, <=1000 L/cycle, ~2 h/cycle, ~1 kW; recycled-water storage tank [S1 p.7]
+- Clarifloculation water recycler (settles the fine particles out of the wash water), <=1000 L/cycle, ~2 h/cycle, ~1 kW; recycled-water storage tank [S1 p.7]
 - Pre-cooking oven >=100-120 degC with air exhaust [S1 p.7-8]
 - Second mill to <1500 um [S1 p.8]
 - Optional: hydraulic thermo-compression press, 314 t, 80 x 60 cm platens, 350 degC heating station + cooling station [S1 p.8-9]
@@ -56,7 +99,7 @@ Scale note: the spec describes an industrial pilot line (kg/min). A student-lab 
 | 8 | Drying endpoint (residual moisture) | `ai_proposal`: <=5% w/w residual moisture | Disclosed endpoint is qualitative (no more steam at exhaust) [S1 p.8]; 5% is a conventional storage-safe moisture for polymer fluff. | Gravimetric moisture test (105 degC to constant mass) per batch; acceptance <=5%, else extend drying. |
 | 9 | Particle size distribution after second milling | `ai_proposal`: D90 <=1000 um with <10% mass below 100 um (fines) | Spec targets <1500 um, pref. ~1000 um [S1 p.8]; the fines bound is added for dust-explosion and handling safety, not from the source. | Sieve analysis (or laser diffraction) per batch; acceptance as stated; excess fines -> adjust mill screen. |
 | 10 | Thermo-compression dwell | `ai_proposal`: 5-10 min at 350 degC for 3-5 mm plates | Press force, platen size and heating temperature are disclosed [S1 p.9]; dwell is not. Range from ordinary hydraulic hot-pressing practice for acetate/polymer fluff. | Press plates at 3, 7, 10 min; inspect cross-sections for voids/ unmelted particles; acceptance: void-free at the shortest dwell. |
-| 11 | Metals in product (Cd, Pb, As, Hg) | `parameter_not_located` — the patent never measures metals; **stop-condition: route on hold for product-facing work until the team characterises feedstock metals** | Metals class is documented in butts [S2]; a water wash does not remove bound metals. | ICP-MS on dried product + spent washes + recycler sludge. Until passed, no food-contact, no construction-material claims, no product distribution. |
+| 11 | Metals in product (Cd, Pb, As, Hg) | `parameter_not_located` — the patent never measures metals; **stop-condition: route on hold for product-facing work until the team characterises feedstock metals** | Metals class is documented in butts [S2]; a water wash does not remove bound metals. | ICP-MS (the trace-metal test) on dried product + spent washes + recycler sludge. Until passed, no food-contact, no construction-material claims, no product distribution. |
 
 ## 4. Safety notes
 - **Grinding / sieving (steps 3-4):** dust carries nicotine and combustion residues; enclose the mill, local exhaust, nitrile gloves + FFP3 mask. [S1 steps; toxin classes S2]
@@ -75,10 +118,14 @@ Ordered by information value:
 3. **Water-recycle drift test** (5 recycler cycles, COD + nicotine in tank 36). Acceptance: plateau below the 50 mg/L cap. Confirms/kills row 7 — and with it the patent's closed-loop economy.
 4. **Paper-separation efficiency** (1 kg batch, weigh sunken fraction, image-analysis of floated CA). Acceptance: <10% residual paper after one pass. Confirms/kills row 3.
 5. **PAH screen** before/after the proposed ethanol stage. Acceptance: >=50% reduction. Confirms/kills row 6.
-6. **Product QC:** moisture (row 8) + particle size distribution (row 9) + ICP-MS metals (row 11, gate).
+6. **Product QC:** moisture (row 8) + particle size distribution (row 9) + ICP-MS metals assay (trace metals) (row 11, gate).
 7. Only after 1-6: **lab-press plates** at 350 degC, 3/7/10 min dwell (row 10).
 
 ## 6. Sources
 - [S1] FR3066128B1 — "Procede de valorisation des megots de cigarette", Mego! SARL; inventors Lucas B., Lucas A., Andre G., Monteiro T.; filed 2017-05-15 (FR1754267), granted 2019-07-19, Bulletin 19/29. Full French spec on shelf: `sources/fr3066128a1-granted/` (text.md + document.pdf); also https://patents.google.com/patent/FR3066128B1/en and https://patents.google.com/patent/FR3066128A1/en. Page refs above follow the B1 text.md pagination. Legal status: active per Google Patents legal events (annuities paid through 2026-04-16), expected expiry 2037-05-15 — verify on INPI before commercial decisions. Prior art cited in the search report: US5504119A, EP2520184A1.
 - [S2] Moroz et al., toxicity review of cigarette-butt contaminants (metals and organic classes) — shelf: `sources/moroz-toxicity-review/`. Used only for contaminant classes, not for numbers.
 - [S3] De Fenzo, Giordano, Sansone (2020), Materials 13(21):4710, doi 10.3390/ma13214710, PMC7659942 — used for the 50 degC hot-water wash and ethanol stages (row 1, row 6 reasoning) and the CA-residue TGA figure (row 4). Full plan: methods/M-02-defenzo-solvent.md.
+
+**Next:** the [ranking](../ranking.html) shows where this plan sits against the other eight, and
+[INV-01](../inventions/INV-01-split-loop-refinery.html) shows what happens when this method's
+washing steps are joined to the others.

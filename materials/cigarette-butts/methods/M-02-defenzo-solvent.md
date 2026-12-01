@@ -5,7 +5,7 @@ id: M-02
 name: "De Fenzo polarity-graded water/ethanol CA purification + acetone film casting"
 family: solvent
 priority: true
-status: draft
+status: reviewed
 version: v0.1
 sources: [defenzo-2020-materials]
 ```

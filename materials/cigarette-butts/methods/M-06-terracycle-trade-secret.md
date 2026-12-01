@@ -5,7 +5,7 @@ id: M-06
 name: "TerraCycle cigarette waste route (trade-secret process)"
 family: mechanical-compounding
 priority: true
-status: draft
+status: reviewed
 version: v0.5
 sources: [registry/terracycle-trade-secret, m06-web-research-2026-11-25, terracycle-bloomberg-2017-profile, terracycle-bloomberg-2022-investigation, pharmj-2021-blister-scaled-back, pharmj-2021-scott-letter, csp-2012-santa-fe-launch, njcom-2012-trenton-butts, plasticsnews-2012-butts, surfrider-2017-litter-faq, terracycle-brigade-2015, terracycle-cigwaste-free-program, terracycle-recycling-process, terracycle-community-faq, globalnews-2013-vancouver, citylab-2016-simpson, kab-2024-clpp-grants, reynolds-2018-sfntc-milestone, sec-1a-2017-terracycle, terracycle-case-studies-2023, terracycle-brigade-faq-captures, terracycle-unsmoke-canada-2026, terracycle-cigwaste-factsheet, trentonian-2012-zakes-gamma, royalpurple-2016-conditional-gamma, dynamig-2017-stratford, montalbo-lca-disposal-routes, belmont-2026-city-news]
 ```

@@ -5,7 +5,7 @@ id: M-05
 name: "TchaoMegot supercritical CO2 fiber cleaning (FR3102180A1 family)"
 family: supercritical-fluid
 priority: true
-status: draft
+status: reviewed
 version: v0.1
 sources: [fr3102180a1, tchaomegot-fr3102075b1, tchaomegot-fr3102076b3, tchaomegot-fr3125946b1]
 ```
