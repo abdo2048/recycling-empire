@@ -98,7 +98,8 @@ main.wide-main { max-width: 1560px; }
 .toc a.lvl3 { padding-left: 1.3rem; font-size: .8rem; }
 
 /* ---------- article ---------- */
-.content { min-width: 0; padding-top: 1rem; }
+.content { min-width: 0; padding-top: 1rem; overflow-wrap: break-word; }
+.content pre, .content code, .content td, .content th { overflow-wrap: anywhere; }
 .content p { text-wrap: pretty; }
 h1, h2, h3 { text-wrap: balance; }
 .kicker { font: 600 .78rem var(--sans); text-transform: uppercase; letter-spacing: .1em; color: var(--accent-ink); margin: 0 0 .3rem; }
@@ -385,6 +386,16 @@ details.browse .jgrid { padding: .2rem 0 .4rem; }
 .shelfrow h2 { font: 600 .8rem var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); margin: 1.2rem 0 .4rem; }
 .shelfrow .stats { margin: 0 0 1.2rem; }
 
+.label-key { font-size: .86rem; line-height: 1.55; color: var(--ink-soft);
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  padding: .6rem .85rem; margin: 0 0 1.3rem; }
+.label-key b { color: var(--ink); }
+.lk { font-weight: 600; border-radius: 4px; padding: 0 .32em; }
+.lk-source_supported { color: var(--chip-green-tx); background: var(--chip-green-bg); }
+.lk-ai_inference { color: var(--chip-blue-tx); background: var(--chip-blue-bg); }
+.lk-ai_proposal { color: var(--chip-amber-tx); background: var(--chip-amber-bg); }
+.lk-parameter_not_located { color: var(--chip-slate-tx); background: var(--chip-slate-bg); }
+
 /* C: tooltip-only gloss for hard terms (no link; same dotted underline as .cref) */
 .gloss { border-bottom: 1.5px dotted currentColor; cursor: help; }
 
@@ -394,7 +405,9 @@ details.browse .jgrid { padding: .2rem 0 .4rem; }
   display: inline-block; width: .68em; height: .68em; border-radius: 50%;
   background: currentColor; vertical-align: baseline; margin: 0 .14rem;
   cursor: help;
+  box-shadow: 0 0 0 2px var(--paper);   /* ring: reads as a marker */
 }
+.tag.tag-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media print {
   .tag.tag-dot { display: inline !important; width: auto; height: auto; border-radius: 0; background: none; margin: 0; }
   .tag.tag-dot::before { content: attr(aria-label); font-size: .8em; font-weight: 600; }
@@ -406,7 +419,14 @@ figure.figwrap {
   border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
 }
 figure.figwrap .figscroll { overflow-x: auto; }
+figure.figwrap .figscroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 figure.figwrap .figscroll svg { display: block; width: 100%; min-width: 900px; height: auto; }
+@media print {
+  /* a 900px-minimum SVG would print clipped: scale it to the paper */
+  figure.figwrap { break-inside: avoid; border: 0; box-shadow: none; }
+  figure.figwrap .figscroll { overflow: visible; }
+  figure.figwrap .figscroll svg { min-width: 0; width: 100%; }
+}
 /* long citation URLs must never push a phone viewport sideways */
 .content a { overflow-wrap: anywhere; }
 
@@ -424,3 +444,12 @@ figure.figwrap .figscroll svg { display: block; width: 100%; min-width: 900px; h
   .pgmid { order: 3; width: 100%; margin-top: .45rem; }
   .path li { padding-left: 2rem; }
 }
+
+/* ---- review 2026-12-02: the header has to fit a 390px phone ---- */
+@media (max-width: 560px) {
+  .topnav { gap: .7rem; }
+  .topnav > a[href$="playbook.html"],
+  .topnav > a[href$="site-design.html"] { display: none; }
+  #searchbtn { padding: .3rem .55rem; }
+}
+.footnav { font-size: .85rem; }

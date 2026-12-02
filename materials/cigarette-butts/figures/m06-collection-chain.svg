@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1390" role="img" aria-label="Diagram: the TerraCycle route - collection at scale, gamma sterilize, split, contracted compounding, industrial-only products gated, plus the credibility record" font-family="Inter, sans-serif">
-  <title>M-06: the largest real attempt — and its credibility record</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1390" role="img" aria-describedby="m06-collection-chain-desc" aria-label="Diagram: the TerraCycle route - collection at scale, gamma sterilize, split, contracted compounding, industrial-only products gated, plus the credibility record" font-family="Inter, sans-serif">
+  <title>M-06: the largest real attempt — and its credibility record</title><desc id="m06-collection-chain-desc">The TerraCycle route shows what happens today: butts are collected through brigades and Zero Waste Boxes, shipped to a warehouse, shredded, composted and pelletised, with collection itself the binding constraint.</desc>
   <defs>
     <marker id="arrM6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#5C6B62"/>
@@ -102,7 +102,7 @@
   <!-- sources line -->
   <line x1="40" y1="1190" x2="1460" y2="1190" stroke="#E5E2D9" stroke-width="1"/>
   <text x="40" y="1224" font-size="19" fill="#1F2A24"><tspan font-weight="700">Where these numbers come from.</tspan> Process chain, gamma disclosure, pallet figure: the collection partner's</text>
-  <text x="40" y="1250" font-size="19" fill="#1F2A24">2017 FAQ and the VP R&D interview ([S8][S10] on the page); collection quantities: brigade page capture of</text>
+  <text x="40" y="1250" font-size="19" fill="#1F2A24">2017 FAQ and the VP R&amp;D interview ([S8][S10] on the page); collection quantities: brigade page capture of</text>
   <text x="40" y="1276" font-size="19" fill="#1F2A24">2015-04-23 ([S11]). Credibility record: Bloomberg 2022 ([S4]). Tonnage pair and capture rate: the KAB release</text>
   <text x="40" y="1302" font-size="19" fill="#1F2A24">with round-1 arbitration F3/F4. PE deck: 2013 ([S27]). The program continues in 2026, all brands ([S12]).</text>
   <text x="40" y="1328" font-size="19" fill="#1F2A24">Nothing here is replicable without the withheld parameters — the open work is a weighed per-shipment ledger</text>

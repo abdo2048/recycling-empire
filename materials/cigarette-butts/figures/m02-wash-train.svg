@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1280" role="img" aria-label="Diagram: the M-02 wash train - solvents ordered from water-like to oil-like, product quality measured, film gated" font-family="Inter, sans-serif">
-  <title>M-02: the wash train, from collected butts to a measured plastic film</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1280" role="img" aria-describedby="m02-wash-train-desc" aria-label="Diagram: the M-02 wash train - solvents ordered from water-like to oil-like, product quality measured, film gated" font-family="Inter, sans-serif">
+  <title>M-02: the wash train, from collected butts to a measured plastic film</title><desc id="m02-wash-train-desc">The De Fenzo route washes butts in stages — hot water, three cold rinses, two ethanol washes — dries them, then dissolves the recovered cellulose acetate in acetone and casts a film.</desc>
   <defs>
     <marker id="arrM2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#5C6B62"/>

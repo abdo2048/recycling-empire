@@ -1189,7 +1189,9 @@ def embed_figures(html, mat):
         p = os.path.join(mat.abs, "figures", m.group(1) + ".svg")
         if not os.path.exists(p):
             return ""
-        return f'<figure class="figwrap"><div class="figscroll">{read(p)}</div></figure>'
+        return ('<figure class="figwrap"><div class="figscroll" tabindex="0" role="region" '
+                'aria-label="Process diagram — scroll sideways to read it all">'
+                + read(p) + "</div></figure>")
 
     return re.sub(r"<!--FIG:([a-z0-9\-]+)-->", repl, html)
 
@@ -1428,7 +1430,9 @@ def build_material(mat):
     fig1 = ""
     _f1 = os.path.join(A, "figures", "one-butt-four-parts.svg")
     if os.path.exists(_f1):
-        fig1 = f'<figure class="figwrap"><div class="figscroll">{read(_f1)}</div></figure>'
+        fig1 = ('<figure class="figwrap"><div class="figscroll" tabindex="0" role="region" '
+                    'aria-label="Process diagram — scroll sideways to read it all">'
+                    + read(_f1) + "</div></figure>")
 
     # R2: reader-relevant status strip first; the project-process record
     # (version/phase/updated tiles, inflight text, phase strip, migration
@@ -1680,7 +1684,16 @@ BASE_T = Template("""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$titletag</title>
+<meta name="description" content="$metadesc">
+<meta property="og:type" content="website">
+<meta property="og:title" content="$titletag">
+<meta property="og:description" content="$metadesc">
+<meta property="og:url" content="$pageurl">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="$titletag">
+<meta name="twitter:description" content="$metadesc">
 <meta name="doc-root" content="$root">
+<link rel="icon" href="${root}assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1717,6 +1730,7 @@ $toc
     <span class="tag tag-parameter_not_located" tabindex="0" data-tip="parameter not located — no number exists at the required basis; what to measure is stated instead">parameter not located</span>
   </div>
   <p>Desk research only — no physical trials, no clean/safe/validated claims. Stop-conditions bind all product-facing work. Built by the <a href="${root}playbook.html">Recycling Empire playbook</a>; markdown is the source of truth.</p>
+  <p class="footnav"><a href="${root}index.html#materials">Materials</a> · <a href="${root}playbook.html">Playbook</a> · <a href="${root}site-design.html">Site design</a></p>
   <p><a href="https://github.com/abdo2048/recycling-empire" rel="noopener">GitHub</a> · <a href="https://github.com/abdo2048/butt-lab" rel="noopener">butt-lab archive</a> · <a href="${root}site-design.html">Design</a></p>
 </footer>
 <div class="soverlay" id="soverlay" hidden>
@@ -1768,6 +1782,32 @@ INTERNALS_SECTIONS = [("methods/cards.html", "Summary cards"), ("registry.html",
                       ("migration-note.html", "Migration note")]
 
 
+LABEL_DEFS = {
+    "source_supported": "source supported — stated by a cited primary source (URL/section, units, mass basis)",
+    "ai_inference": "ai inference — reasoned from sources; the chain is shown and the claim is falsifiable",
+    "ai_proposal": "ai proposal — invented or estimated by the AI; testable assumption; needs reasoning + falsifier",
+    "parameter_not_located": "parameter not located — no number exists at the required basis; what to measure is stated instead",
+}
+
+
+def label_defs(body):
+    """Give every evidence highlight a screen-reader definition. The bare word
+    on screen is hidden by CSS; without aria-describedby a screen reader gets
+    the label name but never its meaning."""
+    used = [k for k in LABEL_DEFS if ("hl-" + k) in body or ("tag-" + k) in body]
+    if not used:
+        return body
+    for k in used:
+        def fix(m, _k=k):
+            if "aria-describedby" in m.group(2):
+                return m.group(0)
+            return "<" + m.group(1) + m.group(2) + ' aria-describedby="evdef-' + _k + '">'
+        pat = re.compile(r'<(span|sup|a)\b([^>]*\bclass="[^"]*\b(?:hl|tag)-' + k + r'\b[^"]*"[^>]*)>', re.S)
+        body = pat.sub(fix, body)
+    defs = "".join('<span id="evdef-' + k + '">' + esc(LABEL_DEFS[k]) + "</span>" for k in used)
+    return body + '<div class="sr">' + defs + "</div>"
+
+
 def write_page(docpath, data, mat):
     full = os.path.join(DOCS, docpath.replace("/", os.sep))
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -1816,12 +1856,13 @@ def write_page(docpath, data, mat):
     # single centered column — never let the toc rail eat the content width.
     # R8: a page carrying a wide score table drops the toc rail entirely and
     # widens the grid, so the table's NOTE column is never clipped by the rail.
+    # R8 (review 2026-12-02): a wide score table no longer changes the page
+    # layout. The old behaviour dropped the toc rail and widened the grid, which
+    # made ranking.html the only page wider than every other one and cost the
+    # longest page its "On this page" rail. The wide table now scrolls inside
+    # its own .tblwrap (overflow:auto), so every page keeps one width and its rail.
     has_side = bool(sidebar)
     has_toc = bool(data.get("toc"))
-    wide_page = '<table class="tbl wide"' in data.get("body", "")
-    if wide_page and has_toc:
-        data["toc"] = ""
-        has_toc = False
     if has_side and has_toc:
         maincls = ""
     elif has_side:
@@ -1830,14 +1871,40 @@ def write_page(docpath, data, mat):
         maincls = "side-rail"
     else:
         maincls = "single"
-    if wide_page and maincls in ("no-toc", "single"):
-        maincls += " wide-main"
     titletag = esc(data["title"])
     if titletag == "Recycling Empire":
         titletag = "Recycling Empire"  # brand alone, never "Recycling Empire — Recycling Empire"
+    elif mat is not None and getattr(mat, "name", None):
+        # every page names its material: fixes browser history, bookmarks and
+        # search results in one change
+        titletag = titletag + " — " + esc(mat.name) + " — Recycling Empire"
+    else:
+        titletag = titletag + " — Recycling Empire"
+    _desc_body = re.sub(r'<span class="tag[^"]*tag-embedded[^"]*"[^>]*>.*?</span>', " ",
+                       data.get("body", ""), flags=re.S)
+    plain = " ".join(strip_tags(_desc_body).split())
+    metadesc = esc(plain[:155].rsplit(" ", 1)[0].rstrip(" ,;:.—-") + ("…" if len(plain) > 155 else ""))
+    site_url = "https://abdo2048.github.io/recycling-empire/"
+    for _m in MATS:
+        _u = str(_m.cfg.get("site_url") or "")
+        if _u:
+            site_url = _u if _u.endswith("/") else _u + "/"
+    pageurl = esc(site_url + docpath)
+    # reader key: what the colours on this page mean (review 2026-12-02)
+    if 'class="hl ' in data.get("body", ""):
+        key = (chr(60) + "p class=" + chr(34) + "label-key" + chr(34) + ">" + chr(60) + "b>Reading the highlights:" + chr(60) + "/b> "
+               + chr(60) + "span class=" + chr(34) + "lk lk-source_supported" + chr(34) + ">" + chr(60) + "span>green" + chr(60) + "/span> a published source states this · "
+               + chr(60) + "span class=" + chr(34) + "lk lk-ai_inference" + chr(34) + ">" + chr(60) + "span>blue" + chr(60) + "/span> the project own reasoning · "
+               + chr(60) + "span class=" + chr(34) + "lk lk-ai_proposal" + chr(34) + ">" + chr(60) + "span>amber" + chr(60) + "/span> an estimate still to be tested · "
+               + chr(60) + "span class=" + chr(34) + "lk lk-parameter_not_located" + chr(34) + ">" + chr(60) + "span>grey" + chr(60) + "/span> nobody has published it. "
+               + "A blue dot at the end of a paragraph marks that paragraph as the project own reasoning; "
+               + "hover any highlight or code for the full definition." + chr(60) + "/p>")
+        data["body"] = key + data["body"]
     docsub = ('<p class="doc-sub">' + esc(data["doc_sub"]) + "</p>") if data.get("doc_sub") else ""
+    data["body"] = label_defs(data.get("body", ""))
     body = BASE_T.substitute(
-        title=esc(data["title"]), titletag=titletag, docsub=docsub, root=root, crumbs=cb,
+        title=esc(data["title"]), titletag=titletag, metadesc=metadesc, pageurl=pageurl,
+        docsub=docsub, root=root, crumbs=cb,
         sidebar=sidebar, maincls=maincls, h1block=h1block,
         meta_html=data.get("meta_html", ""), body=data["body"], toc=data.get("toc", ""), pager=data.get("pager", ""))
     with open(full, "w", encoding="utf-8") as f:
@@ -1865,6 +1932,14 @@ def build_home():
         if sb and not subject_block:
             subject_block = (f'<section class="subject"><h2 class="sr">The subject: {esc(m.name)}</h2>'
                              f"{wrap_evidence(inline_md(sb))}"
+                             f'<p class="homesrc">Sources for this paragraph: '
+
+                             f'<a href="{m.folder}/sources/yousef-2023-jaap.html">Yousef et al. 2023 (JAAP)</a> · '
+
+                             f'<a href="{m.folder}/sources/surfrider-2017-litter-faq.html">Surfrider FAQ 2017</a> · '
+
+                             f'<a href="{m.folder}/sources/index.html">the full shelf</a></p>'
+
                              f'<p class="more"><a href="{m.folder}/index.html">Open the {esc(m.name)} knowledge base →</a></p></section>')
     hero = f"""<section class="hero">
 <h1>Waste materials, turned into <em>verifiable</em> knowledge bases.</h1>
@@ -1931,8 +2006,39 @@ def main():
     # wrong directory at any depth. Root-absolute links with the project Pages
     # base are the only depth-proof form; update SITE_BASE if the site moves.
     site_base = "/recycling-empire"
+
+    # ---- sitemap.xml, robots.txt, favicon (review 2026-12-02) ----
+    # A shared knowledge base with no sitemap has no discovery layer for a
+    # search engine or for a research agent: it can only crawl navigation.
+    site_base_url = "https://abdo2048.github.io/recycling-empire/"
+    for _m in MATS:
+        _u = str(_m.cfg.get("site_url") or "")
+        if _u:
+            site_base_url = _u if _u.endswith("/") else _u + "/"
+    all_pages = sorted({p for p, _ in PAGES} | {"404.html"})
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for p in all_pages:
+        if p == "404.html":
+            continue
+        sm.append("  <url><loc>" + esc(site_base_url + p) + "</loc></url>")
+    sm.append("</urlset>")
+    with open(os.path.join(DOCS, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(chr(10).join(sm) + chr(10))
+    with open(os.path.join(DOCS, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write("User-agent: *" + chr(10) + "Allow: /" + chr(10) + "Sitemap: " + site_base_url + "sitemap.xml" + chr(10))
+    icon = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Recycling Empire">'
+            '<rect width="64" height="64" rx="12" fill="#FBFAF7"/>'
+            '<rect x="6" y="6" width="52" height="52" rx="9" fill="none" stroke="#0E7C4A" stroke-width="3"/>'
+            '<path d="M20 38a12 12 0 0 1 3-8l-5-3h10l3 5 3-5h10l-5 3a12 12 0 0 1-11 21z" fill="#0E7C4A"/>'
+            "</svg>" + chr(10))
+    with open(os.path.join(DOCS, "assets", "icon.svg"), "w", encoding="utf-8") as f:
+        f.write(icon)
+
     with open(os.path.join(DOCS, "404.html"), "w", encoding="utf-8") as f:
-        f.write(BASE_T.substitute(title="Page not found", titletag="Page not found — Recycling Empire", docsub="",
+        f.write(BASE_T.substitute(title="Page not found", titletag="Page not found — Recycling Empire",
+                                   metadesc="Page not found on the Recycling Empire knowledge base.",
+                                   pageurl=esc(site_url + "404.html"), docsub="",
                                   root=site_base + "/", crumbs="", sidebar="", maincls="single", kicker="",
                                   h1block="<h1>Page not found</h1>", meta_html="",
                                   body='<p>That page is not on the site. The material map:</p>' +
