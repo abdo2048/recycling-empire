@@ -268,6 +268,25 @@ F0–F6 families / source slugs / superscript source numbers — and every page 
 chip, while the stale batch-02 gap-code table is marked as archive numbering; (7) the four arena transcripts'
 one unrendered `**bold**` marker closed in the markdown; (8) the home page title no longer doubles the brand.
 
+## 12c. Reader-implementation pass (2026-12-02, v0.16.2)
+
+- **Every page identifies itself.** The title reads "Page - Material - Recycling Empire"; the head
+  carries a description, Open Graph and Twitter tags and a canonical URL, and the build writes
+  sitemap.xml, robots.txt and assets/icon.svg.
+- **The layout is uniform.** A wide table scrolls inside its own .tblwrap; it never changes the
+  page grid, so every page is the same width and every page keeps its rail.
+- **The highlight colours are explained where they are used.** A key line under the lead says what
+  green, blue, amber and grey mean, and that a blue dot marks a paragraph as the project's own
+  reasoning. The footer legend stays as the system reference.
+- **Every label has a definition for a screen reader.** Highlights carry aria-describedby pointing
+  at a visually-hidden block holding the charter definitions. Visually hidden means the standard
+  1x1 px clipped pattern - an off-screen offset alone lets long text wrap back into view.
+- **Long words break; table headers do not.** Prose wraps with overflow-wrap: break-word;
+  "anywhere" is never used on table cells, because it also changes min-content sizing and lets a
+  heading collapse to one character per line.
+- **Diagrams are gated.** tools/site-builder/gates/figure_gate.py fails the build when a label
+  outgrows its measured width, when a diagram loses its desc, or when a FIG reference dangles.
+
 ## 12. Build & deploy
 
 ```
