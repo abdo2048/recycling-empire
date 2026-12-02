@@ -3,7 +3,7 @@
 Case 1 completed its research in the [butt-lab](https://github.com/abdo2048/butt-lab) repository
 (sessions 1-10, Phases 1-5) and this folder is now its **canonical home**. One repo, one site
 (PLAYBOOK golden rule 1): from now on, work happens only here, and the unified site is built
-from `materials/` by [tools/site-builder/build.py](../../../tools/site-builder/build.py).
+from `materials/` by [tools/site-builder/build.py](https://github.com/abdo2048/recycling-empire/blob/main/tools/site-builder/build.py).
 
 ## What moved here
 
@@ -59,5 +59,5 @@ this rewrite automatically (see `tools/site-builder/build.py`).
 
 The old reader at `https://butt-lab.am6.workers.dev/` (Cloudflare Worker over `publication/`)
 is superseded by the unified site. Decommissioning the Worker is an operator step: it serves a
-frozen snapshot and stays up until the operator switches it off. [MATERIALS.md](../../../MATERIALS.md)
+frozen snapshot and stays up until the operator switches it off. [MATERIALS.md](https://github.com/abdo2048/recycling-empire/blob/main/MATERIALS.md)
 records the change.

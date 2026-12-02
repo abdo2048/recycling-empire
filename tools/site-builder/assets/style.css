@@ -408,3 +408,17 @@ figure.figwrap .figscroll { overflow-x: auto; }
 figure.figwrap .figscroll svg { display: block; width: 100%; min-width: 900px; height: auto; }
 /* long citation URLs must never push a phone viewport sideways */
 .content a { overflow-wrap: anywhere; }
+
+/* ---- session 28: one reading path + the prev/next trail ---- */
+.path { margin: .3rem 0 0; padding-left: 0; list-style: none; }
+.path li { position: relative; margin: .55rem 0; padding-left: 2.2rem; }
+.path .pnum { position: absolute; left: 0; top: .1rem; display: inline-block; min-width: 1.6rem; height: 1.6rem; line-height: 1.5rem; text-align: center; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: .8rem; font-weight: 600; }
+.path li.here .pnum { background: var(--paper); outline: 2px solid var(--line); }
+.path .pdesc { color: var(--ink-soft); }
+.path li.here > a { font-weight: 600; }
+.pager { align-items: center; }
+.pgmid { flex: 1; text-align: center; font-size: .8rem; color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .pgmid { order: 3; width: 100%; margin-top: .45rem; }
+  .path li { padding-left: 2rem; }
+}

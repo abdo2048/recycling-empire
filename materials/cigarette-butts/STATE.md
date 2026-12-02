@@ -1,49 +1,49 @@
 # STATE — cigarette-butts (materials/cigarette-butts/ in recycling-empire; migrated from butt-lab 2026-11-26)
-Updated: 2026-12-02 (session 27) | Phase: 6 complete + Phase 7 judge-correction pass merged (site v0.14.1; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.14.1
+Updated: 2026-12-02 (session 28) | Phase: 6 complete + Phase 7 one-reading-path session merged (site v0.15.0; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.15.0
 
 ## In flight right now
-Session 27 (this session) is the judge-correction pass on session 26's deliverables. Verification
-BEFORE touching anything (all re-run independently, not trusted from the commit message): sweep
-accounting exact per file (pre °C + pre degC = post °C; 229/229 source occurrences), numeric
-set-equality all 15 swept files PASS, built pages pure unit swaps plus the claimed link-rot heals,
-all seven M-row ties verbatim (M-01 r11, M-02 r9, M-03 r8, M-04 r10, M-05 r6, M-06 r10, M-07 r4),
-and the plan's desk arithmetic recomputed and confirmed (§ 3 table ×10 kg, 9.325-98.663 mg gate
-total, <0.001 wt%, 0.5 g -> 50 mL digestion arithmetic, every MDL headroom ratio, the mercury
-60%/98.8% thin-margin pair). Six defects found and fixed in icp-ms-plan.md: (1) § 2's enricher
-multiplier "thousands of times the gate metals" was false for the copper/lead and manganese/lead
-pairs — replaced with computed anchors (copper 4.29-12.29 µg/g overlaps lead's 0.65-8.63 mg/kg;
-iron 79.01-244.97 µg/g runs 118-1,531× cadmium's 0.16-0.67 µg/g, computed from [S3]); (2) § 3's
-"grams-scale" contradicted its own 9-98 mg total — now "milligram scale"; (3) § 5's solid-
-equivalent of the 0.001-0.05 µg/L solution range is 0.1-5 ng/g, not "~1-5" (lower bound 10× off;
-the requirement MDL <= 5 ng/g is unchanged, so no decision flips); (4) § 8's "9 solid samples +
-1 water composite" corrected to the table's actual 8 classes (7 solid + 1 water); (5) sources S5
-and S7 were listed but never cited — [S7] now sits on the new B1-precedent note in § 4 and [S5]
-on rule 3's metals-mobility sentence, restoring the metals-gate page's complete-citation
-convention; (6) the same off-by-one fixed here ("8-row sample table") and in LOG. Session 26's
-merged content is otherwise accepted as delivered: sweep, wiring, cross-links, link heals,
-Proposed status, search-index delta (843 -> 855, zero removals) all verified correct.
-Open queue, in order: (1) FINDING, PARTLY FIXED THIS SESSION, owner decision still needed for the rest — butt-lab
-archive link rot: the external-link census found 29 hard-404 links into github.com/abdo2048/butt-lab
-(13 blob page links, 14 raw text.md links, 2 tree links). 13 of them are HEALED in this session:
-they were sibling links written as .html in md sources, which the builder's resolve() sent to the
-archive because it only knew source .md paths — resolve() now maps .html links (incl. #fragments)
-through the page map, flattens reports/final/ -> reports/, aliases the generated reports index, and
-the two report Next lines' stale ../ paths (plus the pre-existing "etals gate" typo in the
-validation report) are corrected. Remaining 15 (13 raw sources/<id>/text.md + 2 tree dirs) point at
-artifacts that exist nowhere public: the old repo's source dirs hold SOURCE.md only (no text.md or
-PDFs), and its Pages site is off. Decision needed: repoint into recycling-empire, drop with an
-access-note in each SOURCE.md, or restore the files. NOT a session-26 regression — pre-existing
-since the migration; surfaced by this session's full external-link census (756 unique refs; the
-16th "hard" is a flaky kab.org connection, not a dead link; archive.org unreachable from this
-sandbox = 13 unverifiable, mostly inside research transcripts). (2) desk hunt (b) rerun_task1.sh on/after 2026-12-16.
-(3) optional ranking diagram ("why the top three stop at the same wall") per house-style § 9 —
-pending owner/reviewer call. (4) INV-01 falsifier-4 ledger row update — its settle action (the
+
+Session 28 (this session) — site v0.15.0, no research content changed. (a) ONE reading path:
+build.py's READING_PATH constant now drives the sidebar, the dashboard's numbered "Where should
+I start?" list and a docs-style prev/next pager ("Reading path i of 10" on the 9 non-dashboard
+stops); the two audience-split route cards ("I'm curious" / "I'm a student team", session-22
+R13) and the collapsed "Browse every section" journey cards are retired per owner decision
+(one path, no split); Health & exposure and The invented route gain reader-path slots and the
+glossary becomes the reference stop. (b) butt-lab link rot CLOSED (owner decision: repoint):
+the 12 text.md chips whose conversions were never uploaded now omit the chip (TEXT_MD_MISSING
+census in build.py; the always-valid archive folder link remains), the 3 dead raw-directory
+links in sources/INDEX.md and the 2 repo-root relative links in MIGRATION-NOTE.md point at
+github tree/blob URLs — every one of session 26's 29-census 404s is resolved; the 12 extracted
+texts remain non-public (documented, not restored). (c) builder bug fixed: rewrite_links
+re-escaped external hrefs (&amp;amp;), corrupting the research transcripts' 9 archive.org CDX
+query links — external hrefs now pass through byte-identical; 13 bare archive URLs in the two
+transcripts are backtick-wrapped (kills <em> mangling; matches the files' own convention);
+'obsidian as website.md' renamed obsidian-as-website.md (URL-safe; no inbound links reference
+the old name). Gate: session28_gate.py — 7 gates PASS (numeric multiset equality on the 4
+edited files with link destinations stripped, built-page checks incl. chip omissions + folder
+links + tree URLs + single-escaped CDX hrefs, reading-path consistency across index block /
+sidebar / pager trail, 299 local refs 0 broken, new targets API-verified, degC/template-junk
+regression, search index 855 entries with rename-only URL delta). Session-27 content accepted
+as merged (v0.14.1).
+
+Open queue, in order: (1) desk hunt (b) rerun_task1.sh on/after 2026-12-16.
+(2) optional ranking diagram ("why the top three stop at the same wall") per house-style § 9 —
+pending owner/reviewer call. (3) INV-01 falsifier-4 ledger row update — its settle action (the
 desk calculation) now lives in icp-ms-plan § 3; the row's status word should move from "wobbled"
-when the owner/reviewer pass next opens INV-01. (5) two research transcripts carry
-double-escaped &amp; in web.archive.org CDX links — archival records, left verbatim.
+when the owner/reviewer pass next opens INV-01. (4) the 12 butt-lab text.md conversions exist
+nowhere public — an owner-side restore into butt-lab would re-enable direct text.md links; the
+folder links already cover provenance. (5) LOG ordering hygiene: session-26/27 entries sit at
+the bottom of LOG.md out of chronological order (append-only record left verbatim; session 28's
+entry restores top placement).
 
 ## Done
 
+- 2026-12-02 (session 28): **One reading path + link repairs — site v0.15.0 (no research content
+  changed).** READING_PATH single source of truth (sidebar + numbered start-here list + pager on
+  9 stops); audience-split cards + journey cards retired; link rot closed (12 chips omitted per
+  census, 3 INDEX raw-dir + 2 migration-note links repointed, rewrite_links double-escape fixed,
+  13 bare archive URLs backticked, transcript renamed); session28_gate.py 7/7 PASS; search index
+  855 = rename-only delta.
 - 2026-12-02 (session 27): **Judge-correction pass on session 26 — site v0.14.1.** Independent
   re-verification of the sweep (229/229 per-file occurrence accounting; numeric set-equality all
   15 files; built pages pure unit swaps + 13 link heals; ties list verbatim) and of the ICP-MS

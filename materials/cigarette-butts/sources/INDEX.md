@@ -87,7 +87,7 @@
 | `terracycle-bloomberg-2017-profile` | [6 MB](<terracycle-bloomberg-2017-profile/document.html>) | [text.md](<terracycle-bloomberg-2017-profile/text.md>) | — |
 | `terracycle-bloomberg-2022-investigation` | [5.8 MB](<terracycle-bloomberg-2022-investigation/document.html>) | [text.md](<terracycle-bloomberg-2022-investigation/text.md>) | — |
 | `terracycle-brigade-2015` | [1.8 MB](<terracycle-brigade-2015/document.html>) | [text.md](<terracycle-brigade-2015/text.md>) | — |
-| `terracycle-brigade-captures-2016-2017` | [2 captures, 5.1 MB](<terracycle-brigade-captures-2016-2017/>) | [text.md](<terracycle-brigade-captures-2016-2017/text.md>) | — |
+| `terracycle-brigade-captures-2016-2017` | [2 captures, 5.1 MB · folder ↗](https://github.com/abdo2048/butt-lab/tree/main/sources/terracycle-brigade-captures-2016-2017) | [text.md](<terracycle-brigade-captures-2016-2017/text.md>) | — |
 | `terracycle-brigade-faq-captures` | [26 KB](<terracycle-brigade-faq-captures/document.html>) | [text.md](<terracycle-brigade-faq-captures/text.md>) | — |
 | `terracycle-businesses-flyer-2015` | [425 KB](<terracycle-businesses-flyer-2015/document.pdf>) | [text.md](<terracycle-businesses-flyer-2015/text.md>) | — |
 | `terracycle-ca-accepted-waste-v5` | [641 KB](<terracycle-ca-accepted-waste-v5/document.pdf>) | [text.md](<terracycle-ca-accepted-waste-v5/text.md>) | — |
@@ -109,7 +109,7 @@
 | `terracycle-how-butts-recycled-v1` | [416 KB](<terracycle-how-butts-recycled-v1/document.pdf>) | [text.md](<terracycle-how-butts-recycled-v1/text.md>) | — |
 | `terracycle-how-butts-recycled-v3` | [1.2 MB](<terracycle-how-butts-recycled-v3/document.pdf>) | [text.md](<terracycle-how-butts-recycled-v3/text.md>) | — |
 | `terracycle-municipalities-flyer-2015` | [1.4 MB](<terracycle-municipalities-flyer-2015/document.pdf>) | [text.md](<terracycle-municipalities-flyer-2015/text.md>) | — |
-| `terracycle-posters-current` | [3 files, 1.7 MB](<terracycle-posters-current/>) | [3 texts](<terracycle-posters-current/>) | — |
+| `terracycle-posters-current` | [3 files, 1.7 MB · folder ↗](https://github.com/abdo2048/butt-lab/tree/main/sources/terracycle-posters-current) | [3 texts · folder ↗](https://github.com/abdo2048/butt-lab/tree/main/sources/terracycle-posters-current) | — |
 | `terracycle-program-instructions-current` | [30.5 MB](<terracycle-program-instructions-current/document.pdf>) | [text.md](<terracycle-program-instructions-current/text.md>) | — |
 | `terracycle-receptacle-specs-v1` | [809 KB](<terracycle-receptacle-specs-v1/document.pdf>) | [text.md](<terracycle-receptacle-specs-v1/text.md>) | — |
 | `terracycle-receptacle-specs-v4` | [4.7 MB](<terracycle-receptacle-specs-v4/document.pdf>) | [text.md](<terracycle-receptacle-specs-v4/text.md>) | — |

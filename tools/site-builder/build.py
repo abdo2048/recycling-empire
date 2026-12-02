@@ -34,6 +34,18 @@ REPO = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.abspath(os
 DOCS = os.path.join(REPO, "docs")
 DOCS_SRC = REPO
 
+# 2026-12-02 live census of butt-lab@main (GitHub contents API): these source
+# folders hold SOURCE.md only — the extracted text.md conversions were never
+# uploaded and exist nowhere public. Their source pages omit the text.md chip;
+# the folder link beside it is the honest pointer (owner-approved repoint).
+# Re-verify against the archive before editing this set.
+TEXT_MD_MISSING = {
+    "defenzo-2020-materials", "dobaradaran-2017-tc-metals", "dobaradaran-2018-espr-hg-pb",
+    "green-2014-nicotine-urban-waters", "kab-clpr-grant-guidelines-2025", "kab-clpr-grant-guidelines-2026",
+    "kab-grand-teton-pilot-2026", "kab-greensboro-2025-interim-gallery", "qamar-2020-riyadh-mass",
+    "santos-echeandia-2021-jhazmat", "torkashvand-2021-leachate", "wastedive-2012-ap-butt-stream",
+}
+
 ARCHIVE_RAW = "https://raw.githubusercontent.com/abdo2048/butt-lab/main/"
 ARCHIVE_BLOB = "https://github.com/abdo2048/butt-lab/blob/main/"
 ARCHIVE_TREE = "https://github.com/abdo2048/butt-lab/tree/main/"
@@ -834,6 +846,31 @@ def pager_html(prev, nxt):
     return f'<nav class="pager">{p}{n}</nav>'
 
 
+def reader_pager(from_doc, url_rel):
+    """Session 28: docs-style previous/next trail along READING_PATH.
+
+    Non-path pages (charter, migration note, ...) return '' — PATH_POS misses.
+    """
+    i = PATH_POS.get(url_rel)
+    if not i:
+        return ""
+    total = len(READING_PATH)
+    title = READING_PATH[i - 1][1]
+    # from_doc ends with url_rel; strip it to get the material root, then join
+    # material-relative targets into full built paths for url_for
+    base_dir = from_doc[: -(len(url_rel))].rstrip("/") if from_doc.endswith(url_rel) else posixpath.dirname(from_doc)
+    tgt = lambda u: posixpath.join(base_dir, u)
+    p = n = '<span></span>'
+    if i > 1:
+        pu, pt, _ = READING_PATH[i - 2]
+        p = f'<a class="pg prev" href="{url_for(from_doc, tgt(pu))}"><span>Previous</span><b>{esc(pt)}</b></a>'
+    if i < total:
+        nu, nt, _ = READING_PATH[i]
+        n = f'<a class="pg next" href="{url_for(from_doc, tgt(nu))}"><span>Next</span><b>{esc(nt)}</b></a>'
+    mid = f'<span class="pgmid">Reading path {i} of {total} · {esc(title)}</span>'
+    return f'<nav class="pager">{p}{mid}{n}</nav>'
+
+
 SEARCH = []
 PAGES = []
 MATS = []
@@ -1050,7 +1087,11 @@ class Material:
             attrs, href = m.group(1), m.group(2)
             r = self.resolve(href, src_rel)
             if r is None:
-                href2 = href
+                # session 28 fix: markdown already escaped the rendered href once
+                # (& -> &amp;); esc() here produced &amp;amp; and corrupted every
+                # external query URL (the research transcripts' archive.org CDX
+                # links). Pass the rendered href through byte-identical.
+                return m.group(0)
             elif r[0] == "page":
                 href2 = url_for(from_doc, r[1])
             else:
@@ -1293,33 +1334,9 @@ def build_material(mat):
     stop = mat.cfg.get("stop_conditions") or []
     banner = f'<div class="gate"><b>Stop-condition</b> {esc(str(stop[0]))}</div>' if stop else ""
 
-    # R4: read-depth labels follow the measured difficulty — the glossary is
-    # the short read; the ranking and reports are the deep reads.
-    journey = []
-    if mat.has("GLOSSARY.md"):
-        journey.append(("1", "New here? The plain-language gist", "What the project is, the seven method families and the vocabulary — the shortest honest entry point, then come back for the ranking snapshot below.", "glossary.html", "short read"))
-    if ranking_md:
-        journey.append(("2", "Ranking — the verdict", "Six-factor scores for every route, the test-first list, and why the metals gate shapes the top of the table. Dense by design — the numbers earn it.", "ranking.html", "deep read"))
-    if mat.has("reports/final/batch-01-synthesis.md"):
-        journey.append(("3", "Final reports", "The evidence boundary in full prose — each report now opens with a plain-language lead saying what the desk study did and did not establish.", "reports/index.html", "deep read"))
-    if counts["methods"]:
-        journey.append(("4", "Action plans M-01…M-08", "Each priority method as an executable protocol: disclosed steps, labeled gap-fills, safety notes, lab checks.", "methods/index.html", "deep reads"))
-    if counts["inventions"]:
-        journey.append(("5", "The invention", "The invented route that turns the field's missing mass balances into the deliverable, with a falsifier ledger.", "inventions/index.html", "deep read"))
-    if counts["sources"]:
-        journey.append(("6", "Sources shelf", "Every document behind the claims: metadata pages, archive originals, AI-readable conversions.", "sources/index.html", "reference"))
-    journey.append(("7", "Charter, state & log", "The rules the research obeys, and the full session record for reviewers.", "charter.html", "reference"))
-
-    if mat.has("metals-gate.md"):
-        journey.insert(1, ("2", "The metals gate — the one wall every route hits",
-                           "What has and has not been measured, what would lift the stop-condition, and why the top three routes all stop at the same place.", "metals-gate.html", "short read"))
-    if mat.has("icp-ms-plan.md"):
-        journey.insert(2, ("2", "The ICP-MS plan — the test that lifts the gate",
-                           "The concrete protocol for the measurement every route waits on: which samples, which metals, how sensitive, and what the results decide.", "icp-ms-plan.html", "the protocol"))
-    # change set A: the seven "Start here" cards fold into a collapsed "Browse
-    # every section" under the two routes — one entry system, not two
-    jcards = "".join(f'<a class="jcard" href="{u}"><span class="jn">{i}</span><b>{esc(t)}</b><p>{esc(d)}</p><span class="jl">{l}</span></a>'
-                     for i, (n, t, d, u, l) in enumerate(journey, 1))
+    # session 28: the journey cards and the collapsed "Browse every section"
+    # block are retired — the numbered reading path below (and the sidebar, and
+    # the prev/next pager) now carry all of it in one order.
 
     stat = ('<section class="shelfrow"><h2>What is on the shelf</h2><div class="stats">' +
             f'<div class="stat"><b>{counts["sources"]}</b><span>sources</span></div>'
@@ -1369,41 +1386,35 @@ def build_material(mat):
         prio_html = ""
 
     # R13: two audience routes above "Start here", 5 links each with a payoff
-    def rcard(title, items, payoff):
-        lis = "".join(f'<li><a href="{u}">{esc(t)}</a>' + (f" — {esc(d)}" if d else "") + "</li>"
-                      for u, t, d in items[:5])
-        return f'<div class="rcard"><h3>{esc(title)}</h3><ol>{lis}</ol><p class="payoff">{esc(payoff)}</p></div>'
-    r1, r2 = [], []
-    if mat.has("problem.md"):
-        r1.append(("problem.html", "The problem in five paragraphs", "what a butt is made of and why the scale matters"))
-    if mat.has("metals-gate.md"):
-        r1.append(("metals-gate.html", "Why every route stops at the same wall", "the metals gate, in plain language"))
-    if mat.has("reports/final/batch-01-synthesis.md"):
-        r1.append(("reports/batch-01-synthesis.html", "What the desk study established", "the plain-language lead at the top of the final report"))
-    if mat.has("GLOSSARY.md"):
-        r1.append(("glossary.html#the-seven-method-families", "The seven method families", "one plain line each"))
-    if ranking_md:
-        r1.append(("ranking.html", "The full verdict", "all 36 items, scored and justified"))
-    if ranking_md:
-        r2.append(("ranking.html#test-first-for-the-team", "The test-first list", "ordered by information value"))
-    if mat.has("metals-gate.md"):
-        r2.append(("metals-gate.html", "The measurement that unlocks everything", "what to assay first, and why every route waits on it"))
-    if mat.has("icp-ms-plan.md"):
-        r2.append(("icp-ms-plan.html", "The protocol for test #1", "samples, detection limits, decision rules"))
-    for slug, label in (("M-08-rmit-brick", "M-08 — fired-clay bricks: the only published metals-gate pass"),
-                        ("M-03-unb-alkaline-pulping", "M-03 — alkaline pulping: next route by total score")):
-        if mat.pages.get(f"methods/{slug}.md"):
-            r2.append((f"methods/{slug}.html", label, ""))
-    if mat.has("charter.md"):
-        r2.append(("charter.html", "The charter", "the rules and stop-conditions the work must obey"))
+    # session 28: one numbered reading path replaces the two audience-split
+    # route cards (owner decision). The path stops link onward; each carries
+    # its one-line plain description.
+    _path_ok = {
+        "index.html": True,
+        "problem.html": mat.has("problem.md"),
+        "health.html": mat.has("health.md"),
+        "metals-gate.html": mat.has("metals-gate.md"),
+        "icp-ms-plan.html": mat.has("icp-ms-plan.md"),
+        "ranking.html": bool(ranking_md),
+        "methods/index.html": os.path.isdir(os.path.join(A, "methods")),
+        "inventions/INV-01-split-loop-refinery.html": bool(mat.pages.get("inventions/INV-01-split-loop-refinery.md")),
+        "reports/index.html": os.path.isdir(os.path.join(A, "reports", "final")),
+        "glossary.html": mat.has("GLOSSARY.md"),
+    }
+    stops = [(u, t, d) for (u, t, d) in READING_PATH if _path_ok.get(u)]
+    lis = ""
+    for i, (u, t, d) in enumerate(stops, 1):
+        here = ' class="here"' if u == "index.html" else ""
+        lis += (f'<li{here}><span class="pnum">{i}</span><a href="{u}">{esc(t)}</a>'
+                f'<span class="pdesc"> — {esc(d)}</span></li>')
     routes = ""
-    if r1 and r2:
-        routes = ('<section class="panel" id="reading-routes"><h2>Where should I start?</h2><div class="rgrid">'
-                  + rcard("I'm curious — 10 minutes", r1,
-                          "You'll finish knowing what a butt contains, why trillions per year matter, what this desk study found, and why every easy-sounding route stops at the metals gate.")
-                  + rcard("I'm a student team — this week", r2,
-                          "You'll finish with an ordered measurement list, three executable plans with labeled gap-fills, and the stop-conditions the work must respect.")
-                  + "</div></section>")
+    if len(stops) > 2:
+        routes = ('<section class="panel" id="reading-path"><h2>Where should I start?</h2>'
+                  + f'<ol class="path">{lis}</ol>'
+                  + '<p class="payoff">You\'ll finish knowing what a butt contains, why every '
+                  'easy-sounding route stops at the metals gate, what the invented route would '
+                  'measure, and where the desk study\'s evidence stops. The previous/next trail '
+                  'at the foot of each page follows this same order.</p></section>')
 
     # change set F: the four-parts diagram sits between the routes and the
     # collapsed section browser (dashboard placement per the reviewer's spec)
@@ -1419,9 +1430,6 @@ def build_material(mat):
 <div class="readstatus"><span><b>Last reviewed</b> {esc(last_reviewed)}</span><span><b>Status</b> {esc(mat.status_reviewed)}</span></div>
 {routes}
 {fig1}
-<details class="browse"><summary><b>Browse every section</b> — the ranking, the eight action plans, the invented route, the reports, the source shelf and the project record</summary>
-<div class="jgrid">{jcards}</div>
-</details>
 {stat}
 {snap}
 {tprev}
@@ -1444,7 +1452,8 @@ def build_material(mat):
     # ================= ranking =================
     if ranking_md:
         pages.append(article(f"{base}/ranking.html", mat, "ranking.md",
-                             title="Ranking — six factors, 36 items", kicker="The verdict", sub="ranking"))
+                             title="Ranking — six factors, 36 items", kicker="The verdict", sub="ranking",
+                             pager=reader_pager(f"{base}/ranking.html", "ranking.html")))
 
     # ================= registry =================
     if reg_entries:
@@ -1482,7 +1491,8 @@ def build_material(mat):
             cards.append(f'<a class="mcard" href="{url_for(base + "/methods/index.html", m["page"])}">{rk}<header><h3><code>{esc(str(m["id"]))}</code> {esc(str(m["name"]))}</h3>{badge(m["status"])}</header><span class="mfam">{esc(str(m["family"]))} · {esc(str(m["version"]))}</span></a>')
         cardspage = mat.pages.get("methods/_cards.md", f"{base}/methods/cards.html")
         pages.append((f"{base}/methods/index.html", {"title": "Action plans", "kicker": "Reference", "body":
-            f'<p class="lede">{len(mets)} priority methods with full action plans; everything else is a summary card in <a href="{url_for(base + "/methods/index.html", cardspage)}">_cards.md</a>. Registry order below; the ranking says which to test first.</p>' + "".join(cards)}))
+            f'<p class="lede">{len(mets)} priority methods with full action plans; everything else is a summary card in <a href="{url_for(base + "/methods/index.html", cardspage)}">_cards.md</a>. Registry order below; the ranking says which to test first.</p>' + "".join(cards)
+            + reader_pager(f"{base}/methods/index.html", "methods/index.html")}))
         for i, m in enumerate(mets):
             prev = (mets[i - 1]["id"], url_for(m["page"], mets[i - 1]["page"])) if i else None
             nxt = (mets[i + 1]["id"], url_for(m["page"], mets[i + 1]["page"])) if i < len(mets) - 1 else None
@@ -1507,7 +1517,10 @@ def build_material(mat):
             '<p class="lede">The AI\'s own method designs — built from the gathered knowledge, every assumption labeled, falsifiers attached. An invention is not a claim of novelty or patentability.</p>' + "".join(cards)}))
         for f in invs:
             t = h1_of(read(os.path.join(idir, f)), f[:-3])
-            pg, d = article(mat.pages["inventions/" + f], mat, "inventions/" + f, title=t, kicker="Invention", sub="inventions")
+            inv_pg = reader_pager(mat.pages["inventions/" + f], "inventions/INV-01-split-loop-refinery.html") \
+                if f == "INV-01-split-loop-refinery.md" else ""
+            pg, d = article(mat.pages["inventions/" + f], mat, "inventions/" + f, title=t, kicker="Invention",
+                            sub="inventions", pager=inv_pg)
             if f.startswith("INV-"):
                 d = add_safety_banner(d)  # R11: same banner as the action plans
             pages.append((pg, d))
@@ -1518,7 +1531,8 @@ def build_material(mat):
         reps = sorted(f for f in os.listdir(rf) if f.endswith(".md"))
         cards = "".join(f'<a class="mcard" href="{url_for(base + "/reports/index.html", mat.pages["reports/final/" + f])}"><header><h3>{esc(h1_of(read(os.path.join(rf, f)), f))}</h3></header></a>' for f in reps)
         pages.append((f"{base}/reports/index.html", {"title": "Final reports", "kicker": "Desk synthesis", "body":
-            '<p class="lede">The batch-01 desk synthesis and its validation record — the evidence boundary in full prose.</p>' + cards}))
+            '<p class="lede">The batch-01 desk synthesis and its validation record — the evidence boundary in full prose.</p>' + cards
+            + reader_pager(f"{base}/reports/index.html", "reports/index.html")}))
         for f in reps:
             t = h1_of(read(os.path.join(rf, f)), f)
             pages.append(article(mat.pages["reports/final/" + f], mat, "reports/final/" + f, title=t, kicker="Report", sub="reports"))
@@ -1612,8 +1626,12 @@ def build_material(mat):
             orig = f"{ARCHIVE_TREE}sources/{sid}/"
             if det:
                 d = article(det, mat, f"sources/{sid}/SOURCE.md", title=None, kicker="Source", sub="sources", kind="source")[1]
-                note = (f'<div class="callout">Full document in the butt-lab archive: <a href="{orig}" rel="noopener">sources/{esc(sid)}/ ↗</a> · '
-                        f'<a href="{ARCHIVE_RAW}sources/{sid}/text.md" rel="noopener">text.md ↗</a></div>')
+                # session 28: the text.md chip only renders when the conversion
+                # actually exists in the archive (TEXT_MD_MISSING census).
+                text_link = (f' · <a href="{ARCHIVE_RAW}sources/{sid}/text.md" rel="noopener">text.md ↗</a>'
+                             if sid not in TEXT_MD_MISSING else "")
+                note = (f'<div class="callout">Full document in the butt-lab archive: '
+                        f'<a href="{orig}" rel="noopener">sources/{esc(sid)}/ ↗</a>{text_link}</div>')
                 d["body"] = note + d["body"]
                 pages.append((det, d))
 
@@ -1626,7 +1644,8 @@ def build_material(mat):
                            ("health.md", "health.html", "Health and exposure — what is known, what is not", "Health & exposure"),
                            ("MIGRATION-NOTE.md", "migration-note.html", "Migration note", "History")]:
         if mat.has(rel):
-            pages.append(article(f"{base}/{out}", mat, rel, title=t, kicker=k))
+            pages.append(article(f"{base}/{out}", mat, rel, title=t, kicker=k,
+                                 pager=reader_pager(f"{base}/{out}", out)))
     if state_md:
         state_sub = None
         m1 = re.match(r"^# (.+?)\s*\n+", state_md)
@@ -1707,11 +1726,34 @@ $toc
 
 # R9: the sidebar splits into a reader path (first) and project internals —
 # on mobile this collapses behind a "Sections" control (site.js + CSS).
-READER_SECTIONS = [("index.html", "Overview"), ("problem.html", "The problem"),
-                   ("metals-gate.html", "The metals gate"), ("icp-ms-plan.html", "ICP-MS plan"),
-                   ("ranking.html", "Ranking"),
-                   ("methods/index.html", "Action plans"), ("glossary.html", "Glossary"),
-                   ("reports/index.html", "Final reports")]
+# Session 28: ONE reading path — the single source of truth for the sidebar,
+# the dashboard's "Where should I start?" list and the prev/next pager
+# (owner decision: no audience split; one path, plain language, docs-style
+# previous/next). Order = how a curious reader should walk the material.
+READING_PATH = [
+    ("index.html", "Start here",
+     "What this project is, and how to read it."),
+    ("problem.html", "The problem in five paragraphs",
+     "What a cigarette butt is made of, and why the scale matters."),
+    ("health.html", "Health & exposure",
+     "What the smoke residues mean for people — and what nobody has measured."),
+    ("metals-gate.html", "The metals gate",
+     "Why every recycling route stops at the same wall."),
+    ("icp-ms-plan.html", "The ICP-MS plan",
+     "The one measurement that would lift the gate."),
+    ("ranking.html", "Ranking — the verdict",
+     "All 36 items scored with their reasons; opens with the test-first list."),
+    ("methods/index.html", "The eight action plans",
+     "Executable protocols, every estimate labeled — the fired-clay brick route is the only one with a published metals result."),
+    ("inventions/INV-01-split-loop-refinery.html", "The invented route",
+     "Assembled from the site's best parts to weigh every stream — nothing in it has been run."),
+    ("reports/index.html", "Final reports",
+     "What the desk study established, and where its evidence stops."),
+    ("glossary.html", "Glossary",
+     "Every hard word, plainly defined. A reference stop."),
+]
+READER_SECTIONS = [(u, t) for u, t, _ in READING_PATH]
+PATH_POS = {u: i for i, (u, t, d) in enumerate(READING_PATH, 1)}
 INTERNALS_SECTIONS = [("methods/cards.html", "Summary cards"), ("registry.html", "Registry"),
                       ("inventions/index.html", "Inventions"), ("sources/index.html", "Sources"),
                       ("research/index.html", "Research shelf"), ("charter.html", "Charter"),
