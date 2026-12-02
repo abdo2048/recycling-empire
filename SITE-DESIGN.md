@@ -287,6 +287,25 @@ one unrendered `**bold**` marker closed in the markdown; (8) the home page title
 - **Diagrams are gated.** tools/site-builder/gates/figure_gate.py fails the build when a label
   outgrows its measured width, when a diagram loses its desc, or when a FIG reference dangles.
 
+## 12d. The agent layer (2026-12-02, v0.16.3)
+
+The site is read by three audiences: a person, a search engine, and an AI agent. The third one
+had no entry point, so it had to crawl the navigation - which is exactly the part a reader needs
+least.
+
+- **`/llms.txt` is published.** The builder composes it from the repository-level `llms.txt`
+  (the site index: the materials, the method, the machine-readable URLs) followed by each
+  material's own `llms.txt` (the reading path, the verdict, the eight method pages, the
+  reference pages). `{{SITE_URL}}` is replaced with the live base URL, so the file never
+  hard-codes a stale host. Adding a material adds its map and changes nothing else.
+- **The file is a map, not a summary.** It links to pages; it does not restate their claims. A
+  label or a number that lives in a page is not copied into the map, so the map cannot drift away
+  from the corpus.
+- **Every material needs a map.** `tools/session_check.py` fails when a material folder has a
+  `material.yaml` but no `llms.txt`.
+- **The map points at the authority for the rules.** The evidence labels and the stop-conditions
+  are defined in each material's charter; the map links to it rather than repeating it.
+
 ## 12. Build & deploy
 
 ```

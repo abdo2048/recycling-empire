@@ -12,6 +12,8 @@
  6. Regression: degC residual confined to state/log; no template junk.
  7. Search index: 855 entries; URL multiset unchanged except the rename.
 """
+
+SCOPE = "standing"
 import json, os, re, subprocess, sys, html
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))

@@ -3,7 +3,7 @@ name: "Cigarette butts"
 slug: cigarette-butts
 created: "2026-11-22"
 status: active
-version: v0.16.2  # reader-implementation pass (session 31, 2026-12-02): label key + aria-describedby definitions + mobile header + uniform page width + meta/OG/sitemap + SVG text repairs + figure gate; two regressions introduced by the same pass were found from the operator's screenshots and fixed in it (reviews/reader-implementation-pass-2026-12-02/findings.md). No research content changed.
+version: v0.16.3  # agent layer (session 32, 2026-12-02): AGENTS.md at the root, a published llms.txt (site-level + one per material), tools/session_check.py; the health page 23 bare label tokens normalised to the chip form (no claim, number or label changed); three gates repaired, and a CI trigger gap left as a patch for the owner (the App cannot write .github/workflows). No research content changed.
 site_url: "https://abdo2048.github.io/recycling-empire/"  # live (GitHub Pages, main branch, /docs folder)
 # Change set D (reader-facing pass, owner decision 1): reader-facing READINESS in the visible
 # status slot; the review-process provenance moves into the collapsed metadata. Four states:

@@ -1,0 +1,21 @@
+# Recycling Empire
+
+> A knowledge base of recycling methods, one folder per material. Every material is a desk
+> study: the sources are shelved and cited, every claim carries an evidence label, and nothing
+> on this site has been run in a laboratory.
+
+## Materials
+
+- [Cigarette butts]({{SITE_URL}}materials/cigarette-butts/index.html) - what a cigarette butt is made of, every published recycling route scored on six factors, the metals gate that stops them all, and the one measurement that would lift it.
+
+## Read this before you repeat a claim
+
+- [The playbook]({{SITE_URL}}playbook.html) - the method this site follows: phases, evidence labels, the review protocol, and the rule that desk research authorises no physical trial.
+- Every material has its own [charter]({{SITE_URL}}materials/cigarette-butts/charter.html), which defines that material's evidence labels and its stop-conditions. The charter is the authority; this file only points at it.
+- One material map follows, one section per material, in repository order.
+
+## Machine-readable
+
+- Sitemap: {{SITE_URL}}sitemap.xml
+- Client-side search index: {{SITE_URL}}assets/search-index.json
+- The built pages are generated. The source of truth is the markdown in the GitHub repository; CI rebuilds the site on every merge, so the site never carries a hand edit.

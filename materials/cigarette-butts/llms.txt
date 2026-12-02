@@ -1,0 +1,50 @@
+# Cigarette butts
+
+> A desk study of every published way to recycle cigarette butts: eight action plans written as
+> lab-testable protocols, one invented method, 130 shelved sources, and a ranking that scores every
+> route on six factors with the reason for each score. It is a research project, not a set of
+> instructions: nothing here has been run, no product claim is allowed until a laboratory measures
+> the metals, and every statement on every page carries one of four evidence labels.
+
+## Read this first
+
+- [The problem in five paragraphs]({{SITE_URL}}materials/cigarette-butts/problem.html): what a cigarette butt is made of, and why trillions of them matter.
+- [Health and exposure]({{SITE_URL}}materials/cigarette-butts/health.html): what the smoke residues mean for people, and what nobody has measured. Hazard is not risk: a risk needs a route, a dose and a duration.
+- [The metals gate]({{SITE_URL}}materials/cigarette-butts/metals-gate.html): why every route on this site stops at the same wall, and what one measurement would lift it.
+- [The ICP-MS plan]({{SITE_URL}}materials/cigarette-butts/icp-ms-plan.html): the one test that unlocks the rest.
+
+## The verdict
+
+- [Ranking - six factors, 36 items]({{SITE_URL}}materials/cigarette-butts/ranking.html): every route scored, every score justified, and the test-first list in priority order.
+- [How to read this ranking]({{SITE_URL}}materials/cigarette-butts/ranking.html#how-to-read-this-ranking): the top three fail at the same point, and that point is not cost.
+- [The invented route]({{SITE_URL}}materials/cigarette-butts/inventions/INV-01-split-loop-refinery.html): a method the AI designed, whose purpose is to weigh and assay every stream so that no one has to guess where the toxins went.
+
+## The methods, one page each
+
+- [M-01 Mego! water wash]({{SITE_URL}}materials/cigarette-butts/methods/M-01-mego-wash.html): the best-documented protocol, and no performance numbers in it.
+- [M-02 De Fenzo wash and film]({{SITE_URL}}materials/cigarette-butts/methods/M-02-defenzo-solvent.html): the only route with published product-quality characterisation.
+- [M-03 UnB alkaline pulping]({{SITE_URL}}materials/cigarette-butts/methods/M-03-unb-alkaline-pulping.html): a complete pilot, with a closed liquor loop.
+- [M-04 Keenat dry thermal]({{SITE_URL}}materials/cigarette-butts/methods/M-04-keenat-dry-thermal.html): abandoned by its own operator on cost and pollutant fate.
+- [M-05 TchaoMegot supercritical CO2]({{SITE_URL}}materials/cigarette-butts/methods/M-05-tchaomegot-sc-co2.html): a granted family with no measured performance anywhere.
+- [M-06 TerraCycle]({{SITE_URL}}materials/cigarette-butts/methods/M-06-terracycle-trade-secret.html): the largest real attempt, and the cautionary tale, read in full.
+- [M-07 Pyrolysis]({{SITE_URL}}materials/cigarette-butts/methods/M-07-pyrolysis-triacetin.html): the only route where all three product yields were measured.
+- [M-08 RMIT fired-clay bricks]({{SITE_URL}}materials/cigarette-butts/methods/M-08-rmit-brick.html): the only route with a published metals-gate pass - and it is conditional.
+
+## Reference
+
+- [Glossary]({{SITE_URL}}materials/cigarette-butts/glossary.html): every hard word, plainly defined, including what the codes mean.
+- [Sources]({{SITE_URL}}materials/cigarette-butts/sources/index.html): the 130 documents behind the claims, with the original PDFs.
+- [Charter]({{SITE_URL}}materials/cigarette-butts/charter.html): the evidence labels and the rules the work obeys.
+
+## How to read a claim here
+
+Every non-trivial statement carries one of four labels, and the label is part of the claim:
+
+- **source supported** - a published source states this, with its citation, units and mass basis.
+- **ai inference** - the project reasoned to this from the sources, and shows the reasoning.
+- **ai proposal** - an estimate or a design made here, with a test that would show it wrong.
+- **parameter not located** - nobody has published this number; the page says what to measure instead.
+
+Two facts that hold everywhere on this site: desk research authorises no physical trial (no home
+procedure is described or implied), and while cadmium, lead, arsenic and mercury remain
+uncharacterised in a route's product, that route may not make any product-facing claim.

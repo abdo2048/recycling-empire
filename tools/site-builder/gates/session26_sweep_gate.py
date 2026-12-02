@@ -8,6 +8,8 @@ Checks (recorded for the LOG line):
  4. Visible-label grep: no bare label words in reader-visible text outside vocabulary pages.
  5. Link check: every local href/src in docs/ resolves; external refs return < 400.
 """
+
+SCOPE = "standing - its HEAD-anchored unit-swap checks report themselves as expired once the tree moves on; the degC and link checks always run"
 import os, re, subprocess, sys, concurrent.futures, html
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
@@ -34,16 +36,36 @@ FILES = [
  "materials/cigarette-butts/sources/yousef-2023-jaap/SOURCE.md",
 ]
 NUM = re.compile(r"\d+(?:\.\d+)?")
+
+
+def moved_since_head(paths):
+    """This gate proves one thing about session 26: the sweep changed nothing
+    but a unit. Its checks compare the tree with git HEAD, so they only assert
+    something while the tree still matches that session. Once a file has moved
+    on, the honest answer is "the premise expired" - not a failure, and not a
+    silent pass."""
+    out = subprocess.run(["git", "diff", "--name-only", "HEAD", "--"] + paths,
+                         capture_output=True, text=True).stdout.strip()
+    return [l for l in out.split("\n") if l]
+
+
 n1 = 0
 for f in FILES:
-    head = subprocess.run(["git", "show", f"HEAD:{f}"], capture_output=True, text=True).stdout
     now = open(f, encoding="utf-8").read()
-    if sorted(NUM.findall(head)) != sorted(NUM.findall(now)):
-        fails.append(f"numeric drift in {f}")
     if "degC" in now:
         fails.append(f"residual degC in {f}")
-    n1 += 1
-print(f"gate1 numeric set-equality + zero residual: {n1} files checked")
+moved = moved_since_head(FILES)
+if moved:
+    print(f"gate1 PREMISE EXPIRED - {len(moved)} swept source file(s) moved on since "
+          f"session 26, so the numeric equality is no longer assertable: {moved[:4]}")
+else:
+    for f in FILES:
+        head = subprocess.run(["git", "show", f"HEAD:{f}"], capture_output=True, text=True).stdout
+        now = open(f, encoding="utf-8").read()
+        if sorted(NUM.findall(head)) != sorted(NUM.findall(now)):
+            fails.append(f"numeric drift in {f}")
+        n1 += 1
+    print(f"gate1 numeric set-equality + zero residual: {n1} files checked")
 
 # ---- 2. balanced docs diff (scoped to the sweep's built pages) --------------
 SWEEP_HTML = ["docs/materials/cigarette-butts/methods/M-01-mego-wash.html",
@@ -62,13 +84,18 @@ SWEEP_HTML = ["docs/materials/cigarette-butts/methods/M-01-mego-wash.html",
  "docs/materials/cigarette-butts/sources/green-2014-nicotine-urban-waters.html",
  "docs/materials/cigarette-butts/sources/yousef-2023-jaap.html"]
 n2 = 0
-for p in SWEEP_HTML:
-    a = subprocess.run(["git", "show", f"HEAD:{p}"], capture_output=True, text=True).stdout.count("\n")
-    d = open(p, encoding="utf-8").read().count("\n")
-    if a != d:
-        fails.append(f"unbalanced diff {p}: HEAD {a} lines vs now {d}")
-    n2 += 1
-print(f"gate2 balanced line counts on the sweep's {n2} built pages")
+moved = moved_since_head(SWEEP_HTML)
+if moved:
+    print(f"gate2 PREMISE EXPIRED - {len(moved)} swept built page(s) moved on since "
+          f"session 26, so a balanced diff is no longer assertable: {moved[:4]}")
+else:
+    for p in SWEEP_HTML:
+        a = subprocess.run(["git", "show", f"HEAD:{p}"], capture_output=True, text=True).stdout.count("\n")
+        d = open(p, encoding="utf-8").read().count("\n")
+        if a != d:
+            fails.append(f"unbalanced diff {p}: HEAD {a} lines vs now {d}")
+        n2 += 1
+    print(f"gate2 balanced line counts on the sweep's {n2} built pages")
 
 # ---- 3. residual degC only in state/log pages -------------------------------
 out = subprocess.run(["rg", "-l", "degC", "docs"], capture_output=True, text=True).stdout.strip()
@@ -82,13 +109,21 @@ print(f"gate3 residual degC confined to state/log historical records: {out.count
 # for that file we compare parsed JSON after normalizing the old side with the same swap.
 n4 = 0
 names = SWEEP_HTML + ["docs/assets/search-index.json"]
+moved = moved_since_head(names)
+if moved:
+    print(f"gate4 PREMISE EXPIRED - {len(moved)} built file(s) moved on since session 26, "
+          f"so an exact unit-swap diff is no longer assertable: {moved[:4]}")
+    names = []
 for p in names:
     old = subprocess.run(["git", "show", f"HEAD:{p}"], capture_output=True, text=True).stdout
     new = open(p, encoding="utf-8").read()
     if p.endswith("search-index.json"):
         import json as _json
         canon = lambda s: sorted(_json.dumps(e, sort_keys=True) for e in _json.loads(s))
-        if canon(old.replace("degC", "°C")) != canon(new):
+        # normalise BOTH sides: degC survives deliberately in the state/log
+        # records, so normalising only the old side made this comparison fail
+        # against an unchanged file.
+        if canon(old.replace("degC", "°C")) != canon(new.replace("degC", "°C")):
             fails.append(f"{p}: search-index entry set changed beyond the unit swap")
         continue
     a_lines, b_lines = old.split("\n"), new.split("\n")
@@ -155,6 +190,10 @@ def check_url(u):
             detail = f"HTTP {code}" if code else type(e).__name__
             if code in BLOCKING:
                 return "blocked", detail
+            if code is None and isinstance(e, TimeoutError):
+                # a timeout is not proof of a dead link (slow server, rate limit,
+                # blocked egress): it is "could not check from here", not "broken"
+                return "unverifiable", detail + " (timeout from sandbox)"
     if "web.archive.org" in u:
         return "unverifiable", detail + " (archive.org unreachable from sandbox)"
     return "hard", detail

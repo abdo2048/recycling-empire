@@ -7,6 +7,8 @@
  3. Search-index delta: additions only, confined to the 5 new pages.
  4. Session-28 gate still passes (regression).
 """
+
+SCOPE = "standing"
 import json, os, re, subprocess, sys, html, posixpath
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))

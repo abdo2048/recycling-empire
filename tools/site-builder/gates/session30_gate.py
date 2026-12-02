@@ -12,6 +12,8 @@
   4. Search index: URL multiset identical to HEAD (nav-only change).
   5. Regressions: degC confined to state/log; no template junk.
 """
+
+SCOPE = "standing"
 import os, re, json, html, posixpath, subprocess, sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
