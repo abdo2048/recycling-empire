@@ -1,7 +1,19 @@
 # STATE — cigarette-butts (materials/cigarette-butts/ in recycling-empire; migrated from butt-lab 2026-11-26)
-Updated: 2026-12-02 (session 30) | Phase: 6 complete + Phase 7 (site v0.16.1; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.16.1
+Updated: 2026-12-02 (session 31) | Phase: 6 complete + Phase 7 (site v0.16.2; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.16.2
 
 ## In flight right now
+
+Session 31 (this session) - site v0.16.2 - reader-implementation pass, no research content changed:
+an external reviewer implemented the reader pass on the site itself (the pass specified in
+reviews/reader-facing-pass-2026-12-01/). Titles now name their material; every page carries a
+description, Open Graph/Twitter tags and a canonical URL; the builder writes sitemap.xml,
+robots.txt and a favicon. The wide score table no longer changes the page layout, so every page
+is the same width and the ranking keeps its On this page rail. A visible key explains the
+highlight colours and the standing label dot; every evidence highlight points at a screen-reader
+definition. The header fits a 390px phone. The diagrams were repaired (text that left its box, and
+a bare ampersand in m06 that had silently truncated that diagram's XML and hidden its sources note),
+every diagram gained a desc, and a new build gate fails the build when a label outgrows its measured
+box. The operator's screenshots exposed two regressions from the same pass; both were fixed in it.
 
 Session 30 (this session) — site v0.16.1 — you-are-here nav pass, no research content changed:
 the owner-reported "Start here" self-link closed (the dashboard's own path stop rendered as an
@@ -45,6 +57,20 @@ the own-page cref could drop its anchor like the session-30 sidebar treatment.
 
 ## Done
 
+- 2026-12-02 (session 31): **Reader-implementation pass - site v0.16.2 (no research content
+  changed).** The reader pass specified in reviews/reader-facing-pass-2026-12-01/ was implemented
+  on the site: title suffix + meta description + Open Graph/Twitter + canonical URL on all 140 pages;
+  sitemap.xml / robots.txt / favicon emitted; the wide score table no longer changes the page
+  layout (ranking.html was the only page of a different width and the only one without its rail);
+  a visible key explains the highlight colours and the standing label dot; every evidence highlight
+  has an aria-describedby definition; the figure scroller is keyboard reachable; the codes chip
+  resolves to the current material's glossary; the header fits a 390px phone. Diagram repairs: text
+  that left its box in m04/m07/one-butt, three lines off the canvas in m04, and a bare ampersand in
+  m06 that had silently truncated that diagram's XML - its sources note had never rendered; all nine
+  diagrams gained a desc; new gate figure_gate.py + figure_baseline.json. Measured after: 0 of 140
+  pages scroll sideways at 390px (was 65), the Search button is on-screen. Two regressions from this
+  same pass (per-character table headers; the hidden definitions block rendering as visible text)
+  were caught from the operator's screenshots and fixed in this session.
 - 2026-12-02 (session 30): **You-are-here nav pass — site v0.16.1 (no research content
   changed).** The dashboard's own reading-path stop renders as bold text + a "you are here"
   chip instead of a self-referential "Start here" anchor; the sidebar's current entry renders
@@ -126,6 +152,12 @@ the own-page cref could drop its anchor like the session-30 sidebar treatment.
 - 2026-11-26 (session 10): **Phase 5 complete — ranking.md + test-first list + registry corrections pass** (single self-pushed MCP commit). **ranking.md (v0.1, repo root)** scores 36 items on the six standard factors (template rubrics; no material.yaml exists, no extra columns): Table A routes — M-08 27 > M-03 26 > M-02 25 > M-01 19 > M-07 18 > INV-01 17 > M-04 15 > M-06 14 > M-05 11, every score with a one-line justification; Table B batch-02 proposals scored for comparison (P1 M01-Gate 20, P2 J-H-01-M 20, P5 F5-ED 18, P3 F3-SC 16, P4 F2-VSC 16 — components, not routes; P4's own simulation retains 98-99% of Cd/Pb in the composite); Table C all 22 cards (top: C-16 25 — flagged as a duplicate reference to M-02's source, never a separate route; C-02 Cerdia 14 = highest-value unextracted item + highest FTO risk). Convention fixed: all Product-usefulness scores are conditional on the metals ICP-MS gate (charter stop-condition); M-08 is the only route with published metals-gate data (fired bricks pass leaching + PAH gates) — hence rank 1. **Test-first list**: (1) metals ICP-MS gate on feed + streams (cheapest unlock; needs no processing line); (2) sink-pulp sheet trial — INV-01's top falsifier, opening with a 100 g float/sink run that doubles as the split-purity test; (3) M-08 0.5-2% replication matrix on LOCAL clay + local butts with per-metal leach margins. Next queue items 4-10 recorded (loop drift, M-02 QC + film, condensate GC-MS, S4 weigh, M-07 oil panel, M-04 stage-b, M-05 partner matrix). **Registry corrections pass** applied per the cards-ledger queue + M-plan resolutions: header counts line added (30 entries / 8 plans / 22 cards); tchaomegot (vessels 0.2-1500 L, not 5L->500L; residue ~0.03-0.1% B3 estimate; 99.7%/0.3% press figures marked not-in-patents; granted family FR3102075B1 + FR3102076B3 + FR3125946B1 added; status -> primary-source-read), keenat ('~200 C destroys nicotine/phenol/pesticides' removed as NOT-in-patent; claim-vs-description temperature contradiction kept; company abandonment recorded; status -> primary-source-read), terracycle (gamma disclosed-by-partner + withheld-by-design framing; UV + brand-name downgrades recorded; carrier = recycled PP; tonnage caveat; status -> primary-source-read), pyrolysis (Table 1 triplets + triacetin area-% framing + protocol + staged frame + Keenat feedstock; status -> experimentally-supported-in-source), rmit (8% measured / 10.2% calculated at 1%; leaching + PAH gates recorded; Gen-1 collapse context; status -> experimentally-supported-in-source), plus status syncs for mego / de-fenzo / unb (M-01/M-02/M-03 plan resolutions folded into disclosed/outputs/gaps/legal_status; unb patent number now BR0305004B1, expired-by-computation). Validator constraints respected: citations present for every verified status; all 30 entry IDs preserved (backup-preservation rule); evidence_notes untouched.
 
 ## Next up (in order)
+0. DONE 2026-12-02 - session 31: the reader-implementation pass is live on the site (v0.16.2). The
+   writing pass it specifies (house-style.md + page-rewrites.md + reader-glossary.csv) is still
+   UNAPPLIED to the page prose - that is the next writing session, not a build task
+0b. OPEN 2026-12-02 - session 31: merge the two F-enumerations (batch-01 F4/F5 = dense-fluid /
+   pulping vs glossary F4/F5 = biological / material incorporation); cite the batch-01 set as
+   B1-F4 / B1-F5 and state which enumeration the reader-path mapping uses (method-family-mapping.md)
 1. DONE 2026-11-24 — GitHub Pages enabled; the site is live at https://abdo2048.github.io/recycling-empire/
 2. Operator: decommission the old reader worker butt-lab.am6.workers.dev (superseded by the unified site)
 3. DONE 2026-11-30 — round-1 brief handed over and round 1 returned in full; findings.md + arbitration recorded in reviews/round-1-external-attack-review/ (accepted.md R1-F, all 15 findings accepted, R1-D retracted); MERGE LANDED session 21 — all 15 findings' fixes applied, site v0.9.0; residual: rerun_task1.sh on/after 2026-12-16; Wayback/CDX half of desk hunt (b) returned and arbitrated (R1-W; re-run >=2026-12-16 + late January). Next: the accepted.md merge plan executes over 2-3 sessions, ending in the v0.9.0 bump

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STATE.md — Cigarette butts — Recycling Empire</title>
-<meta name="description" content="Updated: 2026-12-02 (session 30) | Phase: 6 complete + Phase 7 (site v0.16.1; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.16.1 In…">
+<meta name="description" content="Updated: 2026-12-02 (session 31) | Phase: 6 complete + Phase 7 (site v0.16.2; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.16.2 In…">
 <meta property="og:type" content="website">
 <meta property="og:title" content="STATE.md — Cigarette butts — Recycling Empire">
-<meta property="og:description" content="Updated: 2026-12-02 (session 30) | Phase: 6 complete + Phase 7 (site v0.16.1; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.16.1 In…">
+<meta property="og:description" content="Updated: 2026-12-02 (session 31) | Phase: 6 complete + Phase 7 (site v0.16.2; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.16.2 In…">
 <meta property="og:url" content="https://abdo2048.github.io/recycling-empire/materials/cigarette-butts/state.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="STATE.md — Cigarette butts — Recycling Empire">
-<meta name="twitter:description" content="Updated: 2026-12-02 (session 30) | Phase: 6 complete + Phase 7 (site v0.16.1; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.16.1 In…">
+<meta name="twitter:description" content="Updated: 2026-12-02 (session 31) | Phase: 6 complete + Phase 7 (site v0.16.2; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.16.2 In…">
 <meta name="doc-root" content="../../">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,8 +36,19 @@
 <article class="content">
   <p class="kicker">Resume file</p><h1>STATE.md</h1>
   <p class="doc-sub">STATE — cigarette-butts (materials/cigarette-butts/ in recycling-empire; migrated from butt-lab 2026-11-26)</p>
-  <p class="label-key"><b>Reading the highlights:</b> <span class="lk lk-source_supported"><span>green</span> a published source states this · <span class="lk lk-ai_inference"><span>blue</span> the project’s own reasoning · <span class="lk lk-ai_proposal"><span>amber</span> an estimate still to be tested · <span class="lk lk-parameter_not_located"><span>grey</span> nobody has published it. A blue dot at the end of a paragraph marks that paragraph as the project’s own reasoning; hover any highlight or code for the full definition.</p><p>Updated: 2026-12-02 (session 30) | Phase: 6 complete + Phase 7 (site v0.16.1; desk hunt b Wayback re-run &gt;=2026-12-16 pending) | Version: v0.16.1</p>
+  <p class="label-key"><b>Reading the highlights:</b> <span class="lk lk-source_supported"><span>green</span> a published source states this · <span class="lk lk-ai_inference"><span>blue</span> the project’s own reasoning · <span class="lk lk-ai_proposal"><span>amber</span> an estimate still to be tested · <span class="lk lk-parameter_not_located"><span>grey</span> nobody has published it. A blue dot at the end of a paragraph marks that paragraph as the project’s own reasoning; hover any highlight or code for the full definition.</p><p>Updated: 2026-12-02 (session 31) | Phase: 6 complete + Phase 7 (site v0.16.2; desk hunt b Wayback re-run &gt;=2026-12-16 pending) | Version: v0.16.2</p>
 <h2 id="in-flight-right-now">In flight right now</h2>
+<p>Session 31 (this session) - site v0.16.2 - reader-implementation pass, no research content changed:
+an external reviewer implemented the reader pass on the site itself (the pass specified in
+reviews/reader-facing-pass-2026-12-01/). Titles now name their material; every page carries a
+description, Open Graph/Twitter tags and a canonical URL; the builder writes sitemap.xml,
+robots.txt and a favicon. The wide score table no longer changes the page layout, so every page
+is the same width and the ranking keeps its On this page rail. A visible key explains the
+highlight colours and the standing label dot; every evidence highlight points at a screen-reader
+definition. The header fits a 390px phone. The diagrams were repaired (text that left its box, and
+a bare ampersand in m06 that had silently truncated that diagram's XML and hidden its sources note),
+every diagram gained a desc, and a new build gate fails the build when a label outgrows its measured
+box. The operator's screenshots exposed two regressions from the same pass; both were fixed in it.</p>
 <p>Session 30 (this session) — site v0.16.1 — you-are-here nav pass, no research content changed:
 the owner-reported "Start here" self-link closed (the dashboard's own path stop rendered as an
 anchor to the page it sits on). The path block's stop 1 is now bold text + a "you are here"
@@ -78,6 +89,22 @@ cards) and root chrome self-links remain (playbook ×2, site-design ×2, home br
 the own-page cref could drop its anchor like the session-30 sidebar treatment.</p>
 <h2 id="done">Done</h2>
 <ul>
+<li>
+<p>2026-12-02 (session 31): <strong>Reader-implementation pass - site v0.16.2 (no research content
+  changed).</strong> The reader pass specified in reviews/reader-facing-pass-2026-12-01/ was implemented
+  on the site: title suffix + meta description + Open Graph/Twitter + canonical URL on all 140 pages;
+  sitemap.xml / robots.txt / favicon emitted; the wide score table no longer changes the page
+  layout (ranking.html was the only page of a different width and the only one without its rail);
+  a visible key explains the highlight colours and the standing label dot; every evidence highlight
+  has an aria-describedby definition; the figure scroller is keyboard reachable; the codes chip
+  resolves to the current material's glossary; the header fits a 390px phone. Diagram repairs: text
+  that left its box in m04/m07/one-butt, three lines off the canvas in m04, and a bare ampersand in
+  m06 that had silently truncated that diagram's XML - its sources note had never rendered; all nine
+  diagrams gained a desc; new gate figure_gate.py + figure_baseline.json. Measured after: 0 of 140
+  pages scroll sideways at 390px (was 65), the Search button is on-screen. Two regressions from this
+  same pass (per-character table headers; the hidden definitions block rendering as visible text)
+  were caught from the operator's screenshots and fixed in this session.</p>
+</li>
 <li>
 <p>2026-12-02 (session 30): <strong>You-are-here nav pass — site v0.16.1 (no research content
   changed).</strong> The dashboard's own reading-path stop renders as bold text + a "you are here"
@@ -178,8 +205,18 @@ the own-page cref could drop its anchor like the session-30 sidebar treatment.</
 </li>
 </ul>
 <h2 id="next-up-in-order">Next up (in order)</h2>
-<ol>
-<li>DONE 2026-11-24 — GitHub Pages enabled; the site is live at https://abdo2048.github.io/recycling-empire/</li>
+<ol start="0">
+<li>
+<p>DONE 2026-12-02 - session 31: the reader-implementation pass is live on the site (v0.16.2). The
+   writing pass it specifies (house-style.md + page-rewrites.md + reader-glossary.csv) is still
+   UNAPPLIED to the page prose - that is the next writing session, not a build task
+0b. OPEN 2026-12-02 - session 31: merge the two F-enumerations (<span class="gloss" tabindex="0" data-tip="batch-01 — the project's first research run (harvest, deepen, red-team, invent, synthesise). It produced the registry, the batch-01 method files and the final synthesis report.">batch-01</span> <a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F4 — biological. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F4</a>/<a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F5 — material incorporation. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F5</a> = dense-fluid /
+   pulping vs glossary <a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F4 — biological. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F4</a>/<a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F5 — material incorporation. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F5</a> = biological / material incorporation); cite the batch-01 set as
+   B1-F4 / B1-F5 and state which enumeration the reader-path mapping uses (method-family-mapping.md)</p>
+</li>
+<li>
+<p>DONE 2026-11-24 — GitHub Pages enabled; the site is live at https://abdo2048.github.io/recycling-empire/</p>
+</li>
 <li>Operator: decommission the old reader worker butt-lab.am6.workers.dev (superseded by the unified site)</li>
 <li>DONE 2026-11-30 — round-1 brief handed over and round 1 returned in full; findings.md + arbitration recorded in reviews/round-1-external-attack-review/ (accepted.md R1-F, all 15 findings accepted, R1-D retracted); MERGE LANDED session 21 — all 15 findings' fixes applied, site v0.9.0; residual: rerun_task1.sh on/after 2026-12-16; Wayback/CDX half of desk hunt (b) returned and arbitrated (R1-W; re-run &gt;=2026-12-16 + late January). Next: the accepted.md merge plan executes over 2-3 sessions, ending in the v0.9.0 bump</li>
 <li>DONE 2026-12-01 — round-2 reader-side review (minimax) arbitrated (accepted.md, all 14 ACCEPT) and MERGED session 22 — site v0.10.0; R7 step 2 landed</li>
