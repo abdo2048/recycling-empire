@@ -96,15 +96,32 @@ m = re.search(r'id="reading-path"><h2>[^<]*</h2><ol class="path">(.*?)</ol>', da
 if not m:
     fails.append("index: reading-path block missing")
 else:
-    got = [(u, html.unescape(t)) for u, t in re.findall(r'<a href="([^"]+)">([^<]+)</a>', m.group(1))]
+    # session 30: stop 1 is a non-link span ("you are here"), stops 2-10 are anchors
+    items = re.findall(r'(<li[^>]*>)(.*?)</li>', m.group(1), re.S)
+    got = []
+    for _o, it in items:
+        a = re.search(r'<a href="([^"]+)">([^<]+)</a>', it)
+        if a:
+            got.append((a.group(1), html.unescape(a.group(2))))
+        else:
+            s = re.search(r'<span class="pname">([^<]+)</span>', it)
+            got.append(("index.html", html.unescape(s.group(1)) if s else "?"))
     want = [(u, t) for u, t, _ in RP]
     if got != want:
         fails.append(f"index path order mismatch: {got[:3]}… vs {want[:3]}…")
+    blk = m.group(1)
+    if not items or 'class="here"' not in items[0][0]:
+        fails.append('index path: first stop missing class="here"')
+    if not items or 'class="yuh"' not in items[0][1]:
+        fails.append("index path: you-are-here chip missing")
+    if 'href="index.html"' in blk:
+        fails.append("index path: self-referential Start here anchor remains")
 if re.search(r"Browse every section|class=\"jcard|reading-routes|rcard", dash):
     fails.append("index: old nav devices still present")
-# sidebar order on problem.html
+# sidebar order on problem.html (session 30: the current entry is a span, not an anchor)
 side = re.search(r'aria-label="Material sections".*?</nav>', open("docs/materials/cigarette-butts/problem.html", encoding="utf-8").read(), re.S).group(0)
-side_links = re.findall(r'<a[^>]*?href="([^"]+)"[^>]*>([^<]+)</a>', side)[:len(RP)]
+raw = re.findall(r'<a[^>]*?href="([^"]+)"[^>]*>([^<]+)</a>|<span class="on"[^>]*>([^<]+)</span>', side)[:len(RP)]
+side_links = [(a or "problem.html", t1 or t2) for a, t1, t2 in raw]
 if [u for u, _ in side_links] != [u for u, _, _ in RP]:
     fails.append(f"sidebar reader-path order mismatch: {side_links}")
 # pager trail

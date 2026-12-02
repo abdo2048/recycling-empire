@@ -1,9 +1,15 @@
 # STATE — cigarette-butts (materials/cigarette-butts/ in recycling-empire; migrated from butt-lab 2026-11-26)
-Updated: 2026-12-02 (session 29) | Phase: 6 complete + Phase 7 TchaoMegot prior-art round merged (site v0.16.0; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.16.0
+Updated: 2026-12-02 (session 30) | Phase: 6 complete + Phase 7 (site v0.16.1; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.16.1
 
 ## In flight right now
 
-Session 29 (this session) — site v0.16.0 — merged the owner-relayed search-AI conversation on
+Session 30 (this session) — site v0.16.1 — you-are-here nav pass, no research content changed:
+the owner-reported "Start here" self-link closed (the dashboard's own path stop rendered as an
+anchor to the page it sits on). The path block's stop 1 is now bold text + a "you are here"
+chip, the sidebar's current entry a `<span class="on" aria-current="page">` (19 sidebar
+self-anchors removed site-wide); session28_gate gate3 parsers updated; session30_gate.py
+added; SITE-DESIGN § 7 rewritten to the shipped one-path design. — Session 29 — site
+v0.16.0 — merged the owner-relayed search-AI conversation on
 TchaoMegot / SC-CO2 (verbatim at reviews/tchaomegot-prior-art-2026-12-02/conversation-2026-12-02.md;
 claim-by-claim arbitration in the same folder). Verified against primary sources before merging:
 the 1990s Hoechst Celanese patents the FR3102180A1 search report X-cites — US5328934A (granted
@@ -32,10 +38,20 @@ when the owner/reviewer pass next opens INV-01. (4) the 12 butt-lab text.md conv
 nowhere public — an owner-side restore into butt-lab would re-enable direct text.md links; the
 folder links already cover provenance. (5) LOG ordering hygiene: session-26/27 entries sit at
 the bottom of LOG.md out of chronological order (append-only record left verbatim; session 28's
-entry restores top placement).
+entry restores top placement). (6) nav polish (session-30 census): annotate_codes still renders
+fragment-less cref self-anchors when a page cites its own code (INV-01 ×2, batch-02 ×2, M-06,
+cards) and root chrome self-links remain (playbook ×2, site-design ×2, home brand) — cosmetic;
+the own-page cref could drop its anchor like the session-30 sidebar treatment.
 
 ## Done
 
+- 2026-12-02 (session 30): **You-are-here nav pass — site v0.16.1 (no research content
+  changed).** The dashboard's own reading-path stop renders as bold text + a "you are here"
+  chip instead of a self-referential "Start here" anchor; the sidebar's current entry renders
+  as `<span class="on" aria-current="page">` (19 sidebar self-anchors removed site-wide);
+  session28_gate gate3 parsers updated; session30_gate.py added; SITE-DESIGN § 7 rewritten to
+  the shipped one-path design. Residual cosmetic self-anchors (own-code cref chips, root
+  chrome) queued.
 - 2026-12-02 (session 29): **TchaoMegot prior-art + press round — site v0.16.0.** 5 shelf
   sources added (INDEX 125 -> 130); M-05 prior-art/press blocks + row 10 + [S5]-[S9]
   (additive-only); arbitration with corrected imprecisions (filing date; manufacturing-vs-

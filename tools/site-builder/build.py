@@ -1404,9 +1404,16 @@ def build_material(mat):
     stops = [(u, t, d) for (u, t, d) in READING_PATH if _path_ok.get(u)]
     lis = ""
     for i, (u, t, d) in enumerate(stops, 1):
-        here = ' class="here"' if u == "index.html" else ""
-        lis += (f'<li{here}><span class="pnum">{i}</span><a href="{u}">{esc(t)}</a>'
-                f'<span class="pdesc"> — {esc(d)}</span></li>')
+        if u == "index.html":
+            # Session 30: the dashboard's own stop is NOT a link — a "Start here"
+            # anchor to the page it sits on read as a bug (owner report). The
+            # you-are-here chip carries the state instead.
+            lis += (f'<li class="here"><span class="pnum">{i}</span>'
+                    f'<span class="pname">{esc(t)}</span><span class="yuh">you are here</span>'
+                    f'<span class="pdesc"> — {esc(d)}</span></li>')
+        else:
+            lis += (f'<li><span class="pnum">{i}</span><a href="{u}">{esc(t)}</a>'
+                    f'<span class="pdesc"> — {esc(d)}</span></li>')
     routes = ""
     if len(stops) > 2:
         routes = ('<section class="panel" id="reading-path"><h2>Where should I start?</h2>'
@@ -1787,8 +1794,12 @@ def write_page(docpath, data, mat):
             for rel, label in rel_label_pairs:
                 pg = f"{mat.folder}/{rel}"
                 if pg in all_paths:
-                    cls = ' class="on"' if docpath == pg else ""
-                    out.append(f'<a{cls} href="{url_for(docpath, pg)}">{label}</a>')
+                    if docpath == pg:
+                        # Session 30: the current page is not a link either —
+                        # aria-current carries the state, no self-referential anchor.
+                        out.append(f'<span class="on" aria-current="page">{label}</span>')
+                    else:
+                        out.append(f'<a href="{url_for(docpath, pg)}">{label}</a>')
             return out
         nav = ('<p class="sgroup">Reader path</p>' + "".join(nav_links(READER_SECTIONS)) +
                '<p class="sgroup">Project internals</p>' + "".join(nav_links(INTERNALS_SECTIONS)))

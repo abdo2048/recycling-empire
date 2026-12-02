@@ -155,22 +155,26 @@ Every page also carries: **breadcrumbs** (Home › Cigarette butts › Methods �
 
 ## 7. The reading journey (designed path)
 
-The material dashboard is the journey's hub. Its "Start here" block prescribes one order:
+One path, ten stops — READING_PATH in tools/site-builder/build.py is the single source of
+truth (session 28; owner decision: no audience split). It drives the dashboard's numbered
+"Where should I start?" list, the sidebar's Reader path block, and a docs-style prev/next
+pager ("Reading path i of 10") on the nine non-dashboard stops:
 
-1. **Overview** (dashboard) — what this material is, its version, phase, stop-condition.
-2. **Ranking** — the verdict: Table A top routes, why M-08 leads (the only published metals-gate
-   pass), the test-first list. *If you read one page, read this.*
-3. **Final reports** — the evidence boundary in full prose (batch-01 synthesis; validation &
-   open questions).
-4. **Methods M-01…M-08** — the action plans, in ranking order, each with its status badge and
-   gap-fill chips.
-5. **INV-01** — the invented route that turns the field's missing mass balances into the
-   deliverable; its falsifier ledger and red-team placeholder (Phase 7).
-6. **Sources** — the 81-document shelf, each with metadata and archive links.
-7. **Charter, glossary, state & log** — the rules and the record.
+1. **Start here** (dashboard) — what this project is and how to read it.
+2. **The problem in five paragraphs** — what a butt is made of; why scale matters.
+3. **Health & exposure** — smoke residues, and what nobody has measured.
+4. **The metals gate** — why every route stops at the same wall.
+5. **The ICP-MS plan** — the one measurement that would lift the gate.
+6. **Ranking — the verdict** — all 36 items scored; opens with the test-first list.
+7. **The eight action plans** — executable protocols, every estimate labeled.
+8. **The invented route (INV-01)** — assembled to weigh every stream; nothing run yet.
+9. **Final reports** — what the desk study established; where the evidence stops.
+10. **Glossary** — every hard word, plainly defined (reference stop).
 
-Each step's card states what you will learn and how long it takes ("short read", "deep read"),
-so the reader can enter anywhere without losing the thread.
+The stop you are on is never a link (session 30): the dashboard renders its own stop as bold
+text plus a "you are here" chip, the sidebar marks the current page with aria-current="page",
+and the pager never points back at the page carrying it. Each list item states in one line
+what it answers, so the reader can enter anywhere without losing the thread.
 
 ## 8. Page templates
 

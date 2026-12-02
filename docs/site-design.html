@@ -282,32 +282,26 @@ so cross-links never rot.</p>
 <p>Every page also carries: <strong>breadcrumbs</strong> (Home › Cigarette butts › Methods › M-01), and
 <strong>prev/next pagers</strong> inside sequential groups (methods in registry order, sources alphabetical).</p>
 <h2 id="7-the-reading-journey-designed-path">7. The reading journey (designed path)</h2>
-<p>The material dashboard is the journey's hub. Its "Start here" block prescribes one order:</p>
+<p>One path, ten stops — READING_PATH in tools/site-builder/build.py is the single source of
+truth (session 28; owner decision: no audience split). It drives the dashboard's numbered
+"Where should I start?" list, the sidebar's Reader path block, and a docs-style prev/next
+pager ("Reading path i of 10") on the nine non-dashboard stops:</p>
 <ol>
-<li><strong>Overview</strong> (dashboard) — what this material is, its version, phase, stop-condition.</li>
-<li>
-<p><strong>Ranking</strong> — the verdict: Table A top routes, why M-08 leads (the only published metals-gate
-   pass), the test-first list. <em>If you read one page, read this.</em></p>
-</li>
-<li>
-<p><strong>Final reports</strong> — the evidence boundary in full prose (batch-01 synthesis; validation &amp;
-   open questions).</p>
-</li>
-<li>
-<p><strong>Methods M-01…M-08</strong> — the action plans, in ranking order, each with its status badge and
-   gap-fill chips.</p>
-</li>
-<li>
-<p><strong>INV-01</strong> — the invented route that turns the field's missing mass balances into the
-   deliverable; its falsifier ledger and red-team placeholder (Phase 7).</p>
-</li>
-<li>
-<p><strong>Sources</strong> — the 81-document shelf, each with metadata and archive links.</p>
-</li>
-<li><strong>Charter, glossary, state &amp; log</strong> — the rules and the record.</li>
+<li><strong>Start here</strong> (dashboard) — what this project is and how to read it.</li>
+<li><strong>The problem in five paragraphs</strong> — what a butt is made of; why scale matters.</li>
+<li><strong>Health &amp; exposure</strong> — smoke residues, and what nobody has measured.</li>
+<li><strong>The metals gate</strong> — why every route stops at the same wall.</li>
+<li><strong>The ICP-MS plan</strong> — the one measurement that would lift the gate.</li>
+<li><strong>Ranking — the verdict</strong> — all 36 items scored; opens with the test-first list.</li>
+<li><strong>The eight action plans</strong> — executable protocols, every estimate labeled.</li>
+<li><strong>The invented route (INV-01)</strong> — assembled to weigh every stream; nothing run yet.</li>
+<li><strong>Final reports</strong> — what the desk study established; where the evidence stops.</li>
+<li><strong>Glossary</strong> — every hard word, plainly defined (reference stop).</li>
 </ol>
-<p>Each step's card states what you will learn and how long it takes ("short read", "deep read"),
-so the reader can enter anywhere without losing the thread.</p>
+<p>The stop you are on is never a link (session 30): the dashboard renders its own stop as bold
+text plus a "you are here" chip, the sidebar marks the current page with aria-current="page",
+and the pager never points back at the page carrying it. Each list item states in one line
+what it answers, so the reader can enter anywhere without losing the thread.</p>
 <h2 id="8-page-templates">8. Page templates</h2>
 <ul>
 <li>
