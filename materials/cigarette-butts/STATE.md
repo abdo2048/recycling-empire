@@ -1,30 +1,27 @@
 # STATE — cigarette-butts (materials/cigarette-butts/ in recycling-empire; migrated from butt-lab 2026-11-26)
-Updated: 2026-12-02 (session 26) | Phase: 6 complete + Phase 7 measurement-plan session merged (site v0.14.0; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.14.0
+Updated: 2026-12-02 (session 27) | Phase: 6 complete + Phase 7 judge-correction pass merged (site v0.14.1; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.14.1
 
 ## In flight right now
-Session 26 (this session) merged the degC -> °C body-wide sweep (229 conversions across 15 source
-files: all eight M-plans, _cards, ranking, INV-01, four SOURCE.md notes; numeric set-equality per
-file vs HEAD; every built diff a pure unit swap — gates: balanced 137/137 line diff on 17 built
-files, exact-diff check, search-index entry set unchanged modulo serialization, local links
-291/291 resolve; °C is now site-wide EXCEPT the STATE/LOG historical records, which keep degC
-deliberately as records) and the ICP-MS plan page (icp-ms-plan.md -> icp-ms-plan.html): the
-concrete protocol for ranking test-first item 1 — analytes Cd/Pb/As/Hg + Cr/Ni/Se plus the
-Ni/Cu/Zn/Mn/Fe enrichers free on the same scan; 9-row sample table (feed first — no processing
-line needed); detection-limit arithmetic against the litter anchors (MDL <= 5 ng/g for
-Cd/As/Pb = 24-1,726x headroom below the documented floors; Hg MDL <= 1 ng/g sees the 2.5 ng/g
-floor 2.5x over, and 10%-of-floor sensitivity needs <= 0.25 ng/g — stated as the plan's thin
-margin, with the mass balance as the partner check); QC block (blank/CRM 80-120%/spike 70-130%/
-RPD <= 20%, all ai_proposal, lab QA governs); six decision rules (gate lift = characterisation
-exists; product claims still wait on a limit set = parameter_not_located; concentration-sizing
-rule; the corpus's first measured metals mass balance, closure >= 70% proposal; mercury
-thin-margin rule; anchor-supersession rule); § 3 desk calculation of expected mg per 10 kg feed
-(9-98 mg of gate metals, < 0.001 wt%) — this settles INV-01 falsifier 4's "cheap desk
-calculation" ask; the falsifier LEDGER row itself is untouched (update queued, see below). Four
-plan falsifiers; standard methods named for lab communication (EPA 3052 / 6020B / 7473,
-ISO 17294-2, selection ai_inference); page status `proposed` (builder now honors explicit
-`status: proposed` in a document's meta block — only this page sets it). Builder wiring: page
-map, reader-path entry, dashboard journey card, test-first reading-route card. Cross-links:
-metals-gate Next line and ranking test-first item 1 now point to the plan.
+Session 27 (this session) is the judge-correction pass on session 26's deliverables. Verification
+BEFORE touching anything (all re-run independently, not trusted from the commit message): sweep
+accounting exact per file (pre °C + pre degC = post °C; 229/229 source occurrences), numeric
+set-equality all 15 swept files PASS, built pages pure unit swaps plus the claimed link-rot heals,
+all seven M-row ties verbatim (M-01 r11, M-02 r9, M-03 r8, M-04 r10, M-05 r6, M-06 r10, M-07 r4),
+and the plan's desk arithmetic recomputed and confirmed (§ 3 table ×10 kg, 9.325-98.663 mg gate
+total, <0.001 wt%, 0.5 g -> 50 mL digestion arithmetic, every MDL headroom ratio, the mercury
+60%/98.8% thin-margin pair). Six defects found and fixed in icp-ms-plan.md: (1) § 2's enricher
+multiplier "thousands of times the gate metals" was false for the copper/lead and manganese/lead
+pairs — replaced with computed anchors (copper 4.29-12.29 µg/g overlaps lead's 0.65-8.63 mg/kg;
+iron 79.01-244.97 µg/g runs 118-1,531× cadmium's 0.16-0.67 µg/g, computed from [S3]); (2) § 3's
+"grams-scale" contradicted its own 9-98 mg total — now "milligram scale"; (3) § 5's solid-
+equivalent of the 0.001-0.05 µg/L solution range is 0.1-5 ng/g, not "~1-5" (lower bound 10× off;
+the requirement MDL <= 5 ng/g is unchanged, so no decision flips); (4) § 8's "9 solid samples +
+1 water composite" corrected to the table's actual 8 classes (7 solid + 1 water); (5) sources S5
+and S7 were listed but never cited — [S7] now sits on the new B1-precedent note in § 4 and [S5]
+on rule 3's metals-mobility sentence, restoring the metals-gate page's complete-citation
+convention; (6) the same off-by-one fixed here ("8-row sample table") and in LOG. Session 26's
+merged content is otherwise accepted as delivered: sweep, wiring, cross-links, link heals,
+Proposed status, search-index delta (843 -> 855, zero removals) all verified correct.
 Open queue, in order: (1) FINDING, PARTLY FIXED THIS SESSION, owner decision still needed for the rest — butt-lab
 archive link rot: the external-link census found 29 hard-404 links into github.com/abdo2048/butt-lab
 (13 blob page links, 14 raw text.md links, 2 tree links). 13 of them are HEALED in this session:
@@ -47,6 +44,20 @@ double-escaped &amp; in web.archive.org CDX links — archival records, left ver
 
 ## Done
 
+- 2026-12-02 (session 27): **Judge-correction pass on session 26 — site v0.14.1.** Independent
+  re-verification of the sweep (229/229 per-file occurrence accounting; numeric set-equality all
+  15 files; built pages pure unit swaps + 13 link heals; ties list verbatim) and of the ICP-MS
+  plan's arithmetic (§ 3 ×10 kg table, 9.325-98.663 mg total, <0.001 wt%, digestion arithmetic,
+  all MDL headroom ratios, mercury 60%/98.8% margins — all confirmed). Six defects fixed in
+  icp-ms-plan.md: § 2 multiplier claim → computed anchors (Cu overlaps Pb; Fe 118-1,531× Cd);
+  § 3 "grams-scale" → "milligram scale"; § 5 solid-equivalent ~1-5 → ~0.1-5 ng/g; § 8 "9 solid
+  samples" → 8 classes (7 solid + 1 water); S5+S7 now cited in body (B1-precedent note;
+  metals-mobility sentence); plus the 8-row record fix in STATE/LOG. Gates re-run after rebuild:
+  plan gate ALL PASS; sweep gate checks 1-3 + 5 PASS (15 files numeric-clean, degC confined to
+  state/log, links as recorded); its search-index sub-check flagged only the session's own
+  re-edited pages — entry multiset unchanged 855 -> 855 with zero additions/removals (verified),
+  only the re-edited pages' entry text updated: expected for a content session, not a unit-swap
+  regression. Search-index entry set unchanged (855).
 - 2026-12-02 (session 26): **degC -> °C sweep + the ICP-MS plan landed — site v0.14.0.** Sweep:
   229 conversions in 15 files (M-01..M-08, _cards, ranking, INV-01, 4 SOURCE.md notes); numeric
   set-equality per file vs HEAD; built diffs pure unit swaps (17 files, 137/137 lines);

@@ -79,9 +79,10 @@ anchors Ni in beach butts; Cr and Se have no litter anchor in the corpus at all 
 §4 would give the project its first numbers for them. [S3]
 
 **Five enrichers — free with the same run.** The 2017 study also reports iron (Fe), copper (Cu),
-zinc (Zn) and manganese (Mn) in the same butts, at concentrations thousands of times the gate
-metals; measuring them costs nothing extra once the instrument runs, and their higher masses make
-the mass balance (§7) easier to close. [S3]
+zinc (Zn) and manganese (Mn) in the same butts — copper's 4.29–12.29 µg/g overlaps lead's
+0.65–8.63 mg/kg, while iron's 79.01–244.97 µg/g runs 118–1,531× cadmium's 0.16–0.67 µg/g
+(computed from [S3]); measuring them costs nothing extra once the instrument runs, and their
+higher masses make the mass balance (§7) easier to close. [S3]
 
 **Standard methods, named so the team and the lab speak the same language.** The selections below
 are `ai_inference` — mainstream, accredited choices, not the only ones; the lab's own
@@ -136,8 +137,8 @@ It may not: local smoking mixtures, climates and collection streams differ. That
 precisely what the feed measurement in §4 tests, which is why the plan measures the feed first and
 lets its numbers supersede this table. [S3] [S4]
 
-What the table already says, before any lab runs: the gate metals ride in grams-scale against a
-10 kg batch — small enough to miss, large enough to matter for a product claim — and the four
+What the table already says, before any lab runs: the gate metals ride at milligram scale against
+a 10 kg batch — small enough to miss, large enough to matter for a product claim — and the four
 gate metals together are predicted at roughly 9–98 mg per 10 kg feed, i.e. under 0.001 wt% of the
 feed even at the ceiling. [S6]
 
@@ -170,6 +171,9 @@ Notes, each `ai_proposal`:
   pulp stream → P2, its concentrated-hazardous-solids stream → C1, its char stream → C2, its
   process liquor → W1. Sampling those five on the invention's first run is what lets §7 close a
   mass balance around the whole route. [S6]
+- **B1 extends the one published precedent**: M-08's fired bricks are the corpus's only
+  ICP-MS-assayed fired product; the plan's brick row repeats that assay on the team's local feed.
+  [S7]
 - **Blind duplicates**: the lab should receive the replicate aliquots unlabelled as replicates,
   coded by the team, so the lab cannot unconsciously match them.
 
@@ -179,7 +183,7 @@ Routine solution-phase detection limits for these elements on a modern ICP-MS in
 are around 0.001–0.05 µg/L of digest `ai_inference` (instrument- and lab-specific; the lab's own
 verified MDL governs). With 0.5 g digested into 50.0 mL, every 1 µg/g in the solid becomes
 10 µg/L in the solution — arithmetic, shown: (0.5 g × 1 µg/g) / 0.050 L = 10 µg/L. So the solid
-equivalent of a routine solution limit is ~1–5 ng/g. The requirement this plan sets, and the room
+equivalent of a routine solution limit is ~0.1–5 ng/g. The requirement this plan sets, and the room
 it leaves against the documented litter levels:
 
 | Metal | Required solid-basis MDL | Documented litter floor–ceiling | Headroom below floor | Detect 10% of floor? |
@@ -236,7 +240,8 @@ governs and supersedes:
    streams (C1, C2) read high, the corpus's routing prediction — wet stages don't remove bound
    metals, so they concentrate in the waste streams — is confirmed with magnitudes. [S6] If a
    product stream reads high, that route's product rows re-total in the ranking under a worse
-   metals expectation. [S8]
+   metals expectation. [S8] The shelf's metals-mobility set (smoked-vs-virgin enrichment,
+   leaching, landfill leachate) is the surrounding literature for this routing. [S5]
 4. **The first measured metals mass balance.** For each metal: feed mass × feed concentration =
    Σ (each stream's mass × its concentration) + residual. Report the closure ratio.
    `ai_proposal`: closure ≥ 70% accepted, < 70% triggers a sampling/preservation review before any
@@ -260,7 +265,8 @@ research authorizes none of it — the charter binds this page like every other.
 **Cost and turnaround:** `parameter_not_located` — the corpus has no verified pricing. The metals
 gate describes the test as "a routine commercial assay", and §2's analyte list is one standard
 multi-element scan plus one mercury run per sample. [S9] What to ask the lab for: a quote for the
-§4 sample list (9 solid samples + 1 water composite + duplicates + QC materials) with the §5 MDL
+§4 sample list (8 samples — 7 solid classes + 1 water composite — at the stated replicates, plus
+duplicates and QC materials) with the §5 MDL
 requirements and §6 QC block stated in the purchase order, so quotes are comparable and the MDL
 promises are contractual.
 
