@@ -453,3 +453,7 @@ figure.figwrap .figscroll svg { display: block; width: 100%; min-width: 900px; h
   #searchbtn { padding: .3rem .55rem; }
 }
 .footnav { font-size: .85rem; }
+
+/* long code lines must never widen a page: the block scrolls, the page does not */
+.content pre { overflow-x: auto; max-width: 100%; }
+.content pre code { overflow-wrap: normal; word-break: normal; }
