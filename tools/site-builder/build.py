@@ -2027,6 +2027,24 @@ def main():
     sm.append("</urlset>")
     with open(os.path.join(DOCS, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(chr(10).join(sm) + chr(10))
+    # ---- llms.txt: the machine map for any agent that reads the deployed site ----
+    # Two levels: the site-level map at the repository root, then one map per
+    # material. The published file is their concatenation, so opening material #2
+    # adds its map and changes nothing else. {{SITE_URL}} is replaced with the
+    # live base URL, so the file never hard-codes a stale host.
+    _llms_parts = []
+    _site_llms = os.path.join(REPO, "llms.txt")
+    if os.path.exists(_site_llms):
+        _llms_parts.append(read(_site_llms))
+    for _m in MATS:
+        _llms = os.path.join(_m.abs, "llms.txt")
+        if os.path.exists(_llms):
+            _llms_parts.append(read(_llms))
+    if _llms_parts:
+        _txt = ("\n\n---\n\n").join(p.strip() for p in _llms_parts)
+        _txt = _txt.replace("{{SITE_URL}}", site_base_url)
+        with open(os.path.join(DOCS, "llms.txt"), "w", encoding="utf-8") as f:
+            f.write(_txt + chr(10))
     with open(os.path.join(DOCS, "robots.txt"), "w", encoding="utf-8") as f:
         f.write("User-agent: *" + chr(10) + "Allow: /" + chr(10) + "Sitemap: " + site_base_url + "sitemap.xml" + chr(10))
 

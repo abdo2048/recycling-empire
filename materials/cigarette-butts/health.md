@@ -6,7 +6,7 @@ metals as a gate to be passed. Here it is assembled as a subject, with one bound
 anything else: **everything measured on this shelf is a hazard picture of the environment (litter,
 leachate, soil, water) — none of it is a measurement of a person.** A hazard becomes a risk only
 through a route, a dose and a duration, and on those three words the shelf is silent.
-[ai_inference]
+`ai_inference`
 
 ## What the shelf actually measures
 
@@ -14,27 +14,27 @@ The measurements fall into three groups, each with its basis carried:
 
 - **Metals in littered butts (solid phase).** Field butts from the Persian Gulf coast: Cd
   0.16–0.67 µg/g and As 0.12–0.48 µg/g, wet basis as published with moisture unstated.
-  [source_supported] The same coastline's companion study: Hg 0.0025–0.086 mg/kg and Pb
-  0.65–8.63 mg/kg of butt material. [source_supported] A pooled sample of 16 discarded butts in
+  `source_supported` The same coastline's companion study: Hg 0.0025–0.086 mg/kg and Pb
+  0.65–8.63 mg/kg of butt material. `source_supported` A pooled sample of 16 discarded butts in
   Urbino, Italy measured Hg at 0.0502 µg/g in the solid filter; Cd, Pb and As were below
-  quantification in that sample. [source_supported] Smoked filters carry more metals than virgin
+  quantification in that sample. `source_supported` Smoked filters carry more metals than virgin
   ones — enrichment factors up to 90-fold in lab-controlled brand comparisons — so the smoking
-  itself loads the filter. [source_supported]
+  itself loads the filter. `source_supported`
 - **Leaching to water.** Smoked litter soaked in simulated rainwater (pH 4–6, separate 1/7/34-day
   soaks, ~2 g material per 100 mL) released Pb at 1.12–1.42 µg/g of starting material, while Cd
-  stayed below detection at 1 day and reached 0.149 µg/g by day 7. [source_supported] In the same
+  stayed below detection at 1 day and reached 0.149 µg/g by day 7. `source_supported` In the same
   Urbino study, Hg was below detection in every batch and column leaching test — a nondetect,
-  which is not the same as a proven zero release. [source_supported] Rain-pre-leached butts still
+  which is not the same as a proven zero release. `source_supported` Rain-pre-leached butts still
   released 0.16 mg/g of nicotine after 24 hours in standing water, above EU effluent thresholds.
-  [source_supported] In a landfill-leachate pilot, adding 0.76 wt% freshly smoked butts raised
+  `source_supported` In a landfill-leachate pilot, adding 0.76 wt% freshly smoked butts raised
   total heavy-metal concentrations in the leachate by 4.8% (the dose response is non-linear);
-  liquid-phase values are reported on an mg/L leachate basis, not per butt. [source_supported]
+  liquid-phase values are reported on an mg/L leachate basis, not per butt. `source_supported`
 - **Plastic fragments.** The filter does not biodegrade in ordinary environments; it fragments
   into microfibers — more than 15,000 strands per filter, with one estimate putting the release
-  reaching aquatic environments at about 10.3 million tonnes per year. [source_supported]
+  reaching aquatic environments at about 10.3 million tonnes per year. `source_supported`
   Reviews of cigarette-butt-derived microplastics document altered behaviour, reduced survival
   and bioaccumulation in exposed aquatic species — animal toxicology, again, not human data.
-  [source_supported]
+  `source_supported`
 
 ## The exposure routes a reader will ask about
 
@@ -44,18 +44,18 @@ environmental pathway is anchored, the human end is not.
 - **Handling butts** (litter pickers, sanitation workers, collection volunteers): the process
   plans treat nicotine as a real handling hazard — M-03's dark liquor carried a **measured**
   nicotine concentration of 35.4 g/L, described as dermally acutely toxic, and M-02's safety
-  notes state that nicotine is acutely toxic through skin contact. [source_supported] What no
+  notes state that nicotine is acutely toxic through skin contact. `source_supported` What no
   source on this shelf provides is any measured dose for a person who picks up or sorts butts.
-  [parameter_not_located]
+  `parameter_not_located`
 - **Leaching to drinking or bathing water:** nicotine in urban waters is a published, measured
-  phenomenon (the Berlin field study behind this corpus's mass divisor), [source_supported] but
+  phenomenon (the Berlin field study behind this corpus's mass divisor), `source_supported` but
   the shelf holds no measurement connecting butt leachate to a tap, a shower or a swimmer.
-  [parameter_not_located]
+  `parameter_not_located`
 - **Microplastic ingestion or inhalation:** microfibers from butts are documented as an
-  environmental exposure for aquatic species; [source_supported] a human intake number specific
-  to cigarette-butt fibers does not exist on this shelf. [parameter_not_located]
-- **Food-chain transfer:** bioaccumulation is documented in exposed species; [source_supported]
-  a butt-specific human dietary exposure estimate is not. [parameter_not_located]
+  environmental exposure for aquatic species; `source_supported` a human intake number specific
+  to cigarette-butt fibers does not exist on this shelf. `parameter_not_located`
+- **Food-chain transfer:** bioaccumulation is documented in exposed species; `source_supported`
+  a butt-specific human dietary exposure estimate is not. `parameter_not_located`
 
 ## What is not here at all
 
@@ -64,18 +64,18 @@ anywhere on this shelf — no biomonitoring, no occupational cohort, no case ser
 clinical literature on tobacco waste itself is essentially absent from the public record this
 corpus could reach; the closest shelf item is a healthcare-waste life-cycle assessment that
 reports human-toxicity impact categories for hospital waste streams — a related system, not butt
-exposure. [source_supported] Third, the well-studied health effects of *smoking* are a third
+exposure. `source_supported` Third, the well-studied health effects of *smoking* are a third
 evidence matrix (tobacco/smoke composition data), which the round-1 review deliberately kept
 misuse-flagged: they describe smoke, not littered butts, and are not extended to butt handling
-here. [ai_inference]
+here. `ai_inference`
 
 ## The boundary this project enforces
 
 The charter's metals stop-condition, verbatim: "Cd/Pb/As/Hg uncharacterised means the route is
-on hold." [source_supported] In its operational form, a route whose product has uncharacterised
+on hold." `source_supported` In its operational form, a route whose product has uncharacterised
 cadmium, lead, arsenic or mercury is blocked for product-facing work — which is also why nothing
 on this site makes a product-facing health or safety claim, and why the litter-matrix anchors
-above must not be cited as characterisations of any process stream. [ai_inference] Hazard data
+above must not be cited as characterisations of any process stream. `ai_inference` Hazard data
 from litter is not a risk statement about a person; the dose, the route and the duration are
 `parameter_not_located` — and naming what to measure is this project's honest output, starting
 from the [test-first list](ranking.html#test-first-for-the-team) and the

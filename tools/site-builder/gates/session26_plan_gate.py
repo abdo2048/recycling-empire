@@ -9,6 +9,8 @@
     Next line, ranking test-first item.
  5. Local links on the new page resolve; search 'cadmium' still returns metals-gate first.
 """
+
+SCOPE = "standing"
 import os, re, json, subprocess, sys, html as H
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
@@ -46,6 +48,10 @@ if not (45 <= lead_words <= 70):
 # labels: only inside chips/labels allowed — remove labeled elements, then search bare words
 body = re.search(r"<main.*?</main>", pg, re.S).group(0)
 body = re.sub(r'<(span|em|strong|mark|sup)[^>]*class="[^"]*(tag|hl|chip|lbl|cite)[^"]*"[^>]*>.*?</\1>', " ", body, flags=re.S)
+# the reader pass (session 31) added a visually-hidden definition block to every
+# page (<div class="sr">) that spells out the four labels for screen readers.
+# It is not reader-visible, so it is not a bare label in the body.
+body = re.sub(r'(?is)<div class="sr">.*?</div>', " ", body)
 body = re.sub(r"<(td|th)[^>]*>[^<]*</\1>", " ", body)  # table cells: chips already removed above
 strip = H.unescape(re.sub(r"<[^>]+>", " ", body)).lower()
 for lab in ["source supported", "ai inference", "ai proposal", "parameter not located"]:

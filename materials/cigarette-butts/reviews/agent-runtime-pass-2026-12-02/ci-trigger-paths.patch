@@ -1,0 +1,26 @@
+The GitHub App this project is pushed through cannot write files under .github/workflows
+(GitHub returns 403 "Resource not accessible by integration" for that path), so this one-line
+trigger extension is prepared here instead of applied.
+
+Apply it with:
+
+    git apply materials/cigarette-butts/reviews/agent-runtime-pass-2026-12-02/ci-trigger-paths.patch
+
+or edit .github/workflows/site.yml by hand:
+
+    on:
+      push:
+        paths:
+          - "materials/**"
+          - "tools/**"
+          - "llms.txt"
+          - "PLAYBOOK.md"
+          - "SITE-DESIGN.md"
+          - "START-A-NEW-MATERIAL.md"
+          - ".github/workflows/site.yml"
+
+Why it matters: the site is rendered from materials/ AND from the root documents the builder
+publishes. Today a change to PLAYBOOK.md, SITE-DESIGN.md, START-A-NEW-MATERIAL.md or llms.txt does
+not rebuild docs/, so the live site keeps serving the old version of that page until something
+else triggers a build. llms.txt is the newest member of that list: until this patch lands, the
+published /llms.txt is only refreshed when a material or a builder file changes too.

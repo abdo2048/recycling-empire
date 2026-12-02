@@ -16,6 +16,8 @@ because a longer label in the same box is exactly how the text got clipped.
 
 Run from the repo root:  python3 tools/site-builder/gates/figure_gate.py
 """
+
+SCOPE = "standing"
 import html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

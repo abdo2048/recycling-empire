@@ -6,6 +6,10 @@ Case 1 (cigarette butts) currently lives in the [butt-lab](https://github.com/ab
 
 Hand this file plus [START-A-NEW-MATERIAL.md](START-A-NEW-MATERIAL.md) to any AI with internet and file access. It runs one material through the phases below, inside one folder, updating one state file. That is the whole contract.
 
+## Before anything else
+
+Read [AGENTS.md](AGENTS.md) first: the map of this repository, the invariants that must not be broken, the traps in the corpus that cost real defects, and the session protocol (build, check, record, version, PR).
+
 ## Golden rules
 
 1. **One repo, one site.** All materials live in `materials/<slug>/` of this repository. One build, one deploy, one URL; all materials browsable, with search across materials.

@@ -1,7 +1,26 @@
 # STATE — cigarette-butts (materials/cigarette-butts/ in recycling-empire; migrated from butt-lab 2026-11-26)
-Updated: 2026-12-02 (session 31) | Phase: 6 complete + Phase 7 (site v0.16.2; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.16.2
+Updated: 2026-12-02 (session 32) | Phase: 6 complete + Phase 7 (site v0.16.3; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.16.3
 
 ## In flight right now
+
+Session 32 (this session) - site v0.16.3 - the agent layer, no research content changed:
+the repository now carries three files for any AI that works on it. AGENTS.md (root) orients a
+new agent: the map, the invariants by reference, the traps that cost real defects, and the
+session protocol. llms.txt (root + one per material) is the machine map of the deployed site,
+published at /llms.txt by the builder: the material index, the reading path, the reference
+pages, and a pointer to the charter that defines the labels - no claim is restated, so the map
+cannot drift. tools/session_check.py is one command that says whether a session may ship: it
+builds the site, runs every gate, checks that material.yaml and STATE.md agree on the version,
+that LOG.md records the session, that no evidence label stands alone in the built site, and that
+the machine map exists for every material. The first run found a real defect: 23 bare
+[source_supported] style tokens on the health page, which rendered as literal text; health.md
+now writes the labels in the backtick form the builder turns into a chip, and the page renders
+like the rest of the site (the claim is coloured, the label is a dot with a tooltip). Three
+gates were also repaired: the plan gate now knows the hidden definition block the reader pass
+added, the sweep gate declares its premise and stops failing once the tree has moved on, and
+the CI trigger gap (the root documents the site is rendered from are not in the workflow's
+path filter) is recorded as a one-line patch for the owner, because the GitHub App cannot
+write .github/workflows.
 
 Session 31 (this session) - site v0.16.2 - reader-implementation pass, no research content changed:
 an external reviewer implemented the reader pass on the site itself (the pass specified in
@@ -56,6 +75,16 @@ cards) and root chrome self-links remain (playbook ×2, site-design ×2, home br
 the own-page cref could drop its anchor like the session-30 sidebar treatment.
 
 ## Done
+
+- 2026-12-02 (session 32): **Agent layer - site v0.16.3 (no research content changed).**
+  AGENTS.md (root) written as the single entry point for a new agent; llms.txt published at the
+  site root (composed by the builder from a site-level file plus one map per material);
+  tools/session_check.py added as the one-command session check (build + gates + version +
+  records + label rule + artifacts). Found and fixed on the way: 23 bare label tokens on the
+  health page (now chips); a stale bare-label rule in the session-26 plan gate; a one-sided
+  normalisation bug in the sweep gate search-index check; a link timeout counted as a broken
+  link; a CI trigger gap (the root documents the site is built from are not in the workflow's path
+  filter) left as a patch, because the GitHub App cannot write .github/workflows.
 
 - 2026-12-02 (session 31): **Reader-implementation pass - site v0.16.2 (no research content
   changed).** The reader pass specified in reviews/reader-facing-pass-2026-12-01/ was implemented
@@ -158,6 +187,10 @@ the own-page cref could drop its anchor like the session-30 sidebar treatment.
 0b. OPEN 2026-12-02 - session 31: merge the two F-enumerations (batch-01 F4/F5 = dense-fluid /
    pulping vs glossary F4/F5 = biological / material incorporation); cite the batch-01 set as
    B1-F4 / B1-F5 and state which enumeration the reader-path mapping uses (method-family-mapping.md)
+0c. OPEN 2026-12-02 - session 32: the agent layer landed (AGENTS.md, published llms.txt,
+   tools/session_check.py). The owner call: whether session_check.py should also run in CI.
+   It is not wired in without that decision - the link check needs network, and a failing gate
+   in CI would block a merge that only touches prose.
 1. DONE 2026-11-24 — GitHub Pages enabled; the site is live at https://abdo2048.github.io/recycling-empire/
 2. Operator: decommission the old reader worker butt-lab.am6.workers.dev (superseded by the unified site)
 3. DONE 2026-11-30 — round-1 brief handed over and round 1 returned in full; findings.md + arbitration recorded in reviews/round-1-external-attack-review/ (accepted.md R1-F, all 15 findings accepted, R1-D retracted); MERGE LANDED session 21 — all 15 findings' fixes applied, site v0.9.0; residual: rerun_task1.sh on/after 2026-12-16; Wayback/CDX half of desk hunt (b) returned and arbitrated (R1-W; re-run >=2026-12-16 + late January). Next: the accepted.md merge plan executes over 2-3 sessions, ending in the v0.9.0 bump
