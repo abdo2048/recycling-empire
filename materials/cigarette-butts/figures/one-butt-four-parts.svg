@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1330" role="img" aria-label="Diagram: what a cigarette butt is made of, and why each part is hard to recycle" font-family="Inter, sans-serif">
-  <title>One cigarette butt, four parts — and why each part is hard to recycle</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1330" role="img" aria-describedby="one-butt-four-parts-desc" aria-label="Diagram: what a cigarette butt is made of, and why each part is hard to recycle" font-family="Inter, sans-serif">
+  <title>One cigarette butt, four parts — and why each part is hard to recycle</title><desc id="one-butt-four-parts-desc">A cigarette butt splits into four parts — a cellulose acetate filter of about 62% of the weight, paper 20%, tobacco 18% and ash — each card giving why that part is hard to recycle, ending with the ash, where the metals concentrate and no method has measured them.</desc>
   <defs>
     <marker id="arrD1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#5C6B62"/>
@@ -56,7 +56,7 @@
   <text x="500" y="1008" font-size="19" fill="#1F2A24">cook produced.</text>
 
   <!-- ash box -->
-  <rect x="1110" y="840" width="350" height="200" rx="14" fill="#FDF3E7" stroke="#E4B85C" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <rect x="1110" y="840" width="350" height="224" rx="14" fill="#FDF3E7" stroke="#E4B85C" stroke-width="1.5" stroke-dasharray="7 5"/>
   <text x="1136" y="876" font-size="15" font-weight="700" letter-spacing="1.5" fill="#9A5B14">THE SMALL PART THAT</text>
   <text x="1136" y="898" font-size="15" font-weight="700" letter-spacing="1.5" fill="#9A5B14">BLOCKS EVERYTHING</text>
   <text x="1136" y="932" font-size="22" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">The ash — the unmeasured part</text>

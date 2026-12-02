@@ -56,29 +56,49 @@
     var el = e.target && e.target.closest ? e.target.closest("[data-tip]") : null;
     if (el) { tipShow(el); } else { tipHide(); }
   }, { passive: true });
-  window.addEventListener("scroll", function () { if (tipEl) tipShow(tipEl); }, { passive: true });
+  var tipRaf = 0;
+  window.addEventListener("scroll", function () {
+    if (!tipEl || tipRaf) return;
+    tipRaf = requestAnimationFrame(function () { tipRaf = 0; tipShow(tipEl); });
+  }, { passive: true });
   window.addEventListener("resize", tipHide);
   Array.prototype.forEach.call(document.querySelectorAll("[data-tip][title]"), function (el) {
     el.removeAttribute("title");
   });
+
+  /* ---------- the shortcut hint matches the platform ---------- */
+  var kbd = document.querySelector("#searchbtn kbd");
+  if (kbd && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "")) kbd.textContent = "⌘ K";
 
   /* ---------- footer codes chip: what M-01 / INV-01 / C-14 / P2 mean ---------- */
   var legend = document.querySelector("footer .legend");
   if (legend && !legend.querySelector("a.codes-chip")) {
     var chip = document.createElement("a");
     chip.className = "chip chip-slate codes-chip";
-    chip.href = ROOT + "materials/cigarette-butts/glossary.html#codes-on-this-site";
+    // the chip must point at the glossary of the material you are IN: with a
+    // second material live, the hardcoded path sent every reader to cigarette
+    // butts
+    var mm = (location.pathname || "").match(/\/materials\/([a-z0-9\-]+)\//);
+    if (!mm) return;                       // site-level pages have no codes
+    chip.href = ROOT + "materials/" + mm[1] + "/glossary.html#codes-on-this-site";
     chip.setAttribute("data-tip", "M-01..M-08 action plans · INV-01 inventions · C-01..C-22 registry cards · P1..P5 batch-02 proposals · S1-S5 INV-01 output streams · F0-F5 process families · superscript numbers = that page's sources — full table on the Glossary page");
     chip.textContent = "Codes: what M-01, INV-01, C-14, P2 mean";
     legend.appendChild(chip);
   }
 
   /* ---------- R9: on mobile the section nav starts collapsed ---------- */
-  if (window.matchMedia && window.matchMedia("(max-width: 860px)").matches) {
+  var narrow = window.matchMedia && window.matchMedia("(max-width: 860px)");
+  function collapseNarrow() {
+    if (!narrow || !narrow.matches) return;
     Array.prototype.forEach.call(document.querySelectorAll("details.secdisc"), function (d) {
-      d.removeAttribute("open");
+      if (!d.dataset.userToggled) d.removeAttribute("open");
     });
   }
+  collapseNarrow();
+  if (narrow && narrow.addEventListener) narrow.addEventListener("change", collapseNarrow);
+  Array.prototype.forEach.call(document.querySelectorAll("details.secdisc"), function (d) {
+    d.addEventListener("toggle", function () { d.dataset.userToggled = "1"; });
+  });
 
   /* ---------- wide tables: pin the second (identity) column too ----------
      CSS pins column 1; JS measures column 1's real width and pins column 2
@@ -198,7 +218,7 @@
       return '<a href="' + url + '" data-i="' + k + '">' +
         '<div class="st">' + escapeHtml(h.e.t) + '</div>' +
         (h.e.s ? '<div class="ss">' + escapeHtml(h.e.s) + '</div>' : '') +
-        '<div class="sx">' + escapeHtml((h.e.x || "").slice(0, 180)) + '…</div></a>';
+        '<div class="sx">' + escapeHtml((h.e.x || "").slice(0, 180)) + ((h.e.x || "").length > 180 ? '…' : '') + '</div></a>';
     }).join("") || '<p class="shint">No results.</p>';
   }
 
@@ -210,13 +230,18 @@
     overlay.hidden = false;
     loadIndex().then(function () { input.focus(); });
   }
-  function closeOverlay() { overlay.hidden = true; }
+  function closeOverlay() {
+    if (!overlay || overlay.hidden) return;
+    overlay.hidden = true;
+    if (btn) btn.focus();          /* keyboard users keep their place */
+  }
 
   if (btn) btn.addEventListener("click", openOverlay);
   if (overlay) overlay.addEventListener("click", function (e) { if (e.target === overlay) closeOverlay(); });
   document.addEventListener("keydown", function (e) {
     if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) { e.preventDefault(); openOverlay(); }
-    if (e.key === "/" && !overlay.hidden === false && document.activeElement.tagName !== "INPUT") { openOverlay(); }
+    if (e.key === "/" && overlay.hidden && document.activeElement.tagName !== "INPUT"
+        && document.activeElement.tagName !== "TEXTAREA") { openOverlay(); }
     if (e.key === "Escape") closeOverlay();
     if ((e.key === "ArrowDown" || e.key === "ArrowUp") && current.length) {
       e.preventDefault();
