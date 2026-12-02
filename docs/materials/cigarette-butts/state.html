@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STATE.md — Cigarette butts — Recycling Empire</title>
-<meta name="description" content="Updated: 2026-12-02 (session 31) | Phase: 6 complete + Phase 7 (site v0.16.2; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.16.2 In…">
+<meta name="description" content="Updated: 2026-12-02 (session 32) | Phase: 6 complete + Phase 7 (site v0.16.3; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.16.3 In…">
 <meta property="og:type" content="website">
 <meta property="og:title" content="STATE.md — Cigarette butts — Recycling Empire">
-<meta property="og:description" content="Updated: 2026-12-02 (session 31) | Phase: 6 complete + Phase 7 (site v0.16.2; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.16.2 In…">
+<meta property="og:description" content="Updated: 2026-12-02 (session 32) | Phase: 6 complete + Phase 7 (site v0.16.3; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.16.3 In…">
 <meta property="og:url" content="https://abdo2048.github.io/recycling-empire/materials/cigarette-butts/state.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="STATE.md — Cigarette butts — Recycling Empire">
-<meta name="twitter:description" content="Updated: 2026-12-02 (session 31) | Phase: 6 complete + Phase 7 (site v0.16.2; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.16.2 In…">
+<meta name="twitter:description" content="Updated: 2026-12-02 (session 32) | Phase: 6 complete + Phase 7 (site v0.16.3; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.16.3 In…">
 <meta name="doc-root" content="../../">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,8 +36,26 @@
 <article class="content">
   <p class="kicker">Resume file</p><h1>STATE.md</h1>
   <p class="doc-sub">STATE — cigarette-butts (materials/cigarette-butts/ in recycling-empire; migrated from butt-lab 2026-11-26)</p>
-  <p class="label-key"><b>Reading the highlights:</b> <span class="lk lk-source_supported"><span>green</span> a published source states this · <span class="lk lk-ai_inference"><span>blue</span> the project’s own reasoning · <span class="lk lk-ai_proposal"><span>amber</span> an estimate still to be tested · <span class="lk lk-parameter_not_located"><span>grey</span> nobody has published it. A blue dot at the end of a paragraph marks that paragraph as the project’s own reasoning; hover any highlight or code for the full definition.</p><p>Updated: 2026-12-02 (session 31) | Phase: 6 complete + Phase 7 (site v0.16.2; desk hunt b Wayback re-run &gt;=2026-12-16 pending) | Version: v0.16.2</p>
+  <p class="label-key"><b>Reading the highlights:</b> <span class="lk lk-source_supported"><span>green</span> a published source states this · <span class="lk lk-ai_inference"><span>blue</span> the project’s own reasoning · <span class="lk lk-ai_proposal"><span>amber</span> an estimate still to be tested · <span class="lk lk-parameter_not_located"><span>grey</span> nobody has published it. A blue dot at the end of a paragraph marks that paragraph as the project’s own reasoning; hover any highlight or code for the full definition.</p><p>Updated: 2026-12-02 (session 32) | Phase: 6 complete + Phase 7 (site v0.16.3; desk hunt b Wayback re-run &gt;=2026-12-16 pending) | Version: v0.16.3</p>
 <h2 id="in-flight-right-now">In flight right now</h2>
+<p>Session 32 (this session) - site v0.16.3 - the agent layer, no research content changed:
+the repository now carries three files for any AI that works on it. AGENTS.md (root) orients a
+new agent: the map, the invariants by reference, the traps that cost real defects, and the
+session protocol. llms.txt (root + one per material) is the machine map of the deployed site,
+published at /llms.txt by the builder: the material index, the reading path, the reference
+pages, and a pointer to the charter that defines the labels - no claim is restated, so the map
+cannot drift. tools/session_check.py is one command that says whether a session may ship: it
+builds the site, runs every gate, checks that material.yaml and STATE.md agree on the version,
+that LOG.md records the session, that no evidence label stands alone in the built site, and that
+the machine map exists for every material. The first run found a real defect: 23 bare
+[source_supported] style tokens on the health page, which rendered as literal text; health.md
+now writes the labels in the backtick form the builder turns into a chip, and the page renders
+like the rest of the site (the claim is coloured, the label is a dot with a tooltip). Three
+gates were also repaired: the plan gate now knows the hidden definition block the reader pass
+added, the sweep gate declares its premise and stops failing once the tree has moved on, and
+the CI trigger gap (the root documents the site is rendered from are not in the workflow's
+path filter) is recorded as a one-line patch for the owner, because the GitHub App cannot
+write .github/workflows.</p>
 <p>Session 31 (this session) - site v0.16.2 - reader-implementation pass, no research content changed:
 an external reviewer implemented the reader pass on the site itself (the pass specified in
 reviews/reader-facing-pass-2026-12-01/). Titles now name their material; every page carries a
@@ -89,6 +107,17 @@ cards) and root chrome self-links remain (playbook ×2, site-design ×2, home br
 the own-page cref could drop its anchor like the session-30 sidebar treatment.</p>
 <h2 id="done">Done</h2>
 <ul>
+<li>
+<p>2026-12-02 (session 32): <strong>Agent layer - site v0.16.3 (no research content changed).</strong>
+  AGENTS.md (root) written as the single entry point for a new agent; llms.txt published at the
+  site root (composed by the builder from a site-level file plus one map per material);
+  tools/session_check.py added as the one-command session check (build + gates + version +
+  records + label rule + artifacts). Found and fixed on the way: 23 bare label tokens on the
+  health page (now chips); a stale bare-label rule in the session-26 plan gate; a one-sided
+  normalisation bug in the sweep gate search-index check; a link timeout counted as a broken
+  link; a CI trigger gap (the root documents the site is built from are not in the workflow's path
+  filter) left as a patch, because the GitHub App cannot write .github/workflows.</p>
+</li>
 <li>
 <p>2026-12-02 (session 31): <strong>Reader-implementation pass - site v0.16.2 (no research content
   changed).</strong> The reader pass specified in reviews/reader-facing-pass-2026-12-01/ was implemented
@@ -212,7 +241,11 @@ the own-page cref could drop its anchor like the session-30 sidebar treatment.</
    UNAPPLIED to the page prose - that is the next writing session, not a build task
 0b. OPEN 2026-12-02 - session 31: merge the two F-enumerations (<span class="gloss" tabindex="0" data-tip="batch-01 — the project's first research run (harvest, deepen, red-team, invent, synthesise). It produced the registry, the batch-01 method files and the final synthesis report.">batch-01</span> <a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F4 — biological. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F4</a>/<a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F5 — material incorporation. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F5</a> = dense-fluid /
    pulping vs glossary <a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F4 — biological. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F4</a>/<a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F5 — material incorporation. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F5</a> = biological / material incorporation); cite the batch-01 set as
-   B1-F4 / B1-F5 and state which enumeration the reader-path mapping uses (method-family-mapping.md)</p>
+   B1-F4 / B1-F5 and state which enumeration the reader-path mapping uses (method-family-mapping.md)
+0c. OPEN 2026-12-02 - session 32: the agent layer landed (AGENTS.md, published llms.txt,
+   tools/session_check.py). The owner call: whether session_check.py should also run in CI.
+   It is not wired in without that decision - the link check needs network, and a failing gate
+   in CI would block a merge that only touches prose.</p>
 </li>
 <li>
 <p>DONE 2026-11-24 — GitHub Pages enabled; the site is live at https://abdo2048.github.io/recycling-empire/</p>

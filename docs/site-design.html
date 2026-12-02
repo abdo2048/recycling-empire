@@ -446,6 +446,32 @@ one unrendered <code>**bold**</code> marker closed in the markdown; (8) the home
   outgrows its measured width, when a diagram loses its desc, or when a FIG reference dangles.</p>
 </li>
 </ul>
+<h2 id="12d-the-agent-layer-2026-12-02-v0163">12d. The agent layer (2026-12-02, v0.16.3)</h2>
+<p>The site is read by three audiences: a person, a search engine, and an AI agent. The third one
+had no entry point, so it had to crawl the navigation - which is exactly the part a reader needs
+least.</p>
+<ul>
+<li>
+<p><strong><code>/llms.txt</code> is published.</strong> The builder composes it from the repository-level <code>llms.txt</code>
+  (the site index: the materials, the method, the machine-readable URLs) followed by each
+  material's own <code>llms.txt</code> (the reading path, the verdict, the eight method pages, the
+  reference pages). <code>{{SITE_URL}}</code> is replaced with the live base URL, so the file never
+  hard-codes a stale host. Adding a material adds its map and changes nothing else.</p>
+</li>
+<li>
+<p><strong>The file is a map, not a summary.</strong> It links to pages; it does not restate their claims. A
+  label or a number that lives in a page is not copied into the map, so the map cannot drift away
+  from the corpus.</p>
+</li>
+<li>
+<p><strong>Every material needs a map.</strong> <code>tools/session_check.py</code> fails when a material folder has a
+  <code>material.yaml</code> but no <code>llms.txt</code>.</p>
+</li>
+<li>
+<p><strong>The map points at the authority for the rules.</strong> The evidence labels and the stop-conditions
+  are defined in each material's charter; the map links to it rather than repeating it.</p>
+</li>
+</ul>
 <h2 id="12-build-deploy">12. Build &amp; deploy</h2>
 <pre><code>python3 tools/site-builder/build.py        # renders materials/ → docs/ (deterministic; safe to re-run)
 </code></pre>
@@ -482,6 +508,7 @@ one unrendered <code>**bold**</code> marker closed in the markdown; (8) the home
 <a href="#12a-review-round-2-2026-11-28-v082-feedback-fixes">12a. Review round 2 (2026-11-28, v0.8.2) — feedback fixes</a>
 <a href="#12b-review-round-3-2026-11-28-v083-reading-pass">12b. Review round 3 (2026-11-28, v0.8.3) — reading pass</a>
 <a href="#12c-reader-implementation-pass-2026-12-02-v0162">12c. Reader-implementation pass (2026-12-02, v0.16.2)</a>
+<a href="#12d-the-agent-layer-2026-12-02-v0163">12d. The agent layer (2026-12-02, v0.16.3)</a>
 <a href="#12-build-deploy">12. Build &amp;amp; deploy</a></nav>
 </main>
 <footer>
