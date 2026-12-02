@@ -1570,7 +1570,9 @@ def build_material(mat):
                 lines = [line.split(",") for line in read(os.path.join(A, rel.replace("/", os.sep))).strip().splitlines()]
                 head, rows = lines[0], lines[1:]
                 trs = "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>" for r in rows)
-                body = '<table class="tbl"><thead><tr>' + "".join(f"<th>{esc(c)}</th>" for c in head) + f"</tr></thead><tbody>{trs}</tbody></table>"
+                body = ('<div class="tblwrap"><table class="tbl"><thead><tr>'
+                        + "".join(f"<th>{esc(c)}</th>" for c in head)
+                        + f"</tr></thead><tbody>{trs}</tbody></table></div>")
                 SEARCH.append({"u": pg, "t": t, "s": "research", "k": "data", "x": strip_tags(body)[:800]})
                 pages.append((pg, {"title": t, "kicker": "Research data", "body": body}))
             else:
