@@ -1,30 +1,28 @@
 # STATE — cigarette-butts (materials/cigarette-butts/ in recycling-empire; migrated from butt-lab 2026-11-26)
-Updated: 2026-12-02 (session 28) | Phase: 6 complete + Phase 7 one-reading-path session merged (site v0.15.0; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.15.0
+Updated: 2026-12-02 (session 29) | Phase: 6 complete + Phase 7 TchaoMegot prior-art round merged (site v0.16.0; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.16.0
 
 ## In flight right now
 
-Session 28 (this session) — site v0.15.0, no research content changed. (a) ONE reading path:
-build.py's READING_PATH constant now drives the sidebar, the dashboard's numbered "Where should
-I start?" list and a docs-style prev/next pager ("Reading path i of 10" on the 9 non-dashboard
-stops); the two audience-split route cards ("I'm curious" / "I'm a student team", session-22
-R13) and the collapsed "Browse every section" journey cards are retired per owner decision
-(one path, no split); Health & exposure and The invented route gain reader-path slots and the
-glossary becomes the reference stop. (b) butt-lab link rot CLOSED (owner decision: repoint):
-the 12 text.md chips whose conversions were never uploaded now omit the chip (TEXT_MD_MISSING
-census in build.py; the always-valid archive folder link remains), the 3 dead raw-directory
-links in sources/INDEX.md and the 2 repo-root relative links in MIGRATION-NOTE.md point at
-github tree/blob URLs — every one of session 26's 29-census 404s is resolved; the 12 extracted
-texts remain non-public (documented, not restored). (c) builder bug fixed: rewrite_links
-re-escaped external hrefs (&amp;amp;), corrupting the research transcripts' 9 archive.org CDX
-query links — external hrefs now pass through byte-identical; 13 bare archive URLs in the two
-transcripts are backtick-wrapped (kills <em> mangling; matches the files' own convention);
-'obsidian as website.md' renamed obsidian-as-website.md (URL-safe; no inbound links reference
-the old name). Gate: session28_gate.py — 7 gates PASS (numeric multiset equality on the 4
-edited files with link destinations stripped, built-page checks incl. chip omissions + folder
-links + tree URLs + single-escaped CDX hrefs, reading-path consistency across index block /
-sidebar / pager trail, 299 local refs 0 broken, new targets API-verified, degC/template-junk
-regression, search index 855 entries with rename-only URL delta). Session-27 content accepted
-as merged (v0.14.1).
+Session 29 (this session) — site v0.16.0 — merged the owner-relayed search-AI conversation on
+TchaoMegot / SC-CO2 (verbatim at reviews/tchaomegot-prior-art-2026-12-02/conversation-2026-12-02.md;
+claim-by-claim arbitration in the same folder). Verified against primary sources before merging:
+the 1990s Hoechst Celanese patents the FR3102180A1 search report X-cites — US5328934A (granted
+1994-07-12, "Expired — fee related"; CO2 at "about 1400 psia to about 10,000 psia" / "about
+20 °C to about 80 °C" on cellulose ester polymer from filtered-cigarette MANUFACTURING waste,
+not post-consumer butts) and EP0595184B1 (granted 1996-03-20, the X-cited document, "Expired —
+lifetime", anticipated expiration 2013-10-21) — shelved as us5328934a + ep0595184b1; the De
+Cesaris Sapienza pair (cesaris-2024-stoten, PMID 38663594 — its per-butt masses were already
+used in butt_mass_triangulation.csv without a shelf row, gap now closed; cesaris-2025-phd-thesis,
+open access 8.51 MB); infonet-2025-tchaomegot-200lh (200 L/h machine, snippet-verified) with
+Les Échos 300 t/y + Choose France 2026/Alcome recorded on M-05 § 6 as [S8]/[S9]. M-05 gained
+the § 1 prior-art + press blocks, row-10 capacity figures and [S5]-[S9] — additive-only edit
+(numeric preservation gate: pre-existing multiset ⊆ new). Chat items NOT merged (no shelf
+source, unverifiable): €5.3M/32 employees/collection tonnages, the Usine Nouvelle
+"modified existing machine" quote, INERIS validation claim, REACH claim, the plant-price table,
+the competitor names Code Effort/FiltraCycle, all advice tables. Ranking/registry/INV-01
+untouched: the X-citation was already priced into M-05's scores at session 3 and expired prior
+art does not change the active-family legal picture. INDEX 125 -> 130; session28 gate re-run
+PASS after rebuild; search-index delta = the 5 new source pages only.
 
 Open queue, in order: (1) desk hunt (b) rerun_task1.sh on/after 2026-12-16.
 (2) optional ranking diagram ("why the top three stop at the same wall") per house-style § 9 —
@@ -38,6 +36,11 @@ entry restores top placement).
 
 ## Done
 
+- 2026-12-02 (session 29): **TchaoMegot prior-art + press round — site v0.16.0.** 5 shelf
+  sources added (INDEX 125 -> 130); M-05 prior-art/press blocks + row 10 + [S5]-[S9]
+  (additive-only); arbitration with corrected imprecisions (filing date; manufacturing-vs-
+  post-consumer feed; "triple point" misnomer) and the not-merged list (price table, advice,
+  unverified company figures); De Cesaris provenance gap closed.
 - 2026-12-02 (session 28): **One reading path + link repairs — site v0.15.0 (no research content
   changed).** READING_PATH single source of truth (sidebar + numbered start-here list + pager on
   9 stops); audience-split cards + journey cards retired; link rot closed (12 chips omitted per

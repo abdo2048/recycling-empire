@@ -7,7 +7,7 @@ family: supercritical-fluid
 priority: true
 status: reviewed
 version: v0.1
-sources: [fr3102180a1, tchaomegot-fr3102075b1, tchaomegot-fr3102076b3, tchaomegot-fr3125946b1]
+sources: [fr3102180a1, tchaomegot-fr3102075b1, tchaomegot-fr3102076b3, tchaomegot-fr3125946b1, us5328934a, ep0595184b1, infonet-2025-tchaomegot-200lh]
 ```
 (Keep the block above as the file's metadata; the site builder reads it.)
 
@@ -60,6 +60,32 @@ high hazard.
 9. **Depressurization and recovery** — pressure let-down -> separator releases gaseous CO2 -> condenser re-liquefies -> reservoir; continuous loop; optional activated-carbon filter for odors/VOCs; extracted contaminants valorized elsewhere. [S1 [0194]-[0205]]
 10. **Outputs** — cleaned fiber; insulation boards via bicomponent binder "Trevira 255 2.2 dtex/6 mm (PES co-polyethylene)", **15% binder / 85% acetate fiber**; plastics processing "80-300 °C"; no drying step (fiber exits dry). [S1 [0216]-[0222]; S2 claims 3-5]
 11. **S3-only numbers** — board curing **170 °C / 15 min** (binder shell melts at 127 °C); toxic-substance concentrate "estimated at **a few grams per 10 kg treated**" (approx. 0.03-0.1 wt% — the nearest in-family basis for the circulated "0.3%"); one coat's insulation ~4,000 recycled butts; biodegradability criterion: 90% dry mass in <6 months. [S3 [0068], [0108], [0111], [0113]]
+**Prior art: the chemistry is three decades old (session 29).** The search report's X-citation
+resolves to a granted Hoechst Celanese family — US5328934A (inventor David A. Schiraldi; filed
+1992-10-27, granted 1994-07-12; Google Patents status "Expired — fee related") and its European
+counterpart EP0595184B1 (filed 1993-10-21, granted 1996-03-20; "Expired — lifetime",
+anticipated expiration 2013-10-21, lapsed in most designated states from 1996 onward). Both
+describe recovering cellulose ester polymer from filtered-cigarette waste by contacting it with
+CO2 at "about 1400 psia to about 10,000 psia" and "about 20 °C to about 80 °C" so the fluid is
+supercritical or near-supercritical, extracting contaminants. Feed nuance that matters here:
+the 1990s waste stream is MANUFACTURING waste — factory reject cigarettes that were never
+smoked — not post-consumer butts, so its contaminant load carries no smoke residues and is far
+milder than this plan's feed. Reading for the team: the SC-CO2 decontamination concept for
+cellulose-acetate filter material is published, was granted, and is now off-patent; what the
+active TchaoMegot family [S1]-[S4] adds is the engineering (continuous closed loop, wider
+windows, extractants, use claims) and the post-consumer application. FTO unchanged — the
+active French family binds; the 1990s family is expired prior art, not a license around it.
+(The 1990s patents also call CO2's 30 °C / 72.9 atm point the "triple point" — the critical
+point misnamed; quoted as written.) [S5] [S6]
+
+**Company status, press-verified 2026-12-02 (feeds gap row 10).** The new machine depollutes
+"jusqu'à 200 litres de mégots par heure" [S7], and a 300 t/year-capacity machine is reported
+in service (Les Échos) [S8]; TchaoMegot pitched at Choose France 2026 for the third year
+running and calls for the regulatory framework to evolve via Alcome (company news page;
+Courrier Picard profile 2026-11-26) [S9]. These are company/press statements, not
+measurements; no document in the family gains a measured result from them, and the metals
+stop-condition still binds (row 6).
+
 12. **Contaminant target list** — nicotine, heavy metals, organic acids, nitrosamines, fungicides (flumetraline, pendimethalin, trifluraline), phenols, PAHs, formaldehyde/acetaldehyde, dioxins/furans, anions; waste class HP14 ecotoxic + HP6 acute toxicity. **No quantitative removal data in ANY of the four documents** — all performance statements are qualitative ("a very large majority, even the totality"). [S1 [0118]-[0119], [0020]]
 
 ## 2. Equipment
@@ -81,7 +107,7 @@ high hazard.
 | 7 | 50/60 bar press quotes vs patent 280-320 bar | `ai_inference`: the press figure likely describes a pilot running in the dense-liquid/near-critical region (<73.85 bar), which claim 1's "dense fluid" language tolerates but the "supercritical" framing contradicts; keep both | The 50/60 bar number appears in NO patent document; the nested preference chain ends at 280-320 bar. | Ask the company (or run) both points; nicotine removal at 60 bar vs 300 bar decides whether the press point is a real process variant or a simplification. |
 | 8 | Contact time within 1 min-8 h | `ai_proposal`: 30-60 min (see row 1); ultrasound assist **33 kHz, 5-10 min** if available | The range spans 3 orders of magnitude; lab SC-CO2 extraction of plant alkaloids typically runs 30-120 min; ultrasound parameters are entirely unspecified in the patent. | Time-series residual nicotine; ultrasound on/off comparison. |
 | 9 | Board performance | `parameter_not_located`: no thermal conductivity or fire class data in the family; S3 gives cure (170 °C/15 min) and binder ratio (15/85) only | The end-use claims are the family's granted core (S2) — but no performance numbers back them. | Partner-facility board trial: lambda measurement + reaction-to-fire screening (E-class expectation for untested organic boards). |
-| 10 | Economics / cycle time | `parameter_not_located` in family; company communicates via press (self-report) | No throughput, energy, or cost data in any of the four documents. | Only partner-facility trial data can fill this; treat as unknown, not zero. |
+| 10 | Economics / cycle time | `parameter_not_located` in family; press-verified capacity only: **200 L/h** machine [S7] and **300 t/year** in service [S8] (self-report) | No throughput, energy, or cost figure exists in any of the four documents; the press figures are machine/company capacity, not measured process results. | Only partner-facility trial data can fill energy/cost/cycle time; treat as unknown, not zero. |
 
 ## 4. Safety notes
 - **High-pressure equipment only**: certified autoclave, pressure relief devices, trained operators, never improvised — the charter's no-DIY-pressure-vessel rule is absolute for this route. 300 bar stored energy is lethal-class hazard. [S1]
@@ -100,10 +126,16 @@ Realistically via a partner facility with a certified SC-CO2 extractor (5-20 L):
 4. Desktop: register status of FR3102180A1 (pending->grant?) and US12065781B2 annuities (row in registry); press-quote reconciliation (row 7).
 
 ## 6. Sources
-- [S1] FR3102180A1 — "Nettoyage des fibres issues des megots de cigarette par mise en contact avec un fluide supercritique et recyclage des fibres depolluees", PAQUE Julien, filed 28.01.2020, priority 22.10.2019 FR1911822, published 23.04.2021 (Bulletin 21/16). Shelf: `sources/fr3102180a1/`. Family: WO2021079050A1, US12065781B2 (registry), EP counterpart not on shelf.
+- [S1] FR3102180A1 — "Nettoyage des fibres issues des megots de cigarette par mise en contact avec un fluide supercritique et recyclage des fibres depolluees", PAQUE Julien, filed 28.01.2020, priority 22.10.2019 FR1911822, published 23.04.2021 (Bulletin 21/16). Shelf: `sources/fr3102180a1/`. Family: WO2021079050A1, US12065781B2 (registry); the search report's X-cited EP counterpart is now read and shelved as [S6].
 - [S2] FR3102075B1 — granted divisional (14.11.2025, Bulletin 25/46), TCHAOMEGOT COLLECTE SAS; use claims for insulation/filters/biodegradable plastics. Shelf: `sources/tchaomegot-fr3102075b1/`.
 - [S3] FR3102076B3 — priority filing granted as Certificat d'Utilite 22.10.2021; widest parameter windows; the only in-family residue estimate (few g / 10 kg). Shelf: `sources/tchaomegot-fr3102076b3/`.
 - [S4] FR3125946B1 (2026) — connected urban ashtray; collection logistics; confirms family link to WO2021/079050A1. Shelf: `sources/tchaomegot-fr3125946b1/`.
+- [S5] US5328934A — "Recycling cellulose esters from the waste from cigarette manufacture", Schiraldi / Hoechst Celanese Corporation, filed 1992-10-27, granted 1994-07-12; CO2 at "about 1400 psia to about 10,000 psia" / "about 20 °C to about 80 °C" on cellulose ester polymer from MANUFACTURING waste; "Expired — fee related". Shelf: `sources/us5328934a/` (Google Patents, verified 2026-12-02).
+- [S6] EP0595184B1 — same family granted in Europe 1996-03-20 (A1 1994-05-04; the search report's X-cited document); lapsed in most designated states from 1996; "Expired — lifetime", anticipated expiration 2013-10-21. Shelf: `sources/ep0595184b1/` (Google Patents, verified 2026-12-02).
+- [S7] Infonet (2025-05-13), "Recyclage des mégots : TchaoMégot franchit un cap" — the new machine "est capable de dépolluer jusqu'à 200 litres de mégots par heure". Shelf: `sources/infonet-2025-tchaomegot-200lh/` (snippet-verified; full text bot-walled).
+- [S8] Les Échos, "TchaoMégot recyclera 1,5 milliard de mégots par an dès 2027" — machine of 300 t/year in service (headline-verified; full text paywalled, not shelved). https://www.lesechos.fr/pme-regions/innovateurs/tchaomegot-recyclera-15-milliard-de-megots-par-an-des-2027
+- [S9] TchaoMegot news, "Recyclage des mégots : pourquoi TchaoMegot appelle à faire évoluer la réglementation après Choose France 2026" (third Choose France invitation; Alcome framework call) + Courrier Picard profile 2026-11-26, "Julien Paque : il recycle les mégots et veut bâtir une filière française". https://tchaomegot.com/recyclage-des-megots-pourquoi-tchaomegot-appelle-a-faire-evoluer-la-reglementation
+- Prior art + press merged from the operator-relayed conversation; claim-by-claim arbitration: `reviews/tchaomegot-prior-art-2026-12-02/arbitration.md` (session 29).
 - Registry: entry `tchaomegot-sc-co2` — this plan corrects: vessel range 0.2-1500 L (not 5-500 L), residue basis ~0.03-0.1% (B3 estimate, not 0.3% measurement), zero quantitative performance data in family.
 
 **Next:** the [ranking](../ranking.html) shows where this plan sits, and the

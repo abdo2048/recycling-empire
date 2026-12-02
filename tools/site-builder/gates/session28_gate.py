@@ -71,7 +71,7 @@ if os.path.exists("docs/materials/cigarette-butts/methods/research/2026-11-25-ar
 double = []
 for root, _, fns in os.walk("docs/materials"):
     for fn in fns:
-        if fn.endswith(".html") and "&amp;amp;" in open(os.path.join(root, fn), encoding="utf-8", errors="ignore").read():
+        if fn.endswith(".html") and re.search(r'href="[^"]*&amp;amp;', open(os.path.join(root, fn), encoding="utf-8", errors="ignore").read()):
             double.append(os.path.join(root, fn))
 if double:
     fails.append(f"double-escaped hrefs remain on {len(double)} page(s): {double[:3]}")

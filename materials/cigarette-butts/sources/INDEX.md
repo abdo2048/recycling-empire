@@ -1,6 +1,6 @@
 # Source documents
 
-125 documents, one folder each. Humans read the original (`document.pdf`, or `document.html` for web saves); AI readers use `text.md`. See [README.md](README.md) for the rule. Originals live in this repository (`sources/<slug>/document.pdf` or `document.html`); `links.json` maps bibliographic source ids onto these shelf ids. (Round-1 F11: the `/documents/<id>.pdf` claim was false in production and has been removed.)
+130 documents, one folder each. Humans read the original (`document.pdf`, or `document.html` for web saves); AI readers use `text.md`. See [README.md](README.md) for the rule. Originals live in this repository (`sources/<slug>/document.pdf` or `document.html`); `links.json` maps bibliographic source ids onto these shelf ids. (Round-1 F11: the `/documents/<id>.pdf` claim was false in production and has been removed.)
 
 | id | original | ai text | figures |
 | --- | --- | --- | --- |
@@ -8,6 +8,8 @@
 | `belmont-2026-city-news` | [2.3 MB](<belmont-2026-city-news/document.html>) | [text.md](<belmont-2026-city-news/text.md>) | — |
 | `belzagui-2020-microfiber` | [1.5 MB](<belzagui-2020-microfiber/document.pdf>) | [text.md](<belzagui-2020-microfiber/text.md>) | 10 |
 | `br0305004b1` | [490 KB](<br0305004b1/document.pdf>) | [text.md](<br0305004b1/text.md>) | 1 |
+| `cesaris-2024-stoten` | — (abstract-verified; see SOURCE.md) | — | — |
+| `cesaris-2025-phd-thesis` | — (handle-verified; see SOURCE.md) | — | — |
 | `chemosphere-2026-145131` | [5 MB](<chemosphere-2026-145131/document.pdf>) | [text.md](<chemosphere-2026-145131/text.md>) | 11 |
 | `citylab-2016-simpson` | [143 KB](<citylab-2016-simpson/document.html>) | [text.md](<citylab-2016-simpson/text.md>) | — |
 | `cn106928486b` | [575 KB](<cn106928486b/document.pdf>) | [text.md](<cn106928486b/text.md>) | 15 |
@@ -18,6 +20,7 @@
 | `dobaradaran-2018-espr-hg-pb` | — (abstract-verified; see SOURCE.md) | — | — |
 | `dynamig-2017-stratford` | [46 KB](<dynamig-2017-stratford/document.html>) | [text.md](<dynamig-2017-stratford/text.md>) | — |
 | `ecomegot-2025-labels-guide` | [11.4 MB](<ecomegot-2025-labels-guide/document.pdf>) | [text.md](<ecomegot-2025-labels-guide/text.md>) | 19 |
+| `ep0595184b1` | — (Google Patents; see SOURCE.md) | — | — |
 | `espr-2021-challenges-review` | [724 KB](<espr-2021-challenges-review/document.pdf>) | [text.md](<espr-2021-challenges-review/text.md>) | 2 |
 | `evaplus-2024-report` | [1.9 MB](<evaplus-2024-report/document.pdf>) | [text.md](<evaplus-2024-report/text.md>) | 38 |
 | `fr3066128a1-granted` | [278 KB](<fr3066128a1-granted/document.pdf>) | [text.md](<fr3066128a1-granted/text.md>) | 17 |
@@ -126,6 +129,7 @@
 | `toxicants-released-tobacco-waste` | [2.3 MB](<toxicants-released-tobacco-waste/document.pdf>) | [text.md](<toxicants-released-tobacco-waste/text.md>) | 7 |
 | `trentonian-2012-zakes-gamma` | [48 KB](<trentonian-2012-zakes-gamma/document.html>) | [text.md](<trentonian-2012-zakes-gamma/text.md>) | — |
 | `us-costs-simulation-2020` | [1.3 MB](<us-costs-simulation-2020/document.pdf>) | [text.md](<us-costs-simulation-2020/text.md>) | 5 |
+| `us5328934a` | — (Google Patents; see SOURCE.md) | — | — |
 | `wastedive-2012-ap-butt-stream` | [archived copy](<https://web.archive.org/web/20261130140037/https://www.wastedive.com/news/tobacco-company-encourages-cigarette-butt-recycling/72886/>) | — | — |
 | `yousef-2023-jaap` | [5.6 MB](<yousef-2023-jaap/document.pdf>) | [text.md](<yousef-2023-jaap/text.md>) | 10 |
 | `zheng-2025-healthcare-microplastics` | [11.8 MB](<zheng-2025-healthcare-microplastics/document.pdf>) | [text.md](<zheng-2025-healthcare-microplastics/text.md>) | 15 |
@@ -147,3 +151,5 @@ _Session 18 (2026-11-29): +20 rows — round-1 desk hunt returned + arbitrated; 
 _Session 19 (2026-11-30): +3 rows — UK set from the operator's terracycle.co.uk CDX sweep (10 rows; 6x 200; rows 20151001000900 / 20160109121513 / 20160110132122 unsaved). UK brigade FAQs 2016-01-10 (accepted waste incl. ash + foil + plastic packaging, paper boxes excluded; NO charity points — the UK brigade's dedicated FAQ; JTI sponsor; Preston warehouse; pellets copy — v1-era wording; 20 kg max; 18+; UK counter 89 / 911 / 40,150 — fourth national counter series), Cigarette Waste ZWB (paid £70.15 / £106.54 / £158.86 — first ZWB pricing on the shelf; two-track UK model), Electronic Cigarettes ZWB (first e-cig stream document, paid £85.33 / £146.38, no captures after 2017-05). The operator's extra find (Tassimo Hub & Spoke admin guide, 2019 tools-and-resources, coffee stream) reviewed and REJECTED — no cigarette content; operator-logistics facts (£89 per ~150 kg pallet = ~8,875 pieces, Waste Transfer Note/Environment Agency compliance, hub siting rules) recorded in LOG/STATE for INV-01. ZWB accepted-waste tabs are JS-rendered — absent from the static captures (parameter_not_located). Count 117 -> 120._
 
 _Session 21 (2026-11-30): +5 rows — Wayback-return candidates + shelf repairs at the round-1 merge: `kab-clpr-grant-guidelines-2025` + `-2026` (reporting requirement "Weight of cigarette butts collected and recycled" — the structural reason grantee weights never surface publicly; Arena CDX return S1), `kab-greensboro-2025-interim-gallery` (25 grantee-report images reviewed — no weight figures), `kab-grand-teton-pilot-2026` (reviewer live-read 2026-11-30; 3,400 lb multi-stream, candidate-correction grade), `wastedive-2012-ap-butt-stream` (archived AP "~135 million pounds annually" anchor for the M-06 denominator, F3). `kurmus-2020-toxicity-valorisation` annotated as a MIS-DOWNLOAD (content = Shah 2023 Heliyon, doi 10.1016/j.heliyon.2023.e16642; the real Kurmus 2020 text is inside `kurmus-thesis-fired-clay-bricks`) + SOURCE.md added — F13. 10 load-bearing primaries gained SOURCE.md pages (F12 phase 1: fr3066128a1-granted, br0305004b1, teixeira-cellulose-pulp, fr3110470a1, tchaomegot ×3, kurmus-thesis-fired-clay-bricks, ineris-2018-megots, montalbo-lca-disposal-routes); ~40 long-tail rows remain index-only (phase 2 pending). Merge map: accepted.md R1-G._
+
+_Session 29 (2026-12-02): +5 rows — the TchaoMegot prior-art + press round from the operator-relayed conversation (arbitrated at reviews/tchaomegot-prior-art-2026-12-02/): the 1990s Hoechst Celanese SC-CO2 family (us5328934a, granted 1994, 'Expired — fee related'; ep0595184b1, granted 1996 — the FR3102180A1 search report's X-cited document, 'Expired — lifetime'); the De Cesaris Sapienza pair (cesaris-2024-stoten, PMID 38663594 — PROVENANCE GAP CLOSED: its per-butt masses were already used in butt_mass_triangulation.csv without a shelf row; cesaris-2025-phd-thesis, open access 8.51 MB); and infonet-2025-tchaomegot-200lh (200 L/h machine, snippet-verified; Les Échos 300 t/y + Choose France/Alcome recorded on M-05 § 6 as [S8]/[S9]). Count 125 -> 130. Abstract/handle/snippet-verified rows carry no original by design (session-18 convention)._
