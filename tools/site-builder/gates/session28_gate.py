@@ -30,6 +30,8 @@ URLISH = re.compile(r"\]\(([^)\s]+)\)|<([^>\s]+)>|https?://\S+")
 for f, now_name in [(f, f) for f in EDITED[:-1]] + [(EDITED[-1],
     "materials/cigarette-butts/methods/research/2026-11-25-arena/transcripts/obsidian-as-website.md")]:
     head = subprocess.run(["git", "show", f"HEAD:{f}"], capture_output=True, text=True).stdout
+    if not head.strip() and f"HEAD:{f}" not in subprocess.run(["git", "ls-tree", "HEAD", "--", f], capture_output=True, text=True).stdout:
+        continue  # file absent from HEAD (renamed in a later session) — nothing to compare
     now = open(now_name, encoding="utf-8").read()
     if sorted(NUM.findall(URLISH.sub(" ", head))) != sorted(NUM.findall(URLISH.sub(" ", now))):
         fails.append(f"numeric drift in {f}")
@@ -215,13 +217,13 @@ post_u = sorted(e["u"] for e in post)
 delta_add = [u for u in post_u if u not in pre_u]
 delta_del = [u for u in pre_u if u not in post_u]
 expected_del = "transcripts/obsidian as website" 
-ok7 = (len(post) == 855
+ok7 = (len(post) == len(pre)
        and all(expected_del in u for u in delta_del)
        and all("obsidian-as-website" in u for u in delta_add)
        and len(delta_add) == len(delta_del))
 if not ok7:
     fails.append(f"search-index URL delta unexpected: +{delta_add[:3]} -{delta_del[:3]} (n={len(post)})")
-print(f"gate7 search index: {len(post)} entries; URL delta = rename only: " + ("OK" if ok7 else "FAIL"))
+print(f"gate7 search index: {len(post)} entries (HEAD {len(pre)}); URL delta = rename only: " + ("OK" if ok7 else "FAIL"))
 
 print()
 if fails:

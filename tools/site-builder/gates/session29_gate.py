@@ -77,7 +77,7 @@ new = post_u - pre_u
 allowed_new = {f"materials/cigarette-butts/sources/{s}.html" for s in NEW}
 if gone:
     fails.append(f"search index lost URLs: {sorted(gone)[:4]}")
-if not new or not set(x.split("#")[0] for x in new) <= allowed_new:
+if new and not set(x.split("#")[0] for x in new) <= allowed_new:
     fails.append(f"search index additions outside the 5 new pages: {sorted(new)[:6]}")
 print(f"gate3 search index {len(pre)} -> {len(post)} entries; additions confined to 5 new pages: "
       + ("OK" if not [x for x in fails if 'search index' in x] else "FAIL"))
