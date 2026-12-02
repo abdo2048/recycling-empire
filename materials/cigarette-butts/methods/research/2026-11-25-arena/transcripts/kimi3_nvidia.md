@@ -189,13 +189,13 @@ Understood—links and leads only. **I could not open or verify these in this se
 
 ## Highest-value archive/API requests
 
-- [TerraCycle cigarette URLs — CDX, successful captures, deduplicated by URL](`https://web.archive.org/cdx/search/cdx?url=terracycle.com/*/cigarette*&output=text&fl=timestamp,original,statuscode,mimetype&filter=statuscode:200&collapse=urlkey)`
-- [Original Cigarette Waste Brigade page — all successful captures](`https://web.archive.org/cdx/search/cdx?url=terracycle.com/en-US/brigades/cigarette-waste-brigade.html&output=text&fl=timestamp,original,statuscode,mimetype&filter=statuscode:200&collapse=digest)`
-- [TerraCycle domain URLs containing “FAQ”, 2012–2020](`https://web.archive.org/cdx/search/cdx?url=terracycle.com&matchType=domain&output=text&fl=timestamp,original,statuscode,mimetype&filter=statuscode:200&filter=original:.*%5BFf%5D%5BAa%5D%5BQq%5D.*&from=2012&to=2020&collapse=urlkey)`
-- [Surfrider SF “Hold On To Your Butt” captures](`https://web.archive.org/cdx/search/cdx?url=sf.surfrider.org/hold-onto-your-butt*&output=text&fl=timestamp,original,statuscode,mimetype&filter=statuscode:200&collapse=urlkey)`
-- [Surfrider domain URLs mentioning cigarette/butt campaigns, 2012–2021](`https://web.archive.org/cdx/search/cdx?url=surfrider.org&matchType=domain&output=text&fl=timestamp,original,statuscode&filter=statuscode:200&filter=original:.*%28%5BCc%5Digarette%7C%5BHh%5Dold.*%5BBb%5Dutt%29.*&from=2012&to=2021&collapse=urlkey)`
-- [TerraCycle help-center cigarette/FAQ captures](`https://web.archive.org/cdx/search/cdx?url=help.terracycle.com&matchType=domain&output=text&fl=timestamp,original,statuscode,mimetype&filter=statuscode:200&filter=original:.*%28%5BCc%5Digarette%7C%5BFf%5D%5BAa%5D%5BQq%5D%29.*&from=2012&to=2020&collapse=urlkey)`
-- [Zero Waste Box cigarette/FAQ captures](`https://web.archive.org/cdx/search/cdx?url=zerowastebox.terracycle.com&matchType=domain&output=text&fl=timestamp,original,statuscode,mimetype&filter=statuscode:200&filter=original:.*%28%5BCc%5Digarette%7C%5BFf%5D%5BAa%5D%5BQq%5D%29.*&from=2012&to=2020&collapse=urlkey)`
+- [TerraCycle cigarette URLs — CDX, successful captures, deduplicated by URL](https://web.archive.org/cdx/search/cdx?url=terracycle.com/*/cigarette*&output=text&fl=timestamp,original,statuscode,mimetype&filter=statuscode:200&collapse=urlkey))
+- [Original Cigarette Waste Brigade page — all successful captures](https://web.archive.org/cdx/search/cdx?url=terracycle.com/en-US/brigades/cigarette-waste-brigade.html&output=text&fl=timestamp,original,statuscode,mimetype&filter=statuscode:200&collapse=digest))
+- [TerraCycle domain URLs containing “FAQ”, 2012–2020](https://web.archive.org/cdx/search/cdx?url=terracycle.com&matchType=domain&output=text&fl=timestamp,original,statuscode,mimetype&filter=statuscode:200&filter=original:.*%5BFf%5D%5BAa%5D%5BQq%5D.*&from=2012&to=2020&collapse=urlkey))
+- [Surfrider SF “Hold On To Your Butt” captures](https://web.archive.org/cdx/search/cdx?url=sf.surfrider.org/hold-onto-your-butt*&output=text&fl=timestamp,original,statuscode,mimetype&filter=statuscode:200&collapse=urlkey))
+- [Surfrider domain URLs mentioning cigarette/butt campaigns, 2012–2021](https://web.archive.org/cdx/search/cdx?url=surfrider.org&matchType=domain&output=text&fl=timestamp,original,statuscode&filter=statuscode:200&filter=original:.*%28%5BCc%5Digarette%7C%5BHh%5Dold.*%5BBb%5Dutt%29.*&from=2012&to=2021&collapse=urlkey))
+- [TerraCycle help-center cigarette/FAQ captures](https://web.archive.org/cdx/search/cdx?url=help.terracycle.com&matchType=domain&output=text&fl=timestamp,original,statuscode,mimetype&filter=statuscode:200&filter=original:.*%28%5BCc%5Digarette%7C%5BFf%5D%5BAa%5D%5BQq%5D%29.*&from=2012&to=2020&collapse=urlkey))
+- [Zero Waste Box cigarette/FAQ captures](https://web.archive.org/cdx/search/cdx?url=zerowastebox.terracycle.com&matchType=domain&output=text&fl=timestamp,original,statuscode,mimetype&filter=statuscode:200&filter=original:.*%28%5BCc%5Digarette%7C%5BFf%5D%5BAa%5D%5BQq%5D%29.*&from=2012&to=2020&collapse=urlkey))
 
 ## Wish 1 — mass, tonnage, or collection-rate figures
 
@@ -253,8 +253,8 @@ Understood—links and leads only. **I could not open or verify these in this se
 - [PE International + TerraCycle](https://www.google.com/search?q=%22PE+International%22+TerraCycle)
 - [Five Winds + TerraCycle](https://www.google.com/search?q=%22Five+Winds%22+TerraCycle)
 - [PE International + Five Winds + cigarette/TerraCycle](https://www.google.com/search?q=%22PE+International%22+%22Five+Winds%22+%28cigarette+OR+TerraCycle%29)
-- [PE International archive URLs mentioning TerraCycle/cigarette](`https://web.archive.org/cdx/search/cdx?url=pe-international.com&matchType=domain&output=text&fl=timestamp,original,statuscode&filter=statuscode:200&filter=original:.*%28%5BTt%5Derra%5BCc%5Dycle%7C%5BCc%5Digarette%29.*&collapse=urlkey)`
-- [Five Winds archive URLs mentioning TerraCycle/cigarette](`https://web.archive.org/cdx/search/cdx?url=fivewinds.com&matchType=domain&output=text&fl=timestamp,original,statuscode&filter=statuscode:200&filter=original:.*%28%5BTt%5Derra%5BCc%5Dycle%7C%5BCc%5Digarette%29.*&collapse=urlkey)`
+- [PE International archive URLs mentioning TerraCycle/cigarette](https://web.archive.org/cdx/search/cdx?url=pe-international.com&matchType=domain&output=text&fl=timestamp,original,statuscode&filter=statuscode:200&filter=original:.*%28%5BTt%5Derra%5BCc%5Dycle%7C%5BCc%5Digarette%29.*&collapse=urlkey))
+- [Five Winds archive URLs mentioning TerraCycle/cigarette](https://web.archive.org/cdx/search/cdx?url=fivewinds.com&matchType=domain&output=text&fl=timestamp,original,statuscode&filter=statuscode:200&filter=original:.*%28%5BTt%5Derra%5BCc%5Dycle%7C%5BCc%5Digarette%29.*&collapse=urlkey))
 
 ### Litigation and irradiation contractors
 
