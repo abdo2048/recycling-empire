@@ -1894,10 +1894,10 @@ def write_page(docpath, data, mat):
     if 'class="hl ' in data.get("body", ""):
         key = (chr(60) + "p class=" + chr(34) + "label-key" + chr(34) + ">" + chr(60) + "b>Reading the highlights:" + chr(60) + "/b> "
                + chr(60) + "span class=" + chr(34) + "lk lk-source_supported" + chr(34) + ">" + chr(60) + "span>green" + chr(60) + "/span> a published source states this · "
-               + chr(60) + "span class=" + chr(34) + "lk lk-ai_inference" + chr(34) + ">" + chr(60) + "span>blue" + chr(60) + "/span> the project own reasoning · "
+               + chr(60) + "span class=" + chr(34) + "lk lk-ai_inference" + chr(34) + ">" + chr(60) + "span>blue" + chr(60) + "/span> the project’s own reasoning · "
                + chr(60) + "span class=" + chr(34) + "lk lk-ai_proposal" + chr(34) + ">" + chr(60) + "span>amber" + chr(60) + "/span> an estimate still to be tested · "
                + chr(60) + "span class=" + chr(34) + "lk lk-parameter_not_located" + chr(34) + ">" + chr(60) + "span>grey" + chr(60) + "/span> nobody has published it. "
-               + "A blue dot at the end of a paragraph marks that paragraph as the project own reasoning; "
+               + "A blue dot at the end of a paragraph marks that paragraph as the project’s own reasoning; "
                + "hover any highlight or code for the full definition." + chr(60) + "/p>")
         data["body"] = key + data["body"]
     docsub = ('<p class="doc-sub">' + esc(data["doc_sub"]) + "</p>") if data.get("doc_sub") else ""
@@ -2027,18 +2027,11 @@ def main():
         f.write(chr(10).join(sm) + chr(10))
     with open(os.path.join(DOCS, "robots.txt"), "w", encoding="utf-8") as f:
         f.write("User-agent: *" + chr(10) + "Allow: /" + chr(10) + "Sitemap: " + site_base_url + "sitemap.xml" + chr(10))
-    icon = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Recycling Empire">'
-            '<rect width="64" height="64" rx="12" fill="#FBFAF7"/>'
-            '<rect x="6" y="6" width="52" height="52" rx="9" fill="none" stroke="#0E7C4A" stroke-width="3"/>'
-            '<path d="M20 38a12 12 0 0 1 3-8l-5-3h10l3 5 3-5h10l-5 3a12 12 0 0 1-11 21z" fill="#0E7C4A"/>'
-            "</svg>" + chr(10))
-    with open(os.path.join(DOCS, "assets", "icon.svg"), "w", encoding="utf-8") as f:
-        f.write(icon)
 
     with open(os.path.join(DOCS, "404.html"), "w", encoding="utf-8") as f:
         f.write(BASE_T.substitute(title="Page not found", titletag="Page not found — Recycling Empire",
                                    metadesc="Page not found on the Recycling Empire knowledge base.",
-                                   pageurl=esc(site_url + "404.html"), docsub="",
+                                   pageurl=esc(site_base_url + "404.html"), docsub="",
                                   root=site_base + "/", crumbs="", sidebar="", maincls="single", kicker="",
                                   h1block="<h1>Page not found</h1>", meta_html="",
                                   body='<p>That page is not on the site. The material map:</p>' +
@@ -2052,6 +2045,14 @@ def main():
         if f != "search-index.json":
             shutil.copy2(os.path.join(a_src, f), os.path.join(adir, f))
     open(os.path.join(DOCS, ".nojekyll"), "w").close()
+
+    icon = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Recycling Empire">'
+            '<rect width="64" height="64" rx="12" fill="#FBFAF7"/>'
+            '<rect x="6" y="6" width="52" height="52" rx="9" fill="none" stroke="#0E7C4A" stroke-width="3"/>'
+            '<path d="M20 38a12 12 0 0 1 3-8l-5-3h10l3 5 3-5h10l-5 3a12 12 0 0 1-11 21z" fill="#0E7C4A"/>'
+            "</svg>" + chr(10))
+    with open(os.path.join(DOCS, "assets", "icon.svg"), "w", encoding="utf-8") as f:
+        f.write(icon)
     with open(os.path.join(adir, "search-index.json"), "w", encoding="utf-8") as f:
         json.dump(SEARCH, f, ensure_ascii=False)
 
