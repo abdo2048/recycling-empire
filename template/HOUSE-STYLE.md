@@ -251,14 +251,15 @@ of the prose around it - see the arithmetic under **Tokens**.
 - White cards with `--line` borders for neutral boxes; a dark border means *assay stream, not a
   product*.
 - Left colour bars on part boxes; a `LEGEND` row explaining every box style and every line style.
-- Kickers in letter-spaced caps; body text 17-19 units on a 1500-unit viewBox; sources line under
-  a hairline rule.
-- **The arithmetic (round-3 figure review, 2026-12-03).** The figures are drawn on a 1500-unit
-  viewBox and the page renders them at 1200 px, a scale of 0.8. So 17-19 units of body text reach
-  the reader at 13.6-15.2 px, level with the site's 16 px prose, and the 15-unit kickers at 12 px.
-  At the old 900 px (scale 0.6) the body fell to 11-14 px - smaller than the paragraphs around
-  it - which is why the minimum was raised. The alternative, redrawing the type at ~26 units so it
-  renders at 1:1, is a re-layout of all nine diagrams and is still open.
+- Kickers in letter-spaced caps; body text 21 units on a 1500-unit viewBox (the kickers are
+  19, the card headings 24, the lead 29, the title 46); sources line under a hairline rule.
+- **The arithmetic (round-3 figure review, 2026-12-03; the redraw, 2026-12-03).** The figures
+  are drawn on a 1500-unit viewBox and the page renders them at 1200 px, a scale of 0.8. The body
+  text is now 21 units, so it reaches the reader at **16.8 px** - the same size as the 16 px prose
+  around it. It was 17-19 units at 900 px, which meant 11-14 px: smaller than the paragraphs the
+  diagram sits in. Enlarging the type meant the same words no longer fit in the same boxes, so
+  every line was re-wrapped, every card grew, the rows moved down and every connector was
+  re-routed - that is the redraw, and it is a tool, not a hand edit (see below).
 
 **The gate.** `tools/site-builder/gates/figure_gate.py` fails the build when a diagram has no
 `<title>`/`<desc>`, when a label has changed or grown, when a label is **outside the box it
@@ -267,6 +268,16 @@ baseline it compares against is written by
 `tools/site-builder/gates/measure_figures.py` (a maintenance tool: it needs a browser, so it runs
 on a machine, not in CI). After changing a diagram, re-measure it:
 
+    python3 tools/site-builder/gates/measure_figures.py
+
+**The redraw.** `tools/site-builder/figures/redraw_type_scale.py` enlarges the type of a diagram
+and reflows it: it measures the figure, scales every font size, re-wraps every label (measured
+in the browser, broken at word boundaries, with a number and its unit kept together), grows every
+card, re-flows the bands and re-routes every connector. It changes no words - the redraw of
+2026-12-03 left every word in all nine diagrams identical and moved only the geometry. It needs a
+browser, so it runs on a machine, not in CI:
+
+    python3 tools/site-builder/figures/redraw_type_scale.py --scale 1.25
     python3 tools/site-builder/gates/measure_figures.py
 
 **Diagrams shipped (nine):** `one-butt-four-parts` (dashboard + problem page),

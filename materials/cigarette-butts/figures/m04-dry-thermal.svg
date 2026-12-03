@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1470" role="img" aria-describedby="m04-dry-thermal-desc" aria-label="Diagram: the M-04 dry thermal route - sort, eject tobacco, bake, grind, extrude, pellets gated, and the operator abandoned the route" font-family="Inter, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 2398.77" role="img" aria-describedby="m04-dry-thermal-desc" aria-label="Diagram: the M-04 dry thermal route - sort, eject tobacco, bake, grind, extrude, pellets gated, and the operator abandoned the route" font-family="Inter, sans-serif">
   <title>M-04: the only dry route — built, run for years, then abandoned by its own operator</title><desc id="m04-dry-thermal-desc">The Keenat route sorts filters from tobacco and paper, bakes the filters, grinds them and compounds them into pellets — a composite whose metals have never been measured.</desc>
   <defs>
     <marker id="arrM4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -6,111 +6,131 @@
     </marker>
   </defs>
 
-  <text x="40" y="58" font-size="20" font-weight="700" letter-spacing="3" fill="#0E7C4A">M-04 · KEENAT SAS · FR3110470A1 · THE ONLY DRY ROUTE</text>
-  <text x="40" y="116" font-size="37" font-weight="700" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Sort, bake long and low, grind, melt — then abandoned by its own operator</text>
-  <text x="40" y="172" font-size="23" fill="#5C6B62">The only water-free, solvent-free route here: sort the butts, eject the tobacco, bake the filters long and low</text>
-  <text x="40" y="204" font-size="23" fill="#5C6B62">to drive contaminants out, and melt the fragments into pellets. The patent proves the steps exist; no removal</text>
-  <text x="40" y="236" font-size="23" fill="#5C6B62">number appears anywhere — and the company's own 2026 report says it ceased material recycling because</text>
-  <text x="40" y="268" font-size="23" fill="#5C6B62">the costs were prohibitive.</text>
+  <text x="40" y="62.92" font-size="25" font-weight="700" letter-spacing="3.75" fill="#0E7C4A">M-04 · KEENAT SAS · FR3110470A1 · THE ONLY DRY ROUTE</text>
+  <text x="40" y="135.42" font-size="46" font-weight="700" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Sort, bake long and low, grind,</text>
+<text x="40" y="213.04" font-size="46" font-weight="700" font-family="Fraunces, Georgia, serif" fill="#1F2A24">melt — then abandoned by its own operator</text>
+  <text x="40" y="251.16" font-size="29" fill="#5C6B62">The only water-free, solvent-free route here: sort the butts, eject the tobacco, bake the filters long and low</text>
+  <text x="40" y="291.16" font-size="29" fill="#5C6B62">to drive contaminants out, and melt the fragments into pellets. The patent proves the steps exist; no removal</text>
+  <text x="40" y="331.16" font-size="29" fill="#5C6B62">number appears anywhere — and the company's own 2026 report says it ceased material recycling because</text>
+  <text x="40" y="371.16" font-size="29" fill="#5C6B62">the costs were prohibitive.</text>
 
   <!-- row 1: sorting line -->
-  <rect x="40" y="330" width="280" height="128" rx="14" fill="#E7F2EC" stroke="#0E7C4A" stroke-width="1.5"/>
-  <text x="62" y="362" font-size="15" font-weight="700" letter-spacing="1.5" fill="#0E7C4A">START</text>
-  <text x="62" y="394" font-size="23" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Collected butts</text>
-  <text x="62" y="420" font-size="17" fill="#5C6B62">butts only — vibrating</text>
-  <text x="62" y="442" font-size="17" fill="#5C6B62">sieve / rotary trommel</text>
+  <rect x="40" y="480.14" width="280" height="185.48" rx="14" fill="#E7F2EC" stroke="#0E7C4A" stroke-width="1.5"/>
+  <text x="62" y="520.14" font-size="19" font-weight="700" letter-spacing="1.88" fill="#0E7C4A">START</text>
+  <text x="62" y="550.77" font-size="29" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Collected butts</text>
+  <text x="62" y="590.56" font-size="21" fill="#5C6B62">butts only — vibrating</text>
+  <text x="62" y="618.06" font-size="21" fill="#5C6B62">sieve / rotary trommel</text>
 
-  <rect x="360" y="330" width="330" height="128" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
-  <text x="384" y="362" font-size="15" font-weight="700" letter-spacing="1.5" fill="#5C6B62">TOBACCO EJECTION</text>
-  <text x="384" y="394" font-size="23" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Compress — don't grind</text>
-  <text x="384" y="420" font-size="17" fill="#5C6B62">screw feeder / knife grinder;</text>
-  <text x="384" y="442" font-size="17" fill="#5C6B62">sieve 3–6 mm, 3–5 passes</text>
+  <rect x="360" y="480.14" width="330" height="234.42" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+  <text x="384" y="520.14" font-size="19" font-weight="700" letter-spacing="1.88" fill="#5C6B62">TOBACCO EJECTION</text>
+  <text x="384" y="550.77" font-size="29" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Compress —</text>
+<text x="384" y="599.7" font-size="29" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">don't grind</text>
+  <text x="384" y="639.5" font-size="21" fill="#5C6B62">screw feeder / knife grinder;</text>
+  <text x="384" y="666.99" font-size="21" fill="#5C6B62">sieve 3–6 mm, 3–5 passes</text>
 
-  <rect x="730" y="330" width="330" height="128" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
-  <text x="754" y="362" font-size="15" font-weight="700" letter-spacing="1.5" fill="#5C6B62">SPLIT · FRACTIONS FR1 / FR2</text>
-  <text x="754" y="394" font-size="23" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Filters vs the rest</text>
-  <text x="754" y="420" font-size="17" fill="#5C6B62">Fr1 = the filters (recycled here)</text>
-  <text x="754" y="442" font-size="17" fill="#5C6B62">Fr2 = tobacco + paper (burned)</text>
+  <rect x="730" y="480.14" width="330" height="272.54" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+  <text x="754" y="520.14" font-size="19" font-weight="700" letter-spacing="1.88" fill="#5C6B62">SPLIT · FRACTIONS FR1 /</text>
+<text x="754" y="552.2" font-size="19" font-weight="700" letter-spacing="1.88" fill="#5C6B62">FR2</text>
+  <text x="754" y="582.83" font-size="29" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Filters vs the rest</text>
+  <text x="754" y="622.62" font-size="21" fill="#5C6B62">Fr1 = the filters (recycled</text>
+<text x="754" y="650.12" font-size="21" fill="#5C6B62">here)</text>
+  <text x="754" y="677.62" font-size="21" fill="#5C6B62">Fr2 = tobacco + paper</text>
+<text x="754" y="705.12" font-size="21" fill="#5C6B62">(burned)</text>
 
-  <rect x="1100" y="330" width="360" height="128" rx="14" fill="#FFFFFF" stroke="#1F2A24" stroke-width="2"/>
-  <text x="1124" y="362" font-size="15" font-weight="700" letter-spacing="1.5" fill="#5C6B62">FR2 · SOLID RECOVERED FUEL</text>
-  <text x="1124" y="394" font-size="23" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">CSS → cement kilns</text>
-  <text x="1124" y="420" font-size="17" fill="#5C6B62">burned at &gt;1450 °C (claimed —</text>
-  <text x="1124" y="442" font-size="17" fill="#5C6B62">sector figures, company self-report)</text>
+  <rect x="1100" y="480.14" width="360" height="245.04" rx="14" fill="#FFFFFF" stroke="#1F2A24" stroke-width="2"/>
+  <text x="1124" y="520.14" font-size="19" font-weight="700" letter-spacing="1.88" fill="#5C6B62">FR2 · SOLID RECOVERED</text>
+<text x="1124" y="552.2" font-size="19" font-weight="700" letter-spacing="1.88" fill="#5C6B62">FUEL</text>
+  <text x="1124" y="582.83" font-size="29" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">CSS → cement kilns</text>
+  <text x="1124" y="622.62" font-size="21" fill="#5C6B62">burned at &gt;1450 °C (claimed —</text>
+  <text x="1124" y="650.12" font-size="21" fill="#5C6B62">sector figures,</text>
+<text x="1124" y="677.62" font-size="21" fill="#5C6B62">company self-report)</text>
 
-  <path d="M 320 394 L 360 394" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrM4)"/>
-  <path d="M 690 394 L 730 394" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrM4)"/>
-  <path d="M 1060 394 L 1100 394" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrM4)"/>
-  <path d="M 895 458 L 895 530 L 210 530 L 210 570" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrM4)"/>
+  <path d="M 320 582.83 L 360 582.83" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrM4)"/>
+  <path d="M 690 582.83 L 730 582.83" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrM4)"/>
+  <path d="M 1060 582.83 L 1100 582.83" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrM4)"/>
+  <path d="M 895 697.62 L 895 823.02 L 210 823.02 L 210 892.68" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrM4)"/>
 
   <!-- row 2: filter line -->
-  <rect x="40" y="570" width="440" height="192" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
-  <text x="64" y="602" font-size="15" font-weight="700" letter-spacing="1.5" fill="#5C6B62">FIRST HEATING · STEEPING VAT</text>
-  <text x="64" y="634" font-size="23" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Claim 80–100 °C; description 80–160 °C</text>
-  <text x="64" y="660" font-size="17" fill="#5C6B62">preferred 90 °C — internal contradiction,</text>
-  <text x="64" y="686" font-size="17" fill="#5C6B62">both kept (row 1)</text>
-  <text x="64" y="712" font-size="17" fill="#5C6B62">3–12 h; optional vacuum oven evaporates PAHs</text>
-  <text x="64" y="738" font-size="17" fill="#5C6B62">(vacuum level, temperature, dwell: not located)</text>
+  <rect x="40" y="892.68" width="440" height="411.92" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+  <text x="64" y="932.68" font-size="19" font-weight="700" letter-spacing="1.88" fill="#5C6B62">FIRST HEATING · STEEPING VAT</text>
+  <text x="64" y="963.31" font-size="29" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Claim 80–100 °C; description</text>
+<text x="64" y="1012.24" font-size="29" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">80–160 °C</text>
+  <text x="64" y="1052.04" font-size="21" fill="#5C6B62">preferred 90 °C —</text>
+<text x="64" y="1084.54" font-size="21" fill="#5C6B62">internal contradiction,</text>
+  <text x="64" y="1117.04" font-size="21" fill="#5C6B62">both kept (row 1)</text>
+  <text x="64" y="1149.54" font-size="21" fill="#5C6B62">3–12 h; optional vacuum oven evaporates</text>
+<text x="64" y="1182.04" font-size="21" fill="#5C6B62">PAHs</text>
+  <text x="64" y="1214.54" font-size="21" fill="#5C6B62">(vacuum level, temperature,</text>
+<text x="64" y="1247.04" font-size="21" fill="#5C6B62">dwell: not located)</text>
 
-  <rect x="520" y="570" width="440" height="166" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
-  <text x="544" y="602" font-size="15" font-weight="700" letter-spacing="1.5" fill="#5C6B62">GRIND</text>
-  <text x="544" y="634" font-size="23" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">3–5 mm fragments</text>
-  <text x="544" y="660" font-size="17" fill="#5C6B62">low-speed knife grinder, 20–40 min</text>
-  <text x="544" y="686" font-size="17" fill="#5C6B62">(preferred 30); dry toxic dust —</text>
-  <text x="544" y="712" font-size="17" fill="#5C6B62">extraction + respiratory protection</text>
+  <rect x="520" y="892.68" width="440" height="232.98" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+  <text x="544" y="932.68" font-size="19" font-weight="700" letter-spacing="1.88" fill="#5C6B62">GRIND</text>
+  <text x="544" y="963.31" font-size="29" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">3–5 mm fragments</text>
+  <text x="544" y="1003.1" font-size="21" fill="#5C6B62">low-speed knife grinder, 20–40 min</text>
+  <text x="544" y="1035.6" font-size="21" fill="#5C6B62">(preferred 30); dry toxic dust —</text>
+  <text x="544" y="1068.1" font-size="21" fill="#5C6B62">extraction + respiratory protection</text>
 
-  <rect x="1000" y="570" width="460" height="194" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
-  <text x="1024" y="602" font-size="15" font-weight="700" letter-spacing="1.5" fill="#5C6B62">SECOND DECONTAMINATION · EXTRUDER</text>
-  <text x="1024" y="634" font-size="23" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">≥170 °C, preferred 170–240 °C</text>
-  <text x="1024" y="660" font-size="17" fill="#5C6B62">1–5 min, low oxygen; PAHs named as evaporated</text>
-  <text x="1024" y="686" font-size="17" fill="#5C6B62">qualitative only — no measured efficiency anywhere;</text>
-  <text x="1024" y="712" font-size="17" fill="#5C6B62">off-gas capture: not located</text>
-  <text x="1024" y="738" font-size="17" fill="#5C6B62">(row 6 proposal: condenser + carbon filter)</text>
+  <rect x="1000" y="892.68" width="460" height="365.04" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+  <text x="1024" y="932.68" font-size="19" font-weight="700" letter-spacing="1.88" fill="#5C6B62">SECOND DECONTAMINATION ·</text>
+<text x="1024" y="964.74" font-size="19" font-weight="700" letter-spacing="1.88" fill="#5C6B62">EXTRUDER</text>
+  <text x="1024" y="995.37" font-size="29" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">≥170 °C, preferred 170–240 °C</text>
+  <text x="1024" y="1035.16" font-size="21" fill="#5C6B62">1–5 min,</text>
+<text x="1024" y="1067.66" font-size="21" fill="#5C6B62">low oxygen; PAHs named as evaporated</text>
+  <text x="1024" y="1100.16" font-size="21" fill="#5C6B62">qualitative only —</text>
+<text x="1024" y="1132.66" font-size="21" fill="#5C6B62">no measured efficiency anywhere;</text>
+  <text x="1024" y="1165.16" font-size="21" fill="#5C6B62">off-gas capture: not located</text>
+  <text x="1024" y="1197.66" font-size="21" fill="#5C6B62">(row 6 proposal: condenser + carbon filter)</text>
 
-  <path d="M 480 640 L 520 640" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrM4)"/>
-  <path d="M 960 640 L 1000 640" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrM4)"/>
-  <path d="M 1230 710 L 1230 760 L 350 760 L 350 800" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrM4)"/>
+  <path d="M 480 1002.87 L 520 1002.87" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrM4)"/>
+  <path d="M 960 1002.87 L 1000 1002.87" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrM4)"/>
+  <path d="M 1230 1147.04 L 1230 1242.04 L 350 1242.04 L 350 1349.6" fill="none" stroke="#5C6B62" stroke-width="2" marker-end="url(#arrM4)"/>
 
   <!-- row 3: pellets + status -->
-  <rect x="40" y="800" width="620" height="190" rx="14" fill="#FDF3E7" stroke="#E4B85C" stroke-width="1.5" stroke-dasharray="7 5"/>
-  <text x="64" y="832" font-size="15" font-weight="700" letter-spacing="1.5" fill="#9A5B14">THE PELLETS · GATED</text>
-  <text x="64" y="866" font-size="24" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">10–30% filter + 70–90% thermoplastic</text>
-  <text x="64" y="900" font-size="19" fill="#1F2A24">PA6, PA11, PBS, PBSA — street furniture, pipes, panels</text>
-  <text x="64" y="928" font-size="19" fill="#1F2A24">mechanical examples only (PA11 + 10%: 45 MPa max stress)</text>
-  <text x="64" y="956" font-size="17" fill="#9A5B14">no leaching or tox test on the composites exists</text>
+  <rect x="40" y="1349.6" width="620" height="332.98" rx="14" fill="#FDF3E7" stroke="#E4B85C" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="64" y="1389.6" font-size="19" font-weight="700" letter-spacing="1.88" fill="#9A5B14">THE PELLETS · GATED</text>
+  <text x="64" y="1421.68" font-size="30" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">10–30% filter + 70–90% thermoplastic</text>
+  <text x="64" y="1469.39" font-size="24" fill="#1F2A24">PA6, PA11, PBS, PBSA —</text>
+<text x="64" y="1504.39" font-size="24" fill="#1F2A24">street furniture, pipes, panels</text>
+  <text x="64" y="1539.39" font-size="24" fill="#1F2A24">mechanical examples only (PA11 + 10%: 45 MPa</text>
+<text x="64" y="1574.39" font-size="24" fill="#1F2A24">max stress)</text>
+  <text x="64" y="1612.52" font-size="21" fill="#9A5B14">no leaching or tox test on the composites exists</text>
 
-  <rect x="700" y="800" width="760" height="232" rx="14" fill="#FFFFFF" stroke="#1F2A24" stroke-width="2"/>
-  <text x="724" y="832" font-size="15" font-weight="700" letter-spacing="1.5" fill="#5C6B62">COMPANY STATUS · SELF-REPORT, 2026 GUIDE</text>
-  <text x="724" y="866" font-size="24" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Material recycling ceased</text>
-  <text x="724" y="900" font-size="19" fill="#1F2A24">"for several years we ran this process at industrial scale" — then the pivot:</text>
-  <text x="724" y="928" font-size="19" fill="#1F2A24">own LCA found "prohibitive operating costs" and "persistent uncertainty on</text>
-  <text x="724" y="956" font-size="19" fill="#1F2A24">long-term management of extracted pollutants". The strongest economic</text>
-  <text x="724" y="984" font-size="19" fill="#1F2A24">datapoint this route has (row 9). Heating drives pollutants out; nicotine</text>
-  <text x="724" y="1012" font-size="19" fill="#1F2A24">is NOT destroyed at these temperatures (row 2, ai_inference).</text>
+  <rect x="700" y="1349.6" width="760" height="456.29" rx="14" fill="#FFFFFF" stroke="#1F2A24" stroke-width="2"/>
+  <text x="724" y="1389.6" font-size="19" font-weight="700" letter-spacing="1.88" fill="#5C6B62">COMPANY STATUS · SELF-REPORT, 2026 GUIDE</text>
+  <text x="724" y="1421.68" font-size="30" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Material recycling ceased</text>
+  <text x="724" y="1469.39" font-size="24" fill="#1F2A24">"for several years we ran this process at industrial scale" —</text>
+<text x="724" y="1504.39" font-size="24" fill="#1F2A24">then the pivot:</text>
+  <text x="724" y="1539.39" font-size="24" fill="#1F2A24">own LCA found "prohibitive operating costs" and "persistent</text>
+<text x="724" y="1574.39" font-size="24" fill="#1F2A24">uncertainty on</text>
+  <text x="724" y="1609.39" font-size="24" fill="#1F2A24">long-term management of extracted pollutants". The strongest</text>
+<text x="724" y="1644.39" font-size="24" fill="#1F2A24">economic</text>
+  <text x="724" y="1679.39" font-size="24" fill="#1F2A24">datapoint this route has (row 9). Heating drives pollutants out;</text>
+<text x="724" y="1714.39" font-size="24" fill="#1F2A24">nicotine</text>
+  <text x="724" y="1749.39" font-size="24" fill="#1F2A24">is NOT destroyed at these temperatures (row 2, ai_inference).</text>
 
   <!-- metals gate -->
-  <rect x="40" y="1045" width="1420" height="135" rx="14" fill="#FDF3E7" stroke="#E4B85C" stroke-width="1.5" stroke-dasharray="7 5"/>
-  <text x="66" y="1094" font-size="17" font-weight="700" letter-spacing="1.5" fill="#9A5B14">THE METALS GATE — ROW 10 OF THE PLAN</text>
-  <text x="66" y="1128" font-size="19" fill="#1F2A24">Cd/Pb/As/Hg uncharacterised in the fiber feed and the pellets. Until ICP-MS and a leach test pass,</text>
-  <text x="66" y="1154" font-size="19" fill="#1F2A24">non-food, non-contact applications only.</text>
+  <rect x="40" y="1822.14" width="1420" height="197.12" rx="14" fill="#FDF3E7" stroke="#E4B85C" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="66" y="1883.39" font-size="21" font-weight="700" letter-spacing="1.88" fill="#9A5B14">THE METALS GATE — ROW 10 OF THE PLAN</text>
+  <text x="66" y="1922.77" font-size="24" fill="#1F2A24">Cd/Pb/As/Hg uncharacterised in the fiber feed and the pellets. Until ICP-MS and a leach test pass,</text>
+  <text x="66" y="1955.27" font-size="24" fill="#1F2A24">non-food, non-contact applications only.</text>
 
   <!-- legend -->
-  <text x="40" y="1236" font-size="15" font-weight="700" letter-spacing="1.5" fill="#5C6B62">LEGEND</text>
-  <rect x="118" y="1220" width="20" height="20" rx="5" fill="#E7F2EC" stroke="#0E7C4A" stroke-width="1.5"/>
-  <text x="148" y="1236" font-size="17" fill="#1F2A24">the starting material</text>
-  <rect x="338" y="1220" width="20" height="20" rx="5" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
-  <text x="368" y="1236" font-size="17" fill="#1F2A24">step of the published process</text>
-  <rect x="658" y="1220" width="20" height="20" rx="5" fill="#FFFFFF" stroke="#1F2A24" stroke-width="2"/>
-  <text x="688" y="1236" font-size="17" fill="#1F2A24">status record / fuel stream, not this route's product</text>
-  <rect x="1098" y="1220" width="20" height="20" rx="5" fill="#FDF3E7" stroke="#E4B85C" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="1128" y="1236" font-size="17" fill="#1F2A24">gated by the metals gate</text>
+  <text x="40" y="2089.27" font-size="19" font-weight="700" letter-spacing="1.88" fill="#5C6B62">LEGEND</text>
+  <rect x="127.12" y="2070.52" width="20" height="20" rx="5" fill="#E7F2EC" stroke="#0E7C4A" stroke-width="1.5"/>
+  <text x="157.12" y="2089.27" font-size="21" fill="#1F2A24">the starting material</text>
+  <rect x="364.81" y="2070.52" width="20" height="20" rx="5" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+  <text x="394.81" y="2089.27" font-size="21" fill="#1F2A24">step of the published process</text>
+  <rect x="709.55" y="2070.52" width="20" height="20" rx="5" fill="#FFFFFF" stroke="#1F2A24" stroke-width="2"/>
+  <text x="739.55" y="2089.27" font-size="21" fill="#1F2A24">status record / fuel stream, not this route's product</text>
+  <rect x="1165.17" y="2070.52" width="20" height="20" rx="5" fill="#FDF3E7" stroke="#E4B85C" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="1195.17" y="2089.27" font-size="21" fill="#1F2A24">gated by the metals gate</text>
 
   <!-- sources line -->
   <line x1="40" y1="1210" x2="1460" y2="1210" stroke="#E5E2D9" stroke-width="1"/>
-  <text x="40" y="1304" font-size="19" fill="#1F2A24"><tspan font-weight="700">Where these numbers come from.</tspan> Steps, temperatures, equipment and the mechanical examples: FR3110470A1</text>
-  <text x="40" y="1330" font-size="19" fill="#1F2A24">([S1] on the page — claims and description paragraphs; the words nicotine/phenol/pesticide never appear in it).</text>
-  <text x="40" y="1356" font-size="19" fill="#1F2A24">The pivot, the cost wording and the cement-kiln figures: Keenat's own 2026 guide ([S2]) — company self-report,</text>
-  <text x="40" y="1382" font-size="19" fill="#1F2A24">not an independent audit. The vacuum-oven band (60–80 °C, 50–100 mbar) is row 3 and off-gas capture is row 6 —</text>
-  <text x="40" y="1408" font-size="19" fill="#1F2A24">both ai_proposal. The temperature contradiction is kept as row 1. Fr1/Fr2 are the patent's own fractions,</text>
-  <text x="40" y="1434" font-size="19" fill="#1F2A24">numbered here so they are never confused with the method families F1/F2.</text>
+  <text x="40" y="2174.27" font-size="24" fill="#1F2A24"><tspan font-weight="700">Where these numbers come from.</tspan> Steps, temperatures, equipment and the mechanical examples: FR3110470A1</text>
+  <text x="40" y="2206.77" font-size="24" fill="#1F2A24">([S1] on the page — claims and description paragraphs; the words nicotine/phenol/pesticide never appear in it).</text>
+  <text x="40" y="2239.27" font-size="24" fill="#1F2A24">The pivot, the cost wording and the cement-kiln figures: Keenat's own 2026 guide ([S2]) — company self-report,</text>
+  <text x="40" y="2271.77" font-size="24" fill="#1F2A24">not an independent audit. The vacuum-oven band (60–80 °C, 50–100 mbar) is row 3 and off-gas capture is row 6 —</text>
+  <text x="40" y="2304.27" font-size="24" fill="#1F2A24">both ai_proposal. The temperature contradiction is kept as row 1. Fr1/Fr2 are the patent's own fractions,</text>
+  <text x="40" y="2336.77" font-size="24" fill="#1F2A24">numbered here so they are never confused with the method families F1/F2.</text>
 </svg>

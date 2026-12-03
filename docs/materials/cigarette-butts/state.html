@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STATE.md — Cigarette butts — Recycling Empire</title>
-<meta name="description" content="Updated: 2026-12-03 (session 36) | Phase: 6 complete + Phase 7 (site v0.18.0; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.18.0 In…">
+<meta name="description" content="Updated: 2026-12-03 (session 37) | Phase: 6 complete + Phase 7 (site v0.19.0; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.19.0 In…">
 <meta property="og:type" content="website">
 <meta property="og:title" content="STATE.md — Cigarette butts — Recycling Empire">
-<meta property="og:description" content="Updated: 2026-12-03 (session 36) | Phase: 6 complete + Phase 7 (site v0.18.0; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.18.0 In…">
+<meta property="og:description" content="Updated: 2026-12-03 (session 37) | Phase: 6 complete + Phase 7 (site v0.19.0; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.19.0 In…">
 <meta property="og:url" content="https://abdo2048.github.io/recycling-empire/materials/cigarette-butts/state.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="STATE.md — Cigarette butts — Recycling Empire">
-<meta name="twitter:description" content="Updated: 2026-12-03 (session 36) | Phase: 6 complete + Phase 7 (site v0.18.0; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.18.0 In…">
+<meta name="twitter:description" content="Updated: 2026-12-03 (session 37) | Phase: 6 complete + Phase 7 (site v0.19.0; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.19.0 In…">
 <meta name="doc-root" content="../../">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,8 +36,22 @@
 <article class="content">
   <p class="kicker">Resume file</p><h1>STATE.md</h1>
   <p class="doc-sub">STATE — cigarette-butts (materials/cigarette-butts/ in recycling-empire; migrated from butt-lab 2026-11-26)</p>
-  <p class="label-key"><b>Reading the highlights:</b> <span class="lk lk-source_supported"><span>green</span> a published source states this · <span class="lk lk-ai_inference"><span>blue</span> the project’s own reasoning · <span class="lk lk-ai_proposal"><span>amber</span> an estimate still to be tested · <span class="lk lk-parameter_not_located"><span>grey</span> nobody has published it. A blue dot at the end of a paragraph marks that paragraph as the project’s own reasoning; hover any highlight or code for the full definition.</p><p>Updated: 2026-12-03 (session 36) | Phase: 6 complete + Phase 7 (site v0.18.0; desk hunt b Wayback re-run &gt;=2026-12-16 pending) | Version: v0.18.0</p>
+  <p class="label-key"><b>Reading the highlights:</b> <span class="lk lk-source_supported"><span>green</span> a published source states this · <span class="lk lk-ai_inference"><span>blue</span> the project’s own reasoning · <span class="lk lk-ai_proposal"><span>amber</span> an estimate still to be tested · <span class="lk lk-parameter_not_located"><span>grey</span> nobody has published it. A blue dot at the end of a paragraph marks that paragraph as the project’s own reasoning; hover any highlight or code for the full definition.</p><p>Updated: 2026-12-03 (session 37) | Phase: 6 complete + Phase 7 (site v0.19.0; desk hunt b Wayback re-run &gt;=2026-12-16 pending) | Version: v0.19.0</p>
 <h2 id="in-flight-right-now">In flight right now</h2>
+<p>Session 37 (this session) - site v0.19.0 - the type-scale redraw, every word unchanged: the nine
+diagrams were drawn with 17-19 unit body text and the page rendered them at 900 px, so a diagram's
+body reached the reader at 11-14 px - smaller than the 16 px prose around it. The body is now 21
+units on the same 1500-unit viewBox and the page renders at 1200 px (scale 0.8), so it reaches the
+reader at 16.8 px. Enlarging the type meant the same words no longer fit in the same boxes, so this
+was a re-layout, and it is now a tool rather than a hand edit:
+tools/site-builder/figures/redraw_type_scale.py measures a figure in Chromium, scales every font
+size, re-wraps every label (measured, broken at word boundaries, with a number and its unit kept
+together), grows every card, re-flows the bands and re-routes every connector. Verified: every
+word in all nine diagrams is identical to before; every label is inside its box, clear of every
+connector by 6 units, and on the canvas; the figure gate passes against the new baseline; 0 of 140
+pages scroll sideways at 390 px or 1440 px. The first run of the redraw also caught six defects in
+the tool itself, each fixed and re-verified. HOUSE-STYLE.md section 9 carries the arithmetic, the
+gate and the redraw.</p>
 <p>Session 36 (this session) - site v0.18.0 - the round-3 figure review's findings applied, no
 claim, number or label changed: <a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F1 — mechanical / physical. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F1</a> <a class="cref" href="methods/M-04-keenat-dry-thermal.html" data-tip="action plan M-04 — Keenat dry thermal decontamination + extrusion compound (FR3110470A1). a method the project turned into a step-by-step plan you could test in a lab: what is disclosed, what is an estimate, and how to check it. M-01 to M-08 are the eight priority methods.">M-04</a>'s metals-gate box moved and grew (y=1000 h=120 -&gt;
 y=1045 h=135), so it no longer paints over the company-status card and holds its own two lines;
@@ -174,11 +188,18 @@ the own-page cref could drop its anchor like the session-30 sidebar treatment. (
 figure review's findings are applied - <a class="cref" href="methods/M-04-keenat-dry-thermal.html" data-tip="action plan M-04 — Keenat dry thermal decontamination + extrusion compound (FR3110470A1). a method the project turned into a step-by-step plan you could test in a lab: what is disclosed, what is an estimate, and how to check it. M-01 to M-08 are the eight priority methods.">M-04</a>'s gate box fixed, the figure gate now measures the
 boxes (with a shipped measurement tool), the figures render at 1200px so their type matches the
 prose, one-butt gained its LEGEND row, the family-code gate reads the diagrams, and the
-reviewer's rulebook is committed. (8) OPEN 2026-12-03: the type-scale redraw (the diagrams' own
-type at 1:1, so the body reads at 19px rather than 15.2) is a re-layout of all nine diagrams and
-stays open; the 1200px rendering is the fix that needed no redraw.</p>
+reviewer's rulebook is committed. (8) DONE 2026-12-03 - session 37: the type-scale redraw is done. The body text
+now reaches the reader at 16.8px (21 units at the 1200px render), the redraw is a shipped tool,
+and every word in the nine diagrams is unchanged. What it cost: the diagrams are 50-80% taller,
+so they scroll further down the page.</p>
 <h2 id="done">Done</h2>
 <ul>
+<li>
+<p>2026-12-03 (session 37): <strong>The type-scale redraw - site v0.19.0 (no research content
+  changed).</strong> The diagrams' body text now reaches the reader at 16.8 px, level with the prose. The
+  redraw is a shipped tool (tools/site-builder/figures/redraw_type_scale.py), the baseline is
+  re-measured, and every word in the nine diagrams is unchanged.</p>
+</li>
 <li>
 <p>2026-12-03 (session 36): <strong>The round-3 figure review applied - site v0.18.0.</strong> <a class="cref" href="methods/M-04-keenat-dry-thermal.html" data-tip="action plan M-04 — Keenat dry thermal decontamination + extrusion compound (FR3110470A1). a method the project turned into a step-by-step plan you could test in a lab: what is disclosed, what is an estimate, and how to check it. M-01 to M-08 are the eight priority methods.">M-04</a>'s metals-gate
   box fixed; the figure gate now measures the boxes as well as the labels, with a shipped
