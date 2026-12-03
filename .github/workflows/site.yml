@@ -2,7 +2,18 @@ name: site
 
 on:
   push:
-    paths: ["materials/**", "tools/**", ".github/workflows/site.yml"]
+    # the site is rendered from materials/ AND from the root documents the builder
+    # publishes (PLAYBOOK.md, SITE-DESIGN.md, START-A-NEW-MATERIAL.md) and the
+    # site-level machine map (llms.txt). A change to any of them has to rebuild
+    # docs/, or the live site keeps serving the old version of that page.
+    paths:
+      - "materials/**"
+      - "tools/**"
+      - "llms.txt"
+      - "PLAYBOOK.md"
+      - "SITE-DESIGN.md"
+      - "START-A-NEW-MATERIAL.md"
+      - ".github/workflows/site.yml"
   workflow_dispatch:
 
 permissions:
@@ -31,6 +42,15 @@ jobs:
         run: |
           pip install --quiet markdown pyyaml
           python3 tools/site-builder/build.py .
+
+      - name: Session check (gates, version, records, labels, codes)
+        # One command, run against the tree as it stands: every build gate, the
+        # version agreement, the records, the evidence-label rule, the
+        # family-code gate, and the published artifacts. A failure here leaves
+        # the live site untouched, because the docs-commit step below is skipped.
+        run: |
+          pip install --quiet markdown pyyaml
+          python3 tools/session_check.py
 
       - name: Commit rendered site + migrated material
         run: |
