@@ -65,6 +65,7 @@ rediscover them.
 | **A wide table must never change the page grid** | one page becomes a different width and loses its rail | `SITE-DESIGN.md` 12c |
 | **`docs/` is generated.** Hand-edits are overwritten by the next build | your fix disappears | `tools/site-builder/build.py` |
 | **The local `markdown` version can differ from CI's** | one page renders slightly differently locally (m06's bold) | commit the sources; let CI build `docs/` |
+| **A diagram is measured, not eyeballed.** The baseline freezes the labels AND the boxes; a box that is too small for unchanged text passes a label-only gate | text leaves its box, or a box paints over the one above it | after editing a diagram run `measure_figures.py` (it needs a browser) and commit the new baseline |
 | **The CI trigger only covers `materials/`, `tools/` and itself** | a change to `PLAYBOOK.md`, `SITE-DESIGN.md` or `llms.txt` does not rebuild the site, so the live page keeps the old version | the patch is in `reviews/agent-runtime-pass-2026-12-02/ci-trigger-paths.patch`; the GitHub App cannot write `.github/workflows` |
 
 ## 5. Session protocol
@@ -90,6 +91,7 @@ rediscover them.
     python3 tools/site-builder/build.py .                 # build the site into docs/
     python3 tools/session_check.py                        # gates + version + records + labels
     python3 tools/site-builder/gates/figure_gate.py       # diagram text must fit its box
+    python3 tools/site-builder/gates/measure_figures.py    # re-measure the diagrams after editing one
 
 ## 7. The agent layer - three files, each with one job
 

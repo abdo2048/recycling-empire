@@ -25,7 +25,7 @@ What it checks:
 Exit code 0 = the diagrams are sound and the baseline is written; 1 = a problem
 was found (the baseline is still written, so the fix can be measured against it).
 """
-SCOPE = "standing"
+SCOPE = "tool - it writes the baseline, it is not a gate (it needs a browser)"
 import json
 import math
 import os

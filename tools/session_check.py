@@ -43,6 +43,7 @@ sys.dont_write_bytecode = True
 ROOT = pathlib.Path(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
 os.chdir(ROOT)
 fails, warns, skipped = [], [], []
+tools_seen = []
 
 
 def head(t):
@@ -104,6 +105,10 @@ for g in gates:
     src = g.read_text(encoding="utf-8", errors="replace")
     scope = SCOPE_RE.search(src)
     scope = scope.group(1) if scope else "standing"
+    if scope.startswith("tool"):
+        print(f"  TOOL  {g.name}  ({scope})")
+        tools_seen.append(g.name)
+        continue
     if not scope.startswith("standing"):
         print(f"  SKIP  {g.name}  (scope: {scope})")
         skipped.append(f"gate {g.name}: {scope}")
@@ -310,6 +315,11 @@ elif warns:
         print("  -", w)
 else:
     print("SESSION CHECK PASSED - ready to push")
+if tools_seen:
+    print()
+    print("tools, not gates (run them by hand when they are needed):")
+    for t in tools_seen:
+        print("  -", t)
 if skipped:
     print()
     print("not run here:")
