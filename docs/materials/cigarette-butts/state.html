@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STATE.md — Cigarette butts — Recycling Empire</title>
-<meta name="description" content="Updated: 2026-12-03 (session 33) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.17.0 In…">
+<meta name="description" content="Updated: 2026-12-03 (session 34) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.17.0 In…">
 <meta property="og:type" content="website">
 <meta property="og:title" content="STATE.md — Cigarette butts — Recycling Empire">
-<meta property="og:description" content="Updated: 2026-12-03 (session 33) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.17.0 In…">
+<meta property="og:description" content="Updated: 2026-12-03 (session 34) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.17.0 In…">
 <meta property="og:url" content="https://abdo2048.github.io/recycling-empire/materials/cigarette-butts/state.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="STATE.md — Cigarette butts — Recycling Empire">
-<meta name="twitter:description" content="Updated: 2026-12-03 (session 33) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.17.0 In…">
+<meta name="twitter:description" content="Updated: 2026-12-03 (session 34) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.17.0 In…">
 <meta name="doc-root" content="../../">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,8 +36,18 @@
 <article class="content">
   <p class="kicker">Resume file</p><h1>STATE.md</h1>
   <p class="doc-sub">STATE — cigarette-butts (materials/cigarette-butts/ in recycling-empire; migrated from butt-lab 2026-11-26)</p>
-  <p class="label-key"><b>Reading the highlights:</b> <span class="lk lk-source_supported"><span>green</span> a published source states this · <span class="lk lk-ai_inference"><span>blue</span> the project’s own reasoning · <span class="lk lk-ai_proposal"><span>amber</span> an estimate still to be tested · <span class="lk lk-parameter_not_located"><span>grey</span> nobody has published it. A blue dot at the end of a paragraph marks that paragraph as the project’s own reasoning; hover any highlight or code for the full definition.</p><p>Updated: 2026-12-03 (session 33) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run &gt;=2026-12-16 pending) | Version: v0.17.0</p>
+  <p class="label-key"><b>Reading the highlights:</b> <span class="lk lk-source_supported"><span>green</span> a published source states this · <span class="lk lk-ai_inference"><span>blue</span> the project’s own reasoning · <span class="lk lk-ai_proposal"><span>amber</span> an estimate still to be tested · <span class="lk lk-parameter_not_located"><span>grey</span> nobody has published it. A blue dot at the end of a paragraph marks that paragraph as the project’s own reasoning; hover any highlight or code for the full definition.</p><p>Updated: 2026-12-03 (session 34) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run &gt;=2026-12-16 pending) | Version: v0.17.0</p>
 <h2 id="in-flight-right-now">In flight right now</h2>
+<p>Session 34 (this session) - CI portability fix, no site change, the version stands at v0.17.0:
+the owner applied the CI trigger patch by hand, and the workflow file on main is byte-identical to
+the patch target - the trigger paths cover the root documents the site is rendered from, and the
+session-check step runs before docs/ is committed. The first CI run of that new step FAILED, and it
+failed on something real: session26_sweep_gate.py shelled out to ripgrep, which a GitHub Actions
+runner does not have, so the gate died with FileNotFoundError, the check failed, and the
+docs-commit step was skipped - which is the safety property working as designed (the live site was
+untouched by the failed run). The gate now walks docs/ in pure Python. Everything else in that run
+passed: the build, the other six gates, the version agreement, the records, the label rule, the
+artifacts, and the freshness comparison.</p>
 <p>Session 33 (this session) - site v0.17.0 - the F-enumeration collision closed, no claim,
 number or label changed: the collision was wider than the STATE item said. Five namespaces use an
 F-like code, and only one of them may use a bare code. The glossary's <a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F0 — staged washing. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F0</a>-F6 are the method
@@ -124,6 +134,12 @@ cards) and root chrome self-links remain (playbook ×2, site-design ×2, home br
 the own-page cref could drop its anchor like the session-30 sidebar treatment.</p>
 <h2 id="done">Done</h2>
 <ul>
+<li>
+<p>2026-12-03 (session 34): <strong>CI portability fix (no site change).</strong> The owner's hand-applied CI
+  patch is byte-identical to the intended workflow file. The first CI run of the session-check step
+  failed on a ripgrep dependency in one gate; the gate no longer shells out, so the gates run on a
+  bare GitHub Actions runner.</p>
+</li>
 <li>
 <p>2026-12-03 (session 33): <strong>F-enumeration collision closed - site v0.17.0 (no claim, number or
   label changed).</strong> The two batch-01 reports write B1-Fn throughout; the ICP-MS plan's sample
