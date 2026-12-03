@@ -35,6 +35,11 @@ import subprocess
 import sys
 import tempfile
 
+# Importing the builder as a module would leave a __pycache__ behind in
+# tools/site-builder/. CI commits with "git add -A", so that junk would end up
+# in the repository.
+sys.dont_write_bytecode = True
+
 ROOT = pathlib.Path(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
 os.chdir(ROOT)
 fails, warns, skipped = [], [], []

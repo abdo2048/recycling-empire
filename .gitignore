@@ -1,0 +1,5 @@
+# Python bytecode caches: the builder and the gates are imported as modules, so
+# running them leaves a __pycache__ behind. CI commits with "git add -A", and a
+# stray .pyc in the tree is junk in the repository.
+__pycache__/
+*.pyc

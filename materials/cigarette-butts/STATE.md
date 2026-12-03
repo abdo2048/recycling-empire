@@ -12,7 +12,13 @@ runner does not have, so the gate died with FileNotFoundError, the check failed,
 docs-commit step was skipped - which is the safety property working as designed (the live site was
 untouched by the failed run). The gate now walks docs/ in pure Python. Everything else in that run
 passed: the build, the other six gates, the version agreement, the records, the label rule, the
-artifacts, and the freshness comparison.
+artifacts, and the freshness comparison. The same exercise found two more CI-only defects: the
+builder is imported as a module, so the check left a __pycache__ behind that CI's 'git add -A'
+committed (now fixed three ways: a .gitignore, the tracked .pyc files untracked, and
+sys.dont_write_bytecode in session_check.py); and a squash-merge to main does not trigger the
+path-filtered workflow, while a direct push to main does - the check runs on every PR branch,
+which is where the content is checked, so a merge is still checked, and the owner's own push to
+main is the case that failed.
 
 Session 33 (this session) - site v0.17.0 - the F-enumeration collision closed, no claim,
 number or label changed: the collision was wider than the STATE item said. Five namespaces use an
@@ -108,7 +114,8 @@ the own-page cref could drop its anchor like the session-30 sidebar treatment.
 - 2026-12-03 (session 34): **CI portability fix (no site change).** The owner's hand-applied CI
   patch is byte-identical to the intended workflow file. The first CI run of the session-check step
   failed on a ripgrep dependency in one gate; the gate no longer shells out, so the gates run on a
-  bare GitHub Actions runner.
+  bare GitHub Actions runner. Also: the check no longer leaves a __pycache__ behind for CI to
+  commit, and two tracked .pyc files were untracked.
 
 - 2026-12-03 (session 33): **F-enumeration collision closed - site v0.17.0 (no claim, number or
   label changed).** The two batch-01 reports write B1-Fn throughout; the ICP-MS plan's sample
