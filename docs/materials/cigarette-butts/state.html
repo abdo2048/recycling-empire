@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STATE.md — Cigarette butts — Recycling Empire</title>
-<meta name="description" content="Updated: 2026-12-03 (session 34) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.17.0 In…">
+<meta name="description" content="Updated: 2026-12-03 (session 35) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.17.0 In…">
 <meta property="og:type" content="website">
 <meta property="og:title" content="STATE.md — Cigarette butts — Recycling Empire">
-<meta property="og:description" content="Updated: 2026-12-03 (session 34) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.17.0 In…">
+<meta property="og:description" content="Updated: 2026-12-03 (session 35) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.17.0 In…">
 <meta property="og:url" content="https://abdo2048.github.io/recycling-empire/materials/cigarette-butts/state.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="STATE.md — Cigarette butts — Recycling Empire">
-<meta name="twitter:description" content="Updated: 2026-12-03 (session 34) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.17.0 In…">
+<meta name="twitter:description" content="Updated: 2026-12-03 (session 35) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run &amp;gt;=2026-12-16 pending) | Version: v0.17.0 In…">
 <meta name="doc-root" content="../../">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,8 +36,22 @@
 <article class="content">
   <p class="kicker">Resume file</p><h1>STATE.md</h1>
   <p class="doc-sub">STATE — cigarette-butts (materials/cigarette-butts/ in recycling-empire; migrated from butt-lab 2026-11-26)</p>
-  <p class="label-key"><b>Reading the highlights:</b> <span class="lk lk-source_supported"><span>green</span> a published source states this · <span class="lk lk-ai_inference"><span>blue</span> the project’s own reasoning · <span class="lk lk-ai_proposal"><span>amber</span> an estimate still to be tested · <span class="lk lk-parameter_not_located"><span>grey</span> nobody has published it. A blue dot at the end of a paragraph marks that paragraph as the project’s own reasoning; hover any highlight or code for the full definition.</p><p>Updated: 2026-12-03 (session 34) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run &gt;=2026-12-16 pending) | Version: v0.17.0</p>
+  <p class="label-key"><b>Reading the highlights:</b> <span class="lk lk-source_supported"><span>green</span> a published source states this · <span class="lk lk-ai_inference"><span>blue</span> the project’s own reasoning · <span class="lk lk-ai_proposal"><span>amber</span> an estimate still to be tested · <span class="lk lk-parameter_not_located"><span>grey</span> nobody has published it. A blue dot at the end of a paragraph marks that paragraph as the project’s own reasoning; hover any highlight or code for the full definition.</p><p>Updated: 2026-12-03 (session 35) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run &gt;=2026-12-16 pending) | Version: v0.17.0</p>
 <h2 id="in-flight-right-now">In flight right now</h2>
+<p>Session 35 (this session) - round-3 diagram review, no site content changed, the version stands
+at v0.17.0: the open item was "the two pilot diagrams still need a round-3 reviewer before they
+land", and its premise was out of date - both pilots have ALREADY landed, re-authored as the
+house-style SVG figures (one-butt-four-parts in problem.md + the dashboard; inv01-five-streams in
+<a class="cref" href="inventions/INV-01-split-loop-refinery.html" data-tip="invented route INV-01 — Split-loop butt refinery (mass-balance-first pilot route). a method the AI designed from parts of the other methods; a proposal, not a tested process.">INV-01</a>), so the pilot prototypes must not land or they would duplicate the shipped diagrams. The
+review therefore covered the nine figures that are actually on the site: 492 text nodes measured in
+Chromium (every label's box, font, size and colour) against the house style § 9, the reviewer's own
+rulebook, and the build gates. Eight of the nine are clean. One real defect: <a class="cref" href="methods/M-04-keenat-dry-thermal.html" data-tip="action plan M-04 — Keenat dry thermal decontamination + extrusion compound (FR3110470A1). a method the project turned into a step-by-step plan you could test in a lab: what is disclosed, what is an estimate, and how to check it. M-01 to M-08 are the eight priority methods.">M-04</a>'s metals-gate box
+is too small for its own text and overlaps the company-status card above it - the amber fill paints
+over the card's last line and the gate box's two body lines hang across its bottom border. The fix
+is prepared as a one-line patch (the box moves down and grows; no text moves, so the frozen label
+geometry stays valid) and re-measured clean. It is NOT applied: the reviewer does not edit material
+in place, so the patch waits for the owner's arbitration. Six findings are recorded in
+reviews/round-3-figure-review-2026-12-03/ (brief.md + findings.md + m04-gate-box.patch).</p>
 <p>Session 34 (this session) - CI portability fix, no site change, the version stands at v0.17.0:
 the owner applied the CI trigger patch by hand, and the workflow file on main is byte-identical to
 the patch target - the trigger paths cover the root documents the site is rendered from, and the
@@ -137,9 +151,27 @@ the bottom of LOG.md out of chronological order (append-only record left verbati
 entry restores top placement). (6) nav polish (session-30 census): annotate_codes still renders
 fragment-less cref self-anchors when a page cites its own code (<a class="cref" href="inventions/INV-01-split-loop-refinery.html" data-tip="invented route INV-01 — Split-loop butt refinery (mass-balance-first pilot route). a method the AI designed from parts of the other methods; a proposal, not a tested process.">INV-01</a> ×2, <span class="gloss" tabindex="0" data-tip="batch-02 — the second research run, which re-organised the knowledge by process type and produced the pages of this site, including the five component proposals (P1–P5).">batch-02</span> ×2, <a class="cref" href="methods/M-06-terracycle-trade-secret.html" data-tip="action plan M-06 — TerraCycle cigarette waste route (trade-secret process). a method the project turned into a step-by-step plan you could test in a lab: what is disclosed, what is an estimate, and how to check it. M-01 to M-08 are the eight priority methods.">M-06</a>,
 cards) and root chrome self-links remain (playbook ×2, site-design ×2, home brand) — cosmetic;
-the own-page cref could drop its anchor like the session-30 sidebar treatment.</p>
+the own-page cref could drop its anchor like the session-30 sidebar treatment. (7) the round-3
+figure review (session 35): <a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F1 — mechanical / physical. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F1</a>'s patch (m04-gate-box.patch) is prepared and re-measured clean, and
+waits for the owner's arbitration - a reviewer does not edit material in place; with it, <a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F2 — thermal. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F2</a>'s gate
+extension (a label must be inside its box) would close the defect class for good. (8) <a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F3 — chemical. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F3</a> is a
+reading decision, not a defect: the figures render at 0.6 scale, so a diagram's body text is 13-14
+px against the site's 16 px prose and its kickers 11 px - type scale, render width, or leave it.</p>
 <h2 id="done">Done</h2>
 <ul>
+<li>
+<p>2026-12-03 (session 35): <strong>Round-3 diagram review - nine figures measured, one real defect found
+  (no site change).</strong> <a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F1 — mechanical / physical. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F1</a>: <a class="cref" href="methods/M-04-keenat-dry-thermal.html" data-tip="action plan M-04 — Keenat dry thermal decontamination + extrusion compound (FR3110470A1). a method the project turned into a step-by-step plan you could test in a lab: what is disclosed, what is an estimate, and how to check it. M-01 to M-08 are the eight priority methods.">M-04</a>'s metals-gate box is too small and overlaps the card above it; the
+  fix is prepared as a patch and awaits arbitration. <a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F2 — thermal. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F2</a>: the figure gate freezes label geometry but
+  never checks that a label is inside its box, which is why <a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F1 — mechanical / physical. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F1</a> passed it. <a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F3 — chemical. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F3</a>: the figures render
+  at 0.6 scale (900 px of a 1500-unit viewBox in a 730 px column), so a diagram's body text is
+  13-14 px against the site's 16 px prose - a reading decision for the owner. <a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F4 — biological. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F4</a>: one-butt is the
+  only figure without a LEGEND row. <a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F5 — material incorporation. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F5</a>: the figures sit outside the family-code gate, and <a class="cref" href="methods/M-06-terracycle-trade-secret.html" data-tip="action plan M-06 — TerraCycle cigarette waste route (trade-secret process). a method the project turned into a step-by-step plan you could test in a lab: what is disclosed, what is an estimate, and how to check it. M-01 to M-08 are the eight priority methods.">M-06</a>'s
+  figure still uses the pre-session-33 wording "round-1 arbitration <a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F3 — chemical. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F3</a>/<a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F4 — biological. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F4</a>". <a class="cref" href="glossary.html#the-seven-method-families" data-tip="method family F6 — product routes. what physically happens to the butt; the glossary's family table holds the one-line definitions and the method anchors.">F6</a>: the reviewer's
+  visual rulebook is not in the repository. What passed: no label off the canvas, no number off the
+  shelf in any of the nine, the aria wiring complete, the sources line everywhere, the worst
+  contrast 4.58:1 (AA), orthogonal connectors, unique marker ids.</p>
+</li>
 <li>
 <p>2026-12-03 (session 34): <strong>CI portability fix (no site change).</strong> The owner's hand-applied CI
   patch is byte-identical to the intended workflow file. The first CI run of the session-check step
