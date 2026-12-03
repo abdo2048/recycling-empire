@@ -1,0 +1,20 @@
+The prepared fix for F1 of the round-3 figure review: M-04's metals-gate box is too small for
+its own text and overlaps the card above it. The box moves down and grows; no text moves, no
+claim changes, and the label geometry the build gate has frozen stays valid.
+
+    git apply materials/cigarette-butts/reviews/round-3-figure-review-2026-12-03/m04-gate-box.patch
+
+Measured after the change (Chromium getBBox, the same check the review used): 0 labels escaping
+their box and 0 labels on another box's border, against 1 and 1 before.
+
+--- a/materials/cigarette-butts/figures/m04-dry-thermal.svg
++++ b/materials/cigarette-butts/figures/m04-dry-thermal.svg
+@@ -89,7 +89,7 @@
+   <text x="724" y="1012" font-size="19" fill="#1F2A24">is NOT destroyed at these temperatures (row 2, ai_inference).</text>
+ 
+   <!-- metals gate -->
+-  <rect x="40" y="1000" width="1420" height="120" rx="14" fill="#FDF3E7" stroke="#E4B85C" stroke-width="1.5" stroke-dasharray="7 5"/>
++  <rect x="40" y="1045" width="1420" height="135" rx="14" fill="#FDF3E7" stroke="#E4B85C" stroke-width="1.5" stroke-dasharray="7 5"/>
+   <text x="66" y="1094" font-size="17" font-weight="700" letter-spacing="1.5" fill="#9A5B14">THE METALS GATE — ROW 10 OF THE PLAN</text>
+   <text x="66" y="1128" font-size="19" fill="#1F2A24">Cd/Pb/As/Hg uncharacterised in the fiber feed and the pellets. Until ICP-MS and a leach test pass,</text>
+   <text x="66" y="1154" font-size="19" fill="#1F2A24">non-food, non-contact applications only.</text>

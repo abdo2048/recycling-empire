@@ -1,7 +1,22 @@
 # STATE — cigarette-butts (materials/cigarette-butts/ in recycling-empire; migrated from butt-lab 2026-11-26)
-Updated: 2026-12-03 (session 34) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.17.0
+Updated: 2026-12-03 (session 35) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.17.0
 
 ## In flight right now
+
+Session 35 (this session) - round-3 diagram review, no site content changed, the version stands
+at v0.17.0: the open item was "the two pilot diagrams still need a round-3 reviewer before they
+land", and its premise was out of date - both pilots have ALREADY landed, re-authored as the
+house-style SVG figures (one-butt-four-parts in problem.md + the dashboard; inv01-five-streams in
+INV-01), so the pilot prototypes must not land or they would duplicate the shipped diagrams. The
+review therefore covered the nine figures that are actually on the site: 492 text nodes measured in
+Chromium (every label's box, font, size and colour) against the house style § 9, the reviewer's own
+rulebook, and the build gates. Eight of the nine are clean. One real defect: M-04's metals-gate box
+is too small for its own text and overlaps the company-status card above it - the amber fill paints
+over the card's last line and the gate box's two body lines hang across its bottom border. The fix
+is prepared as a one-line patch (the box moves down and grows; no text moves, so the frozen label
+geometry stays valid) and re-measured clean. It is NOT applied: the reviewer does not edit material
+in place, so the patch waits for the owner's arbitration. Six findings are recorded in
+reviews/round-3-figure-review-2026-12-03/ (brief.md + findings.md + m04-gate-box.patch).
 
 Session 34 (this session) - CI portability fix, no site change, the version stands at v0.17.0:
 the owner applied the CI trigger patch by hand, and the workflow file on main is byte-identical to
@@ -107,9 +122,26 @@ the bottom of LOG.md out of chronological order (append-only record left verbati
 entry restores top placement). (6) nav polish (session-30 census): annotate_codes still renders
 fragment-less cref self-anchors when a page cites its own code (INV-01 ×2, batch-02 ×2, M-06,
 cards) and root chrome self-links remain (playbook ×2, site-design ×2, home brand) — cosmetic;
-the own-page cref could drop its anchor like the session-30 sidebar treatment.
+the own-page cref could drop its anchor like the session-30 sidebar treatment. (7) the round-3
+figure review (session 35): F1's patch (m04-gate-box.patch) is prepared and re-measured clean, and
+waits for the owner's arbitration - a reviewer does not edit material in place; with it, F2's gate
+extension (a label must be inside its box) would close the defect class for good. (8) F3 is a
+reading decision, not a defect: the figures render at 0.6 scale, so a diagram's body text is 13-14
+px against the site's 16 px prose and its kickers 11 px - type scale, render width, or leave it.
 
 ## Done
+
+- 2026-12-03 (session 35): **Round-3 diagram review - nine figures measured, one real defect found
+  (no site change).** F1: M-04's metals-gate box is too small and overlaps the card above it; the
+  fix is prepared as a patch and awaits arbitration. F2: the figure gate freezes label geometry but
+  never checks that a label is inside its box, which is why F1 passed it. F3: the figures render
+  at 0.6 scale (900 px of a 1500-unit viewBox in a 730 px column), so a diagram's body text is
+  13-14 px against the site's 16 px prose - a reading decision for the owner. F4: one-butt is the
+  only figure without a LEGEND row. F5: the figures sit outside the family-code gate, and M-06's
+  figure still uses the pre-session-33 wording "round-1 arbitration F3/F4". F6: the reviewer's
+  visual rulebook is not in the repository. What passed: no label off the canvas, no number off the
+  shelf in any of the nine, the aria wiring complete, the sources line everywhere, the worst
+  contrast 4.58:1 (AA), orthogonal connectors, unique marker ids.
 
 - 2026-12-03 (session 34): **CI portability fix (no site change).** The owner's hand-applied CI
   patch is byte-identical to the intended workflow file. The first CI run of the session-check step
