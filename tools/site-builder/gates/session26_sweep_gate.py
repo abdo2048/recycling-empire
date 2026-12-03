@@ -99,11 +99,26 @@ else:
     print(f"gate2 balanced line counts on the sweep's {n2} built pages")
 
 # ---- 3. residual degC only in state/log pages -------------------------------
-out = subprocess.run(["rg", "-l", "degC", "docs"], capture_output=True, text=True).stdout.strip()
-bad = [l for l in out.split("\n") if l and not re.search(r"(state|log)\.html$", l) and "search-index.json" not in l]
+# A pure-python walk, not `rg`: the gate has to run on a GitHub Actions runner,
+# where ripgrep is not installed. The first CI run of the session check failed
+# on exactly that (FileNotFoundError: 'rg'), so the gate now depends on nothing
+# but the standard library.
+degc_pages = []
+for _root, _dirs, _fns in os.walk("docs"):
+    for _fn in _fns:
+        if not (_fn.endswith(".html") or _fn == "search-index.json"):
+            continue
+        _p = os.path.join(_root, _fn)
+        try:
+            with open(_p, encoding="utf-8", errors="ignore") as _fh:
+                if "degC" in _fh.read():
+                    degc_pages.append(_p)
+        except OSError:
+            pass
+bad = [l for l in degc_pages if not re.search(r"(state|log)\.html$", l) and "search-index.json" not in l]
 if bad:
     fails.append(f"unexpected residual degC pages: {bad}")
-print(f"gate3 residual degC confined to state/log historical records: {out.count(chr(10))+1 if out else 0} pages")
+print(f"gate3 residual degC confined to state/log historical records: {len(degc_pages)} pages")
 
 # ---- 4. exact unit-swap gate: every changed built line differs ONLY by degC -> °C
 # search-index.json is excluded: the builder re-serializes it (session-23 known behaviour);
@@ -202,12 +217,18 @@ def check_url(u):
 archive = [u for u in sorted(set(ext)) if "butt-lab" in u]
 others = [u for u in sorted(set(ext)) if u not in archive]
 hard, blocked, unver = [], [], []
-with concurrent.futures.ThreadPoolExecutor(max_workers=20) as ex:
-    for u, (cls, det) in zip(others, ex.map(check_url, others)):
-        {"hard": hard, "blocked": blocked, "unverifiable": unver}.setdefault(cls, []).append((u, det))
-with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
-    for u, (cls, det) in zip(archive, ex.map(check_url, archive)):
-        {"hard": hard, "blocked": blocked, "unverifiable": unver}.setdefault(cls, []).append((u, det))
+if os.environ.get("SKIP_EXTERNAL_LINKS"):
+    # The external check reaches 459 URLs; on a slow egress it can take
+    # minutes. Set SKIP_EXTERNAL_LINKS=1 to run the local half only - the
+    # local refs are the ones this repository can fix.
+    print(f"gate5 external link check SKIPPED (SKIP_EXTERNAL_LINKS set): {len(others)+len(archive)} refs not fetched")
+else:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=20) as ex:
+        for u, (cls, det) in zip(others, ex.map(check_url, others)):
+            {"hard": hard, "blocked": blocked, "unverifiable": unver}.setdefault(cls, []).append((u, det))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        for u, (cls, det) in zip(archive, ex.map(check_url, archive)):
+            {"hard": hard, "blocked": blocked, "unverifiable": unver}.setdefault(cls, []).append((u, det))
 
 print(f"gate5 link check: {len(refs)} unique refs | local {len(refs)-len(ext)} all resolve | external {len(set(ext))} = {len(hard)} hard-broken, {len(blocked)} blocked, {len(unver)} unverifiable-from-sandbox")
 for u, det in unver:

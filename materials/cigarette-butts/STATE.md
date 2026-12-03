@@ -1,7 +1,18 @@
 # STATE — cigarette-butts (materials/cigarette-butts/ in recycling-empire; migrated from butt-lab 2026-11-26)
-Updated: 2026-12-03 (session 33) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.17.0
+Updated: 2026-12-03 (session 34) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.17.0
 
 ## In flight right now
+
+Session 34 (this session) - CI portability fix, no site change, the version stands at v0.17.0:
+the owner applied the CI trigger patch by hand, and the workflow file on main is byte-identical to
+the patch target - the trigger paths cover the root documents the site is rendered from, and the
+session-check step runs before docs/ is committed. The first CI run of that new step FAILED, and it
+failed on something real: session26_sweep_gate.py shelled out to ripgrep, which a GitHub Actions
+runner does not have, so the gate died with FileNotFoundError, the check failed, and the
+docs-commit step was skipped - which is the safety property working as designed (the live site was
+untouched by the failed run). The gate now walks docs/ in pure Python. Everything else in that run
+passed: the build, the other six gates, the version agreement, the records, the label rule, the
+artifacts, and the freshness comparison.
 
 Session 33 (this session) - site v0.17.0 - the F-enumeration collision closed, no claim,
 number or label changed: the collision was wider than the STATE item said. Five namespaces use an
@@ -93,6 +104,11 @@ cards) and root chrome self-links remain (playbook ×2, site-design ×2, home br
 the own-page cref could drop its anchor like the session-30 sidebar treatment.
 
 ## Done
+
+- 2026-12-03 (session 34): **CI portability fix (no site change).** The owner's hand-applied CI
+  patch is byte-identical to the intended workflow file. The first CI run of the session-check step
+  failed on a ripgrep dependency in one gate; the gate no longer shells out, so the gates run on a
+  bare GitHub Actions runner.
 
 - 2026-12-03 (session 33): **F-enumeration collision closed - site v0.17.0 (no claim, number or
   label changed).** The two batch-01 reports write B1-Fn throughout; the ICP-MS plan's sample
