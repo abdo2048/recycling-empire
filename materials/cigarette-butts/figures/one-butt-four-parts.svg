@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1330" role="img" aria-describedby="one-butt-four-parts-desc" aria-label="Diagram: what a cigarette butt is made of, and why each part is hard to recycle" font-family="Inter, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1406" role="img" aria-describedby="one-butt-four-parts-desc" aria-label="Diagram: what a cigarette butt is made of, and why each part is hard to recycle" font-family="Inter, sans-serif">
   <title>One cigarette butt, four parts — and why each part is hard to recycle</title><desc id="one-butt-four-parts-desc">A cigarette butt splits into four parts — a cellulose acetate filter of about 62% of the weight, paper 20%, tobacco 18% and ash — each card giving why that part is hard to recycle, ending with the ash, where the metals concentrate and no method has measured them.</desc>
   <defs>
     <marker id="arrD1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -65,12 +65,19 @@
   <text x="1136" y="1004" font-size="17" fill="#1F2A24">to ride with the ash and the fines. No</text>
   <text x="1136" y="1026" font-size="17" fill="#1F2A24">method has measured them in its product.</text>
 
+  <!-- legend -->
+  <text x="40" y="1144" font-size="15" font-weight="700" letter-spacing="1.5" fill="#5C6B62">LEGEND</text>
+  <rect x="118" y="1128" width="20" height="20" rx="5" fill="#E7F2EC" stroke="#0E7C4A" stroke-width="1.5"/>
+  <text x="148" y="1144" font-size="17" fill="#1F2A24">the butt, before separation</text>
+  <rect x="448" y="1128" width="20" height="20" rx="5" fill="#FDF3E7" stroke="#E4B85C" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="478" y="1144" font-size="17" fill="#1F2A24">gated by the metals gate</text>
+
   <!-- sources line -->
-  <line x1="40" y1="1128" x2="1460" y2="1128" stroke="#E5E2D9" stroke-width="1"/>
-  <text x="40" y="1162" font-size="19" fill="#1F2A24"><tspan font-weight="700">Where these numbers come from.</tspan> Weight shares (filter 62%, paper 20%, tobacco 18%): Yousef et al. 2023, JAAP 175,</text>
-  <text x="40" y="1188" font-size="19" fill="#1F2A24">106167, §2 (Materials and methods) — the same feed M-07 measured. Mean 0.20 g per dried butt: Green 2014 (4,787</text>
-  <text x="40" y="1214" font-size="19" fill="#1F2A24">weighed butts, Berlin) — the site's litter-divisor anchor. Filter plastic content and non-biodegradation: Surfrider</text>
-  <text x="40" y="1240" font-size="19" fill="#1F2A24">Foundation SF, "Cigarette Litter FAQ", 15 Mar 2017 (partner FAQ). Nicotine in dark liquor: Teixeira et al. 2017, as recorded</text>
-  <text x="40" y="1266" font-size="19" fill="#1F2A24">in M-03. Metals in butt litter: Dobaradaran 2017/2018 (the corpus's litter-matrix anchors); the stop-condition: the</text>
-  <text x="40" y="1292" font-size="19" fill="#1F2A24">project's charter, §Safety. The ash box is shaded in the gate colour used across the site for anything the gate blocks.</text>
+  <line x1="40" y1="1204" x2="1460" y2="1204" stroke="#E5E2D9" stroke-width="1"/>
+  <text x="40" y="1238" font-size="19" fill="#1F2A24"><tspan font-weight="700">Where these numbers come from.</tspan> Weight shares (filter 62%, paper 20%, tobacco 18%): Yousef et al. 2023, JAAP 175,</text>
+  <text x="40" y="1264" font-size="19" fill="#1F2A24">106167, §2 (Materials and methods) — the same feed M-07 measured. Mean 0.20 g per dried butt: Green 2014 (4,787</text>
+  <text x="40" y="1290" font-size="19" fill="#1F2A24">weighed butts, Berlin) — the site's litter-divisor anchor. Filter plastic content and non-biodegradation: Surfrider</text>
+  <text x="40" y="1316" font-size="19" fill="#1F2A24">Foundation SF, "Cigarette Litter FAQ", 15 Mar 2017 (partner FAQ). Nicotine in dark liquor: Teixeira et al. 2017, as recorded</text>
+  <text x="40" y="1342" font-size="19" fill="#1F2A24">in M-03. Metals in butt litter: Dobaradaran 2017/2018 (the corpus's litter-matrix anchors); the stop-condition: the</text>
+  <text x="40" y="1368" font-size="19" fill="#1F2A24">project's charter, §Safety. The ash box is shaded in the gate colour used across the site for anything the gate blocks.</text>
 </svg>

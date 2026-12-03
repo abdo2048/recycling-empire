@@ -421,7 +421,12 @@ figure.figwrap {
 }
 figure.figwrap .figscroll { overflow-x: auto; }
 figure.figwrap .figscroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-figure.figwrap .figscroll svg { display: block; width: 100%; min-width: 900px; height: auto; }
+/* The diagrams are drawn on a 1500-unit viewBox with 17-19 unit body text.
+   Rendered at 900px they shrank to 0.6 and the type fell BELOW the prose around
+   it (11-14px against 16px). 1200px keeps the figure at 0.8: the body text
+   lands at 13.6-15.2px, level with the page, and the horizontal scroller
+   (a labelled, focusable region) carries the rest. */
+figure.figwrap .figscroll svg { display: block; width: 100%; min-width: 1200px; height: auto; }
 @media print {
   /* a 900px-minimum SVG would print clipped: scale it to the paper */
   figure.figwrap { break-inside: avoid; border: 0; box-shadow: none; }

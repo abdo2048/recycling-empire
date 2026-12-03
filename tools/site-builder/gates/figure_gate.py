@@ -5,14 +5,23 @@ Why (review 2026-12-02): three of the nine process diagrams had text running
 past the edge of its box, and two had whole lines running off the canvas -
 invisible to the reader and invisible to the build.
 
-How it works: figure_baseline.json holds the geometry of every label in the
-shipped diagrams, measured with Chromium getBBox(). A label that is unchanged
-is known to fit. A label that changed is refused until it has been re-measured,
-because a longer label in the same box is exactly how the text got clipped.
+Why the boxes joined (round-3 figure review, 2026-12-03): freezing the labels
+was not enough. M-04's metals-gate box was too small for its own text AND
+painted over the card above it - and every label in it was unchanged, so the
+gate passed it. The baseline now holds the BOXES as well, and a label has to
+be inside its own box.
+
+How it works: figure_baseline.json holds the geometry of every label and every
+box in the shipped diagrams, measured with Chromium getBBox() by
+measure_figures.py. A label that is unchanged is known to fit. A label that
+changed is refused until it has been re-measured, because a longer label in the
+same box is exactly how the text got clipped.
 
   1. every diagram has a <title> AND a <desc>, with aria-describedby wired up
   2. every label is the one that was measured, and has not grown
-  3. every <!--FIG:slug--> reference resolves to a file on disk
+  3. every label is INSIDE the box it belongs to
+  4. every box is the one that was measured - a box that shrank is caught too
+  5. every <!--FIG:slug--> reference resolves to a file on disk
 
 Run from the repo root:  python3 tools/site-builder/gates/figure_gate.py
 """
@@ -27,8 +36,12 @@ base = json.load(open(os.path.join(HERE, "figure_baseline.json"), encoding="utf-
 fails = []
 checked = 0
 
+TOL = 1.5      # units of slack when a label is tested against its box
+
+
 def attrs(tag):
     return dict(re.findall(r'([a-zA-Z-]+)="([^"]*)"', tag))
+
 
 def num(v, d=0.0):
     try:
@@ -36,8 +49,17 @@ def num(v, d=0.0):
     except (TypeError, ValueError):
         return d
 
+
 def norm(t):
     return re.sub(r"\s+", "", html.unescape(re.sub(r"<[^>]+>", " ", t)))
+
+
+def inside(bb, box, tol=TOL):
+    """Is a label's measured ink box inside the box it belongs to?"""
+    x, y, w, h = bb
+    return (x >= box["x"] - tol and y >= box["y"] - tol and
+            x + w <= box["x"] + box["w"] + tol and y + h <= box["y"] + box["h"] + tol)
+
 
 for root, _dirs, files in os.walk("materials"):
     for fn in sorted(files):
@@ -47,7 +69,7 @@ for root, _dirs, files in os.walk("materials"):
         s = open(path, encoding="utf-8").read()
         checked += 1
         if fn not in base:
-            fails.append(f"{path}: no baseline - measure it in Chromium and add it to figure_baseline.json")
+            fails.append(f"{path}: no baseline - measure it with measure_figures.py")
             continue
         b = base[fn]
 
@@ -85,7 +107,34 @@ for root, _dirs, files in os.walk("materials"):
             if a.get("x") is not None and abs(num(a.get("x")) - ref["x"]) > 0.5:
                 fails.append(f"{path}: label moved - re-measure it before shipping: {txt[:56]!r}")
 
-# 3. every <!--FIG:slug--> reference resolves
+        # 3. every label must sit inside the box it belongs to
+        boxes = b.get("boxes", [])
+        for i in b["items"]:
+            idx = i.get("box")
+            if idx is None or not i.get("bb"):
+                continue
+            if idx >= len(boxes):
+                fails.append(f"{path}: label refers to a box that is not in the baseline: {i['t'][:40]!r}")
+                continue
+            if not inside(i["bb"], boxes[idx]):
+                bb = i["bb"]
+                fails.append(f"{path}: a label is outside its box - the box is too small, "
+                             f"or the label moved: {i['t'][:56]!r}")
+
+        # 4. the boxes themselves must be the measured ones
+        src_rects = [attrs(m.group(0)) for m in re.finditer(r"<rect[^>]*>", s)]
+        if len(src_rects) != len(boxes):
+            fails.append(f"{path}: {len(src_rects)} boxes in the file, {len(boxes)} in the baseline "
+                         f"- re-measure it")
+        else:
+            for k, (r, m) in enumerate(zip(src_rects, boxes)):
+                for attr, key in (("x", "x"), ("y", "y"), ("width", "w"), ("height", "h")):
+                    if attr in r and abs(num(r[attr]) - m[key]) > 0.5:
+                        fails.append(f"{path}: box {k} changed ({attr} {r[attr]} vs {m[key]}) "
+                                     f"- re-measure it before shipping")
+                        break
+
+# 5. every <!--FIG:slug--> reference resolves
 for root, _dirs, files in os.walk("materials"):
     for fn in files:
         if not fn.endswith(".md"):
