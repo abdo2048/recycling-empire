@@ -111,12 +111,18 @@ def bbox_seg_dist(t, a, b):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--figures", default=str(FIGDIR))
+    ap.add_argument("--baseline", default=str(BASELINE))
+    args = ap.parse_args()
+    figdir = pathlib.Path(args.figures)
     problems = []
     baseline = {}
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         page = browser.new_page(viewport={"width": 1600, "height": 1600})
-        for f in sorted(FIGDIR.glob("*.svg")):
+        for f in sorted(figdir.glob("*.svg")):
             page.goto("file://" + str(f))
             page.wait_for_timeout(220)
             d = page.evaluate(JS)
@@ -163,8 +169,8 @@ def main():
                               "box": box_idx})
             baseline[f.name] = {"items": items, "boxes": boxes}
         browser.close()
-    BASELINE.write_text(json.dumps(baseline, indent=1, ensure_ascii=False), encoding="utf-8")
-    print(f"measured {len(baseline)} diagram(s) -> {BASELINE.name}")
+    pathlib.Path(args.baseline).write_text(json.dumps(baseline, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"measured {len(baseline)} diagram(s) -> {pathlib.Path(args.baseline).name}")
     if problems:
         print("FAIL")
         for p in problems:

@@ -92,6 +92,7 @@ rediscover them.
     python3 tools/session_check.py                        # gates + version + records + labels
     python3 tools/site-builder/gates/figure_gate.py       # diagram text must fit its box
     python3 tools/site-builder/gates/measure_figures.py    # re-measure the diagrams after editing one
+    python3 tools/site-builder/figures/redraw_type_scale.py # enlarge a diagram's type and reflow it
 
 ## 7. The agent layer - three files, each with one job
 
