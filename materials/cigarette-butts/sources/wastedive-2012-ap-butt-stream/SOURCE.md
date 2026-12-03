@@ -13,4 +13,4 @@ news article (AP wire copy) — M-06 capture-rate denominator anchor
 `document.pdf` = original (or operator-saved Wayback capture); `text.md` = pdftotext/OCR/AI-extracted text. PDFs marked image-only carry OCR text — the original is authoritative.
 
 ## Relevance note
-Exact sentence: "…yields about 135 million pounds of cigarette butts annually…" — the order-of-magnitude anchor for M-06 rows 5/11 (round-1 F3: denominator now archived; covers ALL discarded butts — roadways, trash, ashtrays — not litter only). The same article: "$1 per pound of litter, which equals about 1,000 cigarette butts" — links the weighed and counted bases.
+Exact sentence: "…yields about 135 million pounds of cigarette butts annually…" — the order-of-magnitude anchor for M-06 rows 5/11 (round-1 finding F3: denominator now archived; covers ALL discarded butts — roadways, trash, ashtrays — not litter only). The same article: "$1 per pound of litter, which equals about 1,000 cigarette butts" — links the weighed and counted bases.

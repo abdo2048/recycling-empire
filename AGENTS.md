@@ -55,8 +55,8 @@ rediscover them.
 
 | Trap | What happens | Where it bites |
 |---|---|---|
-| **Two F-enumerations.** `F4`/`F5` mean different things in the batch-01 synthesis (dense-fluid extraction / pulping) and in the glossary (biological / material incorporation) | you cite the wrong family | `reviews/reader-facing-pass-2026-12-01/method-family-mapping.md` |
-| **`F1`/`F2` inside M-04** are Keenat's own material fractions (filters / tobacco+paper), not families | you "correct" a fraction into a family | `methods/M-04-keenat-dry-thermal.md` |
+| **Five code namespaces use an F-like code.** `F0`–`F6` = the glossary's method families; `B1-F0`–`B1-F5` = the batch-01 read record's own families (F4/F5 mean dense-fluid / pulping there, biological / material incorporation here); `round-1 finding F1`–`F15` = the adversarial review's findings; `Fr1`/`Fr2` = M-04's patent fractions; `SMP-1`–`SMP-8` = the ICP-MS plan's sample classes | you cite the wrong thing, or a reader does | `tools/site-builder/gates/family_code_gate.py` (fails the build on an ambiguous code); `reviews/reader-facing-pass-2026-12-01/method-family-mapping.md` states which enumeration the mapping uses |
+| **`F1`/`F2` inside M-04** are Keenat's own material fractions (filters / tobacco+paper), not families | you "correct" a fraction into a family | `methods/M-04-keenat-dry-thermal.md` (now written Fr1/Fr2) |
 | **`S1`-`S5` (INV-01 streams) vs `S1`, `S2` (source numbers)** | you link a stream to a source | glossary, "Codes on this site" |
 | **A label written in square brackets renders as a bare word.** `[ai_inference]` is literal text; only the backtick form becomes a chip | the reader sees "[source_supported]" and thinks it is a broken link | any page; write the label as `ai_inference` |
 | **A bare `&` in an SVG silently truncates the XML.** The browser stops parsing; the rest of the diagram simply is not there, with no error | m06 lost four lines, including its whole sources note | any figure in `materials/cigarette-butts/figures/` |

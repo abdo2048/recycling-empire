@@ -151,14 +151,21 @@ lab law; the lab's sampling handbook governs.
 
 | # | Sample | What it is | Amount | Container / keeping | Replicates |
 | --- | --- | --- | --- | --- | --- |
-| F1 | Raw feedstock | dried, milled whole butts, homogenized | ≥200 g | HDPE jar, ambient | 3 independent digests |
-| F2 | Moisture split | same homogenate, separate aliquot | ≥10 g | sealed vial | 2 (oven 105 °C to constant mass) |
-| P1 | Product — recovered cellulose acetate | the washed filter powder (water-wash route) or polish output | ≥50 g | HDPE jar | 2 |
-| P2 | Product — paper pulp | the sink-stream pulp, as drained | ≥100 g as-received | HDPE jar, ambient | 2 (+ moisture split) |
-| C1 | Concentrate — clarifier/recycler sludge | the solids the wastewater stream leaves behind | ≥50 g | glass jar, ambient | 2 |
-| C2 | Concentrate — pyrolysis char | only if a thermal route runs | ≥50 g | HDPE jar | 2 |
-| W1 | Spent process water | composite of wash tanks over one run | ≥500 mL | HDPE bottle, acidified to pH < 2 with HNO3 | 2 |
-| B1 | Fired and unfired brick specimens | only if the brick matrix runs on local feed | per leach protocol | per leach protocol | per leach protocol |
+| SMP-1 | Raw feedstock | dried, milled whole butts, homogenized | ≥200 g | HDPE jar, ambient | 3 independent digests |
+| SMP-2 | Moisture split | same homogenate, separate aliquot | ≥10 g | sealed vial | 2 (oven 105 °C to constant mass) |
+| SMP-3 | Product — recovered cellulose acetate | the washed filter powder (water-wash route) or polish output | ≥50 g | HDPE jar | 2 |
+| SMP-4 | Product — paper pulp | the sink-stream pulp, as drained | ≥100 g as-received | HDPE jar, ambient | 2 (+ moisture split) |
+| SMP-5 | Concentrate — clarifier/recycler sludge | the solids the wastewater stream leaves behind | ≥50 g | glass jar, ambient | 2 |
+| SMP-6 | Concentrate — pyrolysis char | only if a thermal route runs | ≥50 g | HDPE jar | 2 |
+| SMP-7 | Spent process water | composite of wash tanks over one run | ≥500 mL | HDPE bottle, acidified to pH < 2 with HNO3 | 2 |
+| SMP-8 | Fired and unfired brick specimens | only if the brick matrix runs on local feed | per leach protocol | per leach protocol | per leach protocol |
+
+The sample codes are **SMP-1 … SMP-8** ("sample"). Until 2026-12-03 they were single-letter
+codes — feed, product, concentrate, water, brick — and every one of them already meant something
+else on this site: the F-codes are the [method families](glossary.html#the-seven-method-families),
+the P-codes are the batch-02 proposals, the C-codes are the registry cards, and the B-code is the
+batch-01 family prefix. A sample code that can be read as a method family is a code that will be
+misread.
 
 Notes, each `ai_proposal`:
 
@@ -167,11 +174,11 @@ Notes, each `ai_proposal`:
 - **Do not grind in metal equipment that sheds the analytes** (hardened-steel blades carry iron,
   and chromium steel carries its namesake); ceramic or tungsten-carbide milling surfaces are the
   clean choice for the gate metals.
-- **The invention's five streams** map onto this table as: its recovered-filter stream → P1, its
-  pulp stream → P2, its concentrated-hazardous-solids stream → C1, its char stream → C2, its
-  process liquor → W1. Sampling those five on the invention's first run is what lets §7 close a
+- **The invention's five streams** map onto this table as: its recovered-filter stream → SMP-3, its
+  pulp stream → SMP-4, its concentrated-hazardous-solids stream → SMP-5, its char stream → SMP-6, its
+  process liquor → SMP-7. Sampling those five on the invention's first run is what lets §7 close a
   mass balance around the whole route. [S6]
-- **B1 extends the one published precedent**: M-08's fired bricks are the corpus's only
+- **SMP-8 extends the one published precedent**: M-08's fired bricks are the corpus's only
   ICP-MS-assayed fired product; the plan's brick row repeats that assay on the team's local feed.
   [S7]
 - **Blind duplicates**: the lab should receive the replicate aliquots unlabelled as replicates,
@@ -221,7 +228,7 @@ governs and supersedes:
   between independent digests of the same homogenate.
 - **Calibration**: at least five points spanning the expected range, correlation ≥ 0.995, with
   internal standards (rhodium, indium, bismuth are the usual trio) corrected per reading.
-- **Moisture split** (F2) so every result reports twice: as-received and dry-basis — this is what
+- **Moisture split** (SMP-2) so every result reports twice: as-received and dry-basis — this is what
   finally removes the litter studies' wet-basis caveat when the feed numbers arrive. [S3]
 
 ## 7. The decision rules — what the results do
@@ -237,7 +244,7 @@ governs and supersedes:
    team claims the product is, and on jurisdiction. This plan deliberately does not import limit
    numbers; the measured concentrations are the input that mapping needs.
 3. **The concentration prediction, sized.** If the product streams read low and the concentrate
-   streams (C1, C2) read high, the corpus's routing prediction — wet stages don't remove bound
+   streams (SMP-5, SMP-6) read high, the corpus's routing prediction — wet stages don't remove bound
    metals, so they concentrate in the waste streams — is confirmed with magnitudes. [S6] If a
    product stream reads high, that route's product rows re-total in the ranking under a worse
    metals expectation. [S8] The shelf's metals-mobility set (smoked-vs-virgin enrichment,
@@ -250,7 +257,7 @@ governs and supersedes:
 5. **Mercury's thin-margin rule** (§5): a product mercury result below MDL is decisive only
    together with the mass balance; mercury in the concentrates is what confirms the product's
    "< MDL" wasn't a lost measurement.
-6. **The litter anchors, superseded or reinforced.** If the feed (F1) reads more than an order of
+6. **The litter anchors, superseded or reinforced.** If the feed (SMP-1) reads more than an order of
    magnitude away from the litter ranges, the §3 transferability assumption fails — the desk
    calculation re-bases to the measured feed, and the beach studies stay what they are: literature
    anchors for a different matrix. [S3] [S4]
@@ -298,6 +305,6 @@ serves — and after the run, [the metals gate](metals-gate.html) is the page th
 - [S4] Dobaradaran et al. 2018, ESPR (Hg 0.0025–0.08632 mg/kg; Pb 0.65–8.63 mg/kg) — shelf: `sources/dobaradaran-2018-espr-hg-pb/`
 - [S5] Shelf metals-literature set: Santos-Echeandía 2021 (smoked-vs-virgin enrichment), Moerman & Potts 2011 (leaching), Torkashvand 2021 (landfill leachate) — see `sources/INDEX.md` session-18 block
 - [S6] INV-01 — split-loop butt refinery (five-stream map, falsifier 4's desk calculation, mass-balance purpose) — site page: `inventions/INV-01-split-loop-refinery.html`
-- [S7] M-08 — RMIT fired-clay bricks (Kurmus thesis; the published ABLP + ICP-MS precedent this plan's B1 row extends) — shelf: `sources/kurmus-thesis-fired-clay-bricks/`
+- [S7] M-08 — RMIT fired-clay bricks (Kurmus thesis; the published ABLP + ICP-MS precedent this plan's SMP-8 row extends) — shelf: `sources/kurmus-thesis-fired-clay-bricks/`
 - [S8] Ranking — test-first list item 1 (analyte set, sample classes, decision rule, ties) — site page: `ranking.html`
 - [S9] Standard-method anchors, named for lab communication, selection `ai_inference`: EPA 3052 (microwave-assisted acid digestion), EPA 6020B and ISO 17294-2 (ICP-MS determination), EPA 7473 (mercury by thermal decomposition with gold amalgamation)

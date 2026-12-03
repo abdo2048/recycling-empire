@@ -1,26 +1,49 @@
-The GitHub App this project is pushed through cannot write files under .github/workflows
-(GitHub returns 403 "Resource not accessible by integration" for that path), so this one-line
-trigger extension is prepared here instead of applied.
+The CI workflow change of 2026-12-03 (session 33): the trigger paths now cover the root
+documents the site is rendered from, and a session-check step runs before docs/ is committed.
 
-Apply it with:
+The GitHub App this project is pushed through could not write .github/workflows/** (403 on both
+the git-trees and the Contents API) until the owner granted it the Workflows permission on
+2026-12-03. If the App still cannot write that path, apply this patch by hand:
 
     git apply materials/cigarette-butts/reviews/agent-runtime-pass-2026-12-02/ci-trigger-paths.patch
 
-or edit .github/workflows/site.yml by hand:
-
-    on:
-      push:
-        paths:
-          - "materials/**"
-          - "tools/**"
-          - "llms.txt"
-          - "PLAYBOOK.md"
-          - "SITE-DESIGN.md"
-          - "START-A-NEW-MATERIAL.md"
-          - ".github/workflows/site.yml"
-
-Why it matters: the site is rendered from materials/ AND from the root documents the builder
-publishes. Today a change to PLAYBOOK.md, SITE-DESIGN.md, START-A-NEW-MATERIAL.md or llms.txt does
-not rebuild docs/, so the live site keeps serving the old version of that page until something
-else triggers a build. llms.txt is the newest member of that list: until this patch lands, the
-published /llms.txt is only refreshed when a material or a builder file changes too.
+diff --git a/.github/workflows/site.yml b/.github/workflows/site.yml
+index f5dcfe1..6bc9798 100644
+--- a/.github/workflows/site.yml
++++ b/.github/workflows/site.yml
+@@ -2,7 +2,18 @@ name: site
+ 
+ on:
+   push:
+-    paths: ["materials/**", "tools/**", ".github/workflows/site.yml"]
++    # the site is rendered from materials/ AND from the root documents the builder
++    # publishes (PLAYBOOK.md, SITE-DESIGN.md, START-A-NEW-MATERIAL.md) and the
++    # site-level machine map (llms.txt). A change to any of them has to rebuild
++    # docs/, or the live site keeps serving the old version of that page.
++    paths:
++      - "materials/**"
++      - "tools/**"
++      - "llms.txt"
++      - "PLAYBOOK.md"
++      - "SITE-DESIGN.md"
++      - "START-A-NEW-MATERIAL.md"
++      - ".github/workflows/site.yml"
+   workflow_dispatch:
+ 
+ permissions:
+@@ -32,6 +43,15 @@ jobs:
+           pip install --quiet markdown pyyaml
+           python3 tools/site-builder/build.py .
+ 
++      - name: Session check (gates, version, records, labels, codes)
++        # One command, run against the tree as it stands: every build gate, the
++        # version agreement, the records, the evidence-label rule, the
++        # family-code gate, and the published artifacts. A failure here leaves
++        # the live site untouched, because the docs-commit step below is skipped.
++        run: |
++          pip install --quiet markdown pyyaml
++          python3 tools/session_check.py
++
+       - name: Commit rendered site + migrated material
+         run: |
+           git config user.name "github-actions[bot]"

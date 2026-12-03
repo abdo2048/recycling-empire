@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Session-28 gate: one reading path + link repairs.
 
- 1. Numeric multiset equality vs HEAD for every edited source file.
+ 1. Numeric multiset equality vs HEAD for every edited source file (code
+    labels such as "round-1 finding F3", "B1-F4", "SMP-2" and "Fr1" are
+    identifiers, not data, and are stripped before the numbers are compared).
  2. Built-page checks: text.md chips only where the archive has the file;
     folder links; absolute tree URLs on the sources index; transcript CDX
     hrefs single-escaped; renamed transcript page; no old nav devices.
@@ -29,13 +31,23 @@ EDITED = [
     "materials/cigarette-butts/methods/research/2026-11-25-arena/transcripts/obsidian as website.md",
 ]
 URLISH = re.compile(r"\]\(([^)\s]+)\)|<([^>\s]+)>|https?://\S+")
+# A code's digits are identifiers, not data: "round-1 finding F3", "B1-F4",
+# "SMP-2" and "Fr1" are labels. They are stripped before the numbers are
+# compared, exactly as link destinations are - otherwise naming a namespace
+# would read as a changed number.
+CODEISH = re.compile(r"(?i)round-1 (?:findings? )?(?:B1-)?F\d+[a-z]?|"
+                     r"\b(?:B1-)?F\d+[a-z]?\b|\bSMP-\d+\b|\bFr[12]\b")
+
+
+def strip_codes(s):
+    return CODEISH.sub(" ", URLISH.sub(" ", s))
 for f, now_name in [(f, f) for f in EDITED[:-1]] + [(EDITED[-1],
     "materials/cigarette-butts/methods/research/2026-11-25-arena/transcripts/obsidian-as-website.md")]:
     head = subprocess.run(["git", "show", f"HEAD:{f}"], capture_output=True, text=True).stdout
     if not head.strip() and f"HEAD:{f}" not in subprocess.run(["git", "ls-tree", "HEAD", "--", f], capture_output=True, text=True).stdout:
         continue  # file absent from HEAD (renamed in a later session) — nothing to compare
     now = open(now_name, encoding="utf-8").read()
-    if sorted(NUM.findall(URLISH.sub(" ", head))) != sorted(NUM.findall(URLISH.sub(" ", now))):
+    if sorted(NUM.findall(strip_codes(head))) != sorted(NUM.findall(strip_codes(now))):
         fails.append(f"numeric drift in {f}")
 print("gate1 numeric multiset equality on 4 edited source files: OK" if not fails else "gate1 FAIL")
 

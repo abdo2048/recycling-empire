@@ -13,4 +13,4 @@ mis-download record (PDF content = the Shah 2023 Heliyon review text)
 `document.pdf` = original (or operator-saved Wayback capture); `text.md` = pdftotext/OCR/AI-extracted text. PDFs marked image-only carry OCR text — the original is authoritative.
 
 ## Relevance note
-ROUND-1 F13: kept as a documented mis-download, NOT evidence. M-08:15 and M-08:73 flag the mismatch in prose. The real Kurmus 2020 Waste Management paper text is inside `kurmus-thesis-fired-clay-bricks` (Ch.2 reproduces the study); a dedicated Kurmus-2020 folder remains a candidate addition. INDEX row annotated at the session-21 merge (deviation from the reviewer's rename suggestion recorded in accepted.md R1-G).
+ROUND-1 finding F13: kept as a documented mis-download, NOT evidence. M-08:15 and M-08:73 flag the mismatch in prose. The real Kurmus 2020 Waste Management paper text is inside `kurmus-thesis-fired-clay-bricks` (Ch.2 reproduces the study); a dedicated Kurmus-2020 folder remains a candidate addition. INDEX row annotated at the session-21 merge (deviation from the reviewer's rename suggestion recorded in accepted.md R1-G).

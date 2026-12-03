@@ -1,9 +1,22 @@
 # Method → family mapping
 
-**Status: a proposal for the owner's arbitration. Nothing was pushed; the repository was not edited.**
+**Status: arbitrated and merged.** The owner arbitrated this mapping on 2026-12-01 (session 23):
+recommendation 1 (the B1- prefix in the reader-facing layer) and recommendation 3 (M-04's fractions
+renamed Fr1/Fr2) landed then, and recommendation 2 (the glossary's family anchors) landed with them.
+The remaining part landed on 2026-12-03 (session 33): every family code inside the two batch-01
+reports now carries the prefix, and this document states out loud which enumeration its own columns
+use.
 Written 2026-12-01 against `materials/cigarette-butts/` at commit `14b758a` (site v0.10.0).
 
 **Label: `ai_inference`.** A family assignment is a judgement about *what physically happens to the butt* — it is not stated by any source, and where it is marked **corpus-anchored** below, the corpus itself already makes the assignment. Nothing here may be merged as `source_supported`.
+
+**Which enumeration this mapping uses (stated 2026-12-03, session 33).** In the §2 table below, the
+**Primary** and **Secondary** columns use the **reader glossary's F0–F6** — enumeration (B) — because
+that is the numbering the published site uses. Where a route's family comes from the batch-01 read
+record itself, the cell carries the **B1-** prefix instead (M-05's B1-F4, M-03's B1-F5), because
+that is how the corpus now cites it. A **bare F-code anywhere in this document therefore means the
+glossary's family**, and a B1-code means the batch-01 read record's. The one exception is named
+explicitly below: M-04's material fractions, which are `Fr1`/`Fr2`.
 
 ---
 
@@ -15,12 +28,15 @@ The corpus contains **two different F-number enumerations**, and they agree on F
 
 | Code | Family (A) | Method anchored to it in the corpus |
 |---|---|---|
-| F0 | staged water/ethanol washing | De Fenzo |
-| F1 | mechanical separation and aqueous washing | MéGo! |
-| F2 | dry treatment and extrusion composite | Keenat |
-| F3 | solvent dissolution/recovery | CN106928486, CNR, Cerdia |
-| F4 | **dense / pressurised-fluid extraction** | the SC-CO₂ patent |
-| F5 | **pulping / deacetylation to cellulose** | UnB |
+| B1-F0 | staged water/ethanol washing | De Fenzo |
+| B1-F1 | mechanical separation and aqueous washing | MéGo! |
+| B1-F2 | dry treatment and extrusion composite | Keenat |
+| B1-F3 | solvent dissolution/recovery | CN106928486, CNR, Cerdia |
+| B1-F4 | **dense / pressurised-fluid extraction** | the SC-CO₂ patent |
+| B1-F5 | **pulping / deacetylation to cellulose** | UnB |
+
+(The codes in this table are written with the **B1-** prefix, which is how the corpus cites them from
+2026-12-03; the frozen read record itself writes them bare.)
 
 **(B) The reader-facing glossary** — `GLOSSARY.md`, §"The seven method families":
 
@@ -34,16 +50,19 @@ The corpus contains **two different F-number enumerations**, and they agree on F
 | F5 | **material incorporation** ✗ — (A) says pulping/deacetylation |
 | F6 | **product routes** — did not exist in (A) |
 
-**So the same code names two different things in two documents that are both on the shelf.** A reader who meets "F5" in the final report and "F5" in the glossary is being told two incompatible things. The glossary already noticed a *third* collision and wrote it down:
+**So the same code names two different things in two documents that are both on the shelf.** A reader who met "F5" in the final report and "F5" in the glossary was being told two incompatible things. The glossary noticed a *third* collision and wrote it down:
 
 > **One collision worth knowing.** In the batch-01 files, `F3` means a minority-dissent recycling position argued by one panel worker. In the batch-02 method files, `F3` is the chemical family. Both uses are real and neither has been rewritten, so when you meet a bare `F3`, check which file you are in. The reader site refers to families by name, not by number.
+>
+> **Closed 2026-12-03.** The two batch-01 reports now write their family codes with the **B1-**
+> prefix throughout, so a bare `F3` on the site means the chemical family and nothing else.
 
-And a fourth, found while preparing this mapping: **M-04 (Keenat) uses "F1" and "F2" for its own material fractions** — F1 = the filter fraction, F2 = the tobacco-and-paper fraction (`methods/M-04-keenat-dry-thermal.md:22, 31, 50, 60`). Nothing to do with families at all.
+And a fourth, found while preparing this mapping: **M-04 (Keenat) used "F1" and "F2" for its own material fractions** — F1 = the filter fraction, F2 = the tobacco-and-paper fraction (`methods/M-04-keenat-dry-thermal.md:22, 31, 50, 60`). Nothing to do with families at all. **Done (2026-12-01):** they are now written **Fr1/Fr2**, with a line on that page saying they are the patent's own fractions.
 
-**Recommendation (three small changes, no rewrite of frozen material):**
-1. **Freeze the batch-01 enumeration with a prefix** in the *reader-facing* layer only: families from the frozen read record are cited as **"B1-F4"**, **"B1-F5"** in the synthesis report, with one line at the top of that report saying so. The butt-lab archives stay byte-identical.
-2. **Extend the glossary table with the anchors** — family name, then the methods that sit in it — which is the mapping in §2 below. That single addition dissolves most of the collision for readers, because a reader looking at "F5" in the glossary sees "material incorporation — M-08 fired bricks" and one looking at the synthesis sees "B1-F5 — UnB alkaline pulping".
-3. **Rename M-04's fractions** to "fraction 1 (filters)" and "fraction 2 (tobacco + paper)" on first use, or prefix them "Fr1/Fr2". Low risk, four mentions.
+**Recommendation (three small changes, no rewrite of frozen material) — all three are now done:**
+1. **Freeze the batch-01 enumeration with a prefix** in the *reader-facing* layer only: families from the frozen read record are cited as **"B1-F4"**, **"B1-F5"** in the synthesis report, with one line at the top of that report saying so. The butt-lab archives stay byte-identical. *Done 2026-12-01 for the glossary and the report's own table; completed 2026-12-03 — every family code inside both batch-01 reports now carries the prefix, in the prose and in the link texts, and the validation report gained the same alias note.*
+2. **Extend the glossary table with the anchors** — family name, then the methods that sit in it — which is the mapping in §2 below. That single addition dissolves most of the collision for readers, because a reader looking at "F5" in the glossary sees "material incorporation — M-08 fired bricks" and one looking at the synthesis sees "B1-F5 — UnB alkaline pulping". *Done 2026-12-01.*
+3. **Rename M-04's fractions** to "fraction 1 (filters)" and "fraction 2 (tobacco + paper)" on first use, or prefix them "Fr1/Fr2". Low risk, four mentions. *Done 2026-12-01 — they are Fr1/Fr2.*
 
 ---
 
@@ -63,7 +82,7 @@ And a fourth, found while preparing this mapping: **M-04 (Keenat) uses "F1" and 
 | **M-08** RMIT fired-clay bricks | **F5** Material incorporation | — | The butt is an additive (0.5–2 wt%) inside a brick body; the 1,050 °C firing is a manufacturing step, not a conversion of the butt. | **proposed** (`ai_inference`) — (A) has no family for it; (B) F5 fits exactly |
 | **INV-01** split-loop refinery | **hybrid** — no single family | F1 + F0 + F3 + F2 + F5 | Its own metadata says so: "hybrid (wet-mechanical split + solvent polish + alkaline cook + unified liquor loop + pyrolytic end-of-life)". Assigning it one family would hide the invention's actual claim. | **proposed** (`ai_inference`), from the document's own family field |
 
-**Note 1 — the one genuinely contested cell.** M-03 (UnB) sits in the collision zone: under the batch-01 read record it is F5 (pulping); under the glossary's reader-facing taxonomy, pulp sold into a cardboard factory is F5 (material incorporation) by product, and alkaline deacetylation is F3 (chemical) by mechanism. **Both readings are defensible; the corpus does not decide it.** My proposal: record it as **F5 (material incorporation), mechanism F3**, and note the batch-01 alias **B1-F5**. If the owner prefers the batch-01 reading, the glossary's F5 description needs "pulping to cellulose" moved in, and "material incorporation" pushed to a new code. That is a one-line change either way — but it must be made deliberately, not by accident.
+**Note 1 — the one genuinely contested cell.** M-03 (UnB) sits in the collision zone: under the batch-01 read record it is B1-F5 (pulping); under the glossary's reader-facing taxonomy, pulp sold into a cardboard factory is F5 (material incorporation) by product, and alkaline deacetylation is F3 (chemical) by mechanism. **Both readings are defensible; the corpus does not decide it.** My proposal: record it as **F5 (material incorporation), mechanism F3**, and note the batch-01 alias **B1-F5**. If the owner prefers the batch-01 reading, the glossary's F5 description needs "pulping to cellulose" moved in, and "material incorporation" pushed to a new code. That is a one-line change either way — but it must be made deliberately, not by accident.
 
 ### The five batch-02 proposals — already self-declared
 
@@ -75,7 +94,7 @@ The proposals carry their family in their own heading, and under the **batch-02*
 | P2 J-H-01-M — counter-current wash + GAC/IDA polish | F1 | consistent: it extends M-01's mechanical/aqueous wash |
 | P3 F3-SC — microfiltration + staged EtOH/CO₂ anti-solvent | F3 | consistent: solvent dissolution and recovery |
 | P4 F2-VSC — vacuum-vented extrusion + acid/S-GAC capture | F2 | consistent: thermal processing with off-gas capture |
-| P5 F5-ED — alkaline deacetylation + BMED NaOH/acetic-acid recovery | F5 | **tension** — under (B), F5 is material incorporation, and P5 produces recovered NaOH and acetic acid rather than a filler. Its F5 may come from the batch-01 six-family set, where F5 meant pulping/deacetylation — which *would* fit P5's alkaline deacetylation. Another instance of the same collision. |
+| P5 F5-ED — alkaline deacetylation + BMED NaOH/acetic-acid recovery | F5 | **tension** — under (B), F5 is material incorporation, and P5 produces recovered NaOH and acetic acid rather than a filler. Its F5 may come from the batch-01 five-family set, where B1-F5 meant pulping/deacetylation — which *would* fit P5's alkaline deacetylation. Another instance of the same collision. |
 
 ---
 
@@ -100,10 +119,10 @@ The registry already carries a `mechanism_class` on all 30 entries, which maps o
 ## 4. What to implement
 
 1. **Add a `families:` field to each method's front-matter** (`families: [F1, F0]` for M-01; `families: []` for M-06), beside the existing `family:` field, which means something different (the registry's `mechanism_class`-style grouping: wet-chemical, solvent, thermal). **Rename the existing field to `family_class`** at the same time, or the two will be confused.
-2. **Extend the glossary's family table** with an anchors column (the mapping in §2) and a line naming the batch-01 alias: *"In the batch-01 synthesis report, F4 and F5 mean dense-fluid extraction and pulping — cited here as B1-F4 and B1-F5."*
-3. **Show the family by name, never by bare number**, wherever a reader meets it — the glossary already says the site refers to families by name. `Mechanical separation` beats `F1`.
-4. **Prefix M-04's material fractions** (Fr1 = filters, Fr2 = tobacco + paper) at their four mentions.
-5. **In the batch-01 synthesis report**, add the one-line alias note at the top of §"Family disclosures, limits, and conflicts" so the two enumerations cannot be confused again. No frozen file needs to change.
+2. ~~**Extend the glossary's family table** with an anchors column (the mapping in §2) and a line naming the batch-01 alias~~ — **DONE 2026-12-01**: the anchors column is in the glossary's family table, and the alias note is in place there and in the two batch-01 reports.
+3. **Show the family by name, never by bare number**, wherever a reader meets it — the glossary already says the site refers to families by name. `Mechanical separation` beats `F1`. *Still open: the pages still print the code, so the name is the reader's next click. This is part of the unapplied writing pass.*
+4. ~~**Prefix M-04's material fractions** (Fr1 = filters, Fr2 = tobacco + paper) at their four mentions~~ — **DONE 2026-12-01**.
+5. ~~**In the batch-01 synthesis report**, add the one-line alias note at the top of §"Family disclosures, limits, and conflicts" so the two enumerations cannot be confused again. No frozen file needs to change~~ — **DONE 2026-12-01**, and **completed 2026-12-03**: every family code in both batch-01 reports now carries the prefix, and the validation report gained the same note.
 6. **Add the mapping to the reader glossary CSV** (`reader-glossary.csv` in the pilot package) so the family rows carry the same plain-language tooltip as everything else — e.g. *"F1 — mechanical separation. Grinding, sieving and washing to pull the filter away from the paper, tobacco and ash. Six of the eight methods on this site sit in this family."*
 
 ---
