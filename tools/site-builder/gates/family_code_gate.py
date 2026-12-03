@@ -110,6 +110,28 @@ for marker, what in (("B1-F0", "the batch-01 family enumeration"),
     if marker not in glo:
         fails.append(f"{GLOSSARY}: the code table does not name {what} (missing '{marker}')")
 
+# ---- 5. a code inside a diagram names its namespace -------------------------
+# The diagrams are read by the same reader as the prose, and they carry codes
+# of their own (M-04's fractions, the round-1 findings). A code in a diagram
+# is only readable if the label it sits in says which namespace it belongs to.
+NAMESPACE_WORDS = ("family", "families", "finding", "findings", "arbitration",
+                   "fraction", "fractions", "sample", "samples", "proposal",
+                   "proposals", "stream", "streams", "batch")
+for base, _dirs, names in os.walk(os.path.join(MAT, "figures")):
+    for fn in sorted(names):
+        if not fn.endswith(".svg"):
+            continue
+        p = os.path.join(base, fn)
+        s = open(p, encoding="utf-8").read()
+        for m in re.finditer(r"<text[^>]*>(.*?)</text>", s, re.S):
+            txt = re.sub(r"<[^>]+>", " ", m.group(1))
+            txt = " ".join(txt.split())
+            if not BARE_FAMILY.search(txt):
+                continue
+            if not any(w in txt.lower() for w in NAMESPACE_WORDS):
+                fails.append(f"{p}: a code in a diagram does not say which namespace it "
+                             f"belongs to: {txt[:70]!r}")
+
 if fails:
     print("FAIL")
     for f in fails:

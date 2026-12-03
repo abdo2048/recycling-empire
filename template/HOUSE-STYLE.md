@@ -227,9 +227,10 @@ v0.5 …) stay in the collapsed metadata, labelled as *document* versions.
 
 ## 9. The visual language (diagrams)
 
-*Written by the implementing AI for session 23, because the reviewer's `visual-language.md` was
-never delivered; the two shipped diagrams are the reference. The reviewer's PNG renders remain in
-the review folder's provenance record.*
+*Written by the implementing AI for session 23. The reviewer's own rulebook for diagrams -
+`visual-language.md`, 2026-12-01 - is committed with the review that asked for it
+(`reviews/reader-facing-pass-2026-12-01/visual-language.md`); where it and this section differ,
+this section wins.*
 
 **Constraint:** a diagram may not introduce a claim. It may only arrange claims already on the
 shelf, each with its label, and it must carry a "Where these numbers come from" sources line.
@@ -239,7 +240,8 @@ shelf, each with its label, and it must carry a "Where these numbers come from" 
 transforms, so diagram text is never re-glossed). Each diagram: Fraunces for titles, Inter for
 everything else, the site's CSS variables for colour, a `<title>` + `aria-label`, and marker ids
 suffixed per diagram (`arrD1`, `arrD2`) so two diagrams can sit on one page. The `.figwrap`
-container scrolls horizontally on a phone (`min-width: 900px`) instead of shrinking text.
+container scrolls horizontally (`min-width: 1200px`) instead of shrinking the type below the size
+of the prose around it - see the arithmetic under **Tokens**.
 
 **Tokens:**
 
@@ -249,9 +251,24 @@ container scrolls horizontally on a phone (`min-width: 900px`) instead of shrink
 - White cards with `--line` borders for neutral boxes; a dark border means *assay stream, not a
   product*.
 - Left colour bars on part boxes; a `LEGEND` row explaining every box style and every line style.
-- Kickers in letter-spaced caps; body text 17–19 px at 1500 px viewBox width; sources line under a
-  hairline rule.
+- Kickers in letter-spaced caps; body text 17-19 units on a 1500-unit viewBox; sources line under
+  a hairline rule.
+- **The arithmetic (round-3 figure review, 2026-12-03).** The figures are drawn on a 1500-unit
+  viewBox and the page renders them at 1200 px, a scale of 0.8. So 17-19 units of body text reach
+  the reader at 13.6-15.2 px, level with the site's 16 px prose, and the 15-unit kickers at 12 px.
+  At the old 900 px (scale 0.6) the body fell to 11-14 px - smaller than the paragraphs around
+  it - which is why the minimum was raised. The alternative, redrawing the type at ~26 units so it
+  renders at 1:1, is a re-layout of all nine diagrams and is still open.
 
-**Diagrams shipped:** `one-butt-four-parts` (dashboard + problem page), `inv01-five-streams`
-(INV-01). **Queued (seven):** one per M-plan (M-02 … M-08) in the same tokens, plus the ranking's
-"why the top three stop at the same wall" if it earns its place.
+**The gate.** `tools/site-builder/gates/figure_gate.py` fails the build when a diagram has no
+`<title>`/`<desc>`, when a label has changed or grown, when a label is **outside the box it
+belongs to**, when a **box** has changed, or when a `<!--FIG:...-->` reference dangles. The
+baseline it compares against is written by
+`tools/site-builder/gates/measure_figures.py` (a maintenance tool: it needs a browser, so it runs
+on a machine, not in CI). After changing a diagram, re-measure it:
+
+    python3 tools/site-builder/gates/measure_figures.py
+
+**Diagrams shipped (nine):** `one-butt-four-parts` (dashboard + problem page),
+`inv01-five-streams` (INV-01), and one per M-plan (M-02 ... M-08). **Queued:** the ranking's
+"why the top three stop at the same wall", if it earns its place.

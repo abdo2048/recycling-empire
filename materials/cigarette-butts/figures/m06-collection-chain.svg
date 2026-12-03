@@ -72,7 +72,7 @@
   <text x="64" y="816" font-size="24" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">118.4 t reported vs ~52 t actual butt mass</text>
   <text x="64" y="850" font-size="19" fill="#1F2A24">261,000 lb = 118.4 t as reported (KAB); ~52 t on the 0.20 g/butt</text>
   <text x="64" y="878" font-size="19" fill="#1F2A24">divisor — the basis of the 261,000 lb figure is unresolved, so neither</text>
-  <text x="64" y="906" font-size="17" fill="#5C6B62">number is used without the other (round-1 arbitration F3/F4)</text>
+  <text x="64" y="906" font-size="17" fill="#5C6B62">number is used without the other (round-1 finding F3/F4)</text>
 
   <rect x="780" y="750" width="680" height="160" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
   <text x="804" y="782" font-size="15" font-weight="700" letter-spacing="1.5" fill="#5C6B62">THE BINDING CONSTRAINT</text>
@@ -104,7 +104,7 @@
   <text x="40" y="1224" font-size="19" fill="#1F2A24"><tspan font-weight="700">Where these numbers come from.</tspan> Process chain, gamma disclosure, pallet figure: the collection partner's</text>
   <text x="40" y="1250" font-size="19" fill="#1F2A24">2017 FAQ and the VP R&amp;D interview ([S8][S10] on the page); collection quantities: brigade page capture of</text>
   <text x="40" y="1276" font-size="19" fill="#1F2A24">2015-04-23 ([S11]). Credibility record: Bloomberg 2022 ([S4]). Tonnage pair and capture rate: the KAB release</text>
-  <text x="40" y="1302" font-size="19" fill="#1F2A24">with round-1 arbitration F3/F4. PE deck: 2013 ([S27]). The program continues in 2026, all brands ([S12]).</text>
+  <text x="40" y="1302" font-size="19" fill="#1F2A24">with round-1 finding F3/F4. PE deck: 2013 ([S27]). The program continues in 2026, all brands ([S12]).</text>
   <text x="40" y="1328" font-size="19" fill="#1F2A24">Nothing here is replicable without the withheld parameters — the open work is a weighed per-shipment ledger</text>
   <text x="40" y="1354" font-size="19" fill="#1F2A24">and a product assay of what sterilization did NOT remove (rows 2 and 10).</text>
 </svg>

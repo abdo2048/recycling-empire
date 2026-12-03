@@ -1,7 +1,27 @@
 # STATE — cigarette-butts (materials/cigarette-butts/ in recycling-empire; migrated from butt-lab 2026-11-26)
-Updated: 2026-12-03 (session 35) | Phase: 6 complete + Phase 7 (site v0.17.0; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.17.0
+Updated: 2026-12-03 (session 36) | Phase: 6 complete + Phase 7 (site v0.18.0; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.18.0
 
 ## In flight right now
+
+Session 36 (this session) - site v0.18.0 - the round-3 figure review's findings applied, no
+claim, number or label changed: F1 M-04's metals-gate box moved and grew (y=1000 h=120 ->
+y=1045 h=135), so it no longer paints over the company-status card and holds its own two lines;
+F2 the figure gate now measures the BOXES as well as the labels - the baseline carries every
+box's geometry and every label's measured ink box, a label must be inside its own box, a changed
+box is caught, and the new maintenance tool tools/site-builder/gates/measure_figures.py
+re-measures all nine diagrams in Chromium and reports a label that leaves its box, straddles a
+box's edge, comes within 6 units of a connector, or leaves the canvas (proven against the
+pre-fix figure, which it now fails on both symptoms); F3 the figures render at 1200px instead of
+900px, so 17-19 units of body text reach the reader at 13.6-15.2px - level with the site's 16px
+prose - instead of 11-14px (the type-scale redraw at 1:1 stays open: it is a re-layout of all
+nine); F4 one-butt-four-parts.svg now carries the LEGEND row the other eight have, and its first
+draft sat on a connector line, so the legend was moved below it; F5 the family-code gate now
+reads the diagrams too - a code in a figure must name its namespace in the same label - and
+M-06's figure says 'round-1 finding F3/F4' like the corpus does; F6 the reviewer's
+visual-language.md rulebook is committed in the reader-facing review folder with its provenance,
+and HOUSE-STYLE.md section 9 is the single authority. All nine diagrams re-measured: 495 labels,
+106 boxes, 0 labels outside a box, 0 on a border, 0 within 6 units of a connector, 0 off the
+canvas.
 
 Session 35 (this session) - round-3 diagram review, no site content changed, the version stands
 at v0.17.0: the open item was "the two pilot diagrams still need a round-3 reviewer before they
@@ -122,14 +142,21 @@ the bottom of LOG.md out of chronological order (append-only record left verbati
 entry restores top placement). (6) nav polish (session-30 census): annotate_codes still renders
 fragment-less cref self-anchors when a page cites its own code (INV-01 ×2, batch-02 ×2, M-06,
 cards) and root chrome self-links remain (playbook ×2, site-design ×2, home brand) — cosmetic;
-the own-page cref could drop its anchor like the session-30 sidebar treatment. (7) the round-3
-figure review (session 35): F1's patch (m04-gate-box.patch) is prepared and re-measured clean, and
-waits for the owner's arbitration - a reviewer does not edit material in place; with it, F2's gate
-extension (a label must be inside its box) would close the defect class for good. (8) F3 is a
-reading decision, not a defect: the figures render at 0.6 scale, so a diagram's body text is 13-14
-px against the site's 16 px prose and its kickers 11 px - type scale, render width, or leave it.
+the own-page cref could drop its anchor like the session-30 sidebar treatment. (7) DONE 2026-12-03 - session 36: the round-3
+figure review's findings are applied - M-04's gate box fixed, the figure gate now measures the
+boxes (with a shipped measurement tool), the figures render at 1200px so their type matches the
+prose, one-butt gained its LEGEND row, the family-code gate reads the diagrams, and the
+reviewer's rulebook is committed. (8) OPEN 2026-12-03: the type-scale redraw (the diagrams' own
+type at 1:1, so the body reads at 19px rather than 15.2) is a re-layout of all nine diagrams and
+stays open; the 1200px rendering is the fix that needed no redraw.
 
 ## Done
+
+- 2026-12-03 (session 36): **The round-3 figure review applied - site v0.18.0.** M-04's metals-gate
+  box fixed; the figure gate now measures the boxes as well as the labels, with a shipped
+  measurement tool that re-measures all nine diagrams; the figures render at 1200px so their
+  type matches the prose; the one-butt figure gained its LEGEND row; the family-code gate reads
+  the diagrams; the reviewer's rulebook is committed. No claim, number or label changed.
 
 - 2026-12-03 (session 35): **Round-3 diagram review - nine figures measured, one real defect found
   (no site change).** F1: M-04's metals-gate box is too small and overlaps the card above it; the
