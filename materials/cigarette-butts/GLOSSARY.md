@@ -60,10 +60,11 @@ F0 is the newest family and sits at the simple end of F1; the other six are publ
 
 **Batch-01 alias.** In the batch-01 synthesis report the same letters mean a five-family enumeration, cited there as **B1-F0 … B1-F5**. The two agree on F0–F3; they disagree on F4 and F5: the batch-01 record's B1-F4 is dense/pressurised-fluid extraction and its B1-F5 is pulping/deacetylation, while this glossary's F4 is biological and F5 is material incorporation.
 
-**One collision worth knowing.** In the batch-01 files, `F3` means a minority-dissent recycling
-position argued by one panel worker. In the batch-02 method files, `F3` is the chemical family.
-Both uses are real and neither has been rewritten, so when you meet a bare `F3`, check which file
-you are in. The reader site refers to families by name, not by number.
+**One collision, and how it is closed.** In the batch-01 files `F3` also read as a
+minority-dissent position argued by one panel worker, while in the batch-02 method files `F3` is
+the chemical family. Since 2026-12-03 every family code in the two batch-01 reports carries the
+**B1-** prefix, so a bare `F3` on this site means the chemical family and nothing else. The reader
+site refers to families by name, not by number.
 
 ---
 
@@ -99,7 +100,10 @@ opens its page. The numbering systems:
 | **C-01 … C-22** | **Registry summary cards** — one-paragraph summaries of patents and papers in the registry (C-14 is the Matteri process, for example). |
 | **P1 … P5** | **Batch-02 scientist-inventor proposals**, scored for comparison only (they are components, not complete routes): P1 M01-Gate, P2 J-H-01-M, P3 F3-SC, P4 F2-VSC, P5 F5-ED. |
 | **S1 … S5** (on INV-01 pages) | The five **output streams** of INV-01's split-loop design: S1 CA float product, S2 sink-stream pulp, S3 unified liquor loop, S4 toxin concentrate, S5 pyrolytic end-of-life. Written inline (not as superscript) — different from the S-numbers of source lists. |
-| **F0 … F6** | **Method families** (table above: F0 staged washing, F1 mechanical, F2 thermal, F3 chemical, F4 biological, F5 material incorporation, F6 product routes). Note the batch-01 report uses its own F0–F5 sub-numbering for the six synthesis families it compares — the batch-01 report lists them at its top. |
+| **F0 … F6** | **Method families** (table above: F0 staged washing, F1 mechanical, F2 thermal, F3 chemical, F4 biological, F5 material incorporation, F6 product routes). A bare `F0`–`F6` on this site always means one of these seven. |
+| **B1-F0 … B1-F5** | The **batch-01 read record's own family enumeration**, used in the two final reports ([synthesis](reports/batch-01-synthesis.html), [validation agenda](reports/validation-and-open-questions.html)). It agrees with F0–F3 and disagrees on F4 and F5: B1-F4 is dense/pressurised-fluid extraction, B1-F5 is pulping/deacetylation, where F4 here is biological and F5 material incorporation. |
+| **round-1 finding F1–F15** | The **15 findings of the adversarial review** of 2026-11-30, kept as a provenance trail. The corpus writes "round-1 finding F3" when a correction came from that review — a finding number is not a family. |
+| **SMP-1 … SMP-8** | The **eight sample classes** of the [ICP-MS plan](icp-ms-plan.html): SMP-1 raw feedstock, SMP-2 moisture split, SMP-3/SMP-4 the two products, SMP-5/SMP-6 the two concentrates, SMP-7 spent process water, SMP-8 brick specimens. They were F1/F2, P1/P2, C1/C2, W1 and B1 until 2026-12-03 — codes that already meant something else here. |
 | **Source slugs** | Folder names on the [source shelf](sources/index.html), usually author-year-journal (`yousef-2023-jaap`) or a patent number (`fr3066128a1-granted`). |
 | **Superscript numbers** (e.g. S3) | Numbered entries of the **source list on that page** — click to open the source document. Each action-plan page has its own numbered list. |
 

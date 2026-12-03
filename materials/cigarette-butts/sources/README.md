@@ -39,7 +39,7 @@ Session 7 ended at 81 documents; the corpus has grown since — **125 documents 
 
 ## How the site uses this folder
 
-The reader site does NOT host the binaries. Originals live in this repository (`sources/<slug>/document.pdf`, or `document.html` for web saves) and every source page on the site links to the repository path; INDEX.md carries the per-row sizes and links. (Round-1 F11 correction: the earlier `/documents/<id>.pdf` route claim was false in production and has been removed.)
+The reader site does NOT host the binaries. Originals live in this repository (`sources/<slug>/document.pdf`, or `document.html` for web saves) and every source page on the site links to the repository path; INDEX.md carries the per-row sizes and links. (Round-1 finding F11 correction: the earlier `/documents/<id>.pdf` route claim was false in production and has been removed.)
 
 The source records in `publication/` use bibliographic ids (`marinello-2020-review`), which do not always match the shelf id (`marinello-2019-review`). `links.json` is the hand-checked table that pairs them. A record with an entry there gets View PDF / Download PDF buttons on its page. Nothing is inferred from similarity; only listed pairs are linked.
 

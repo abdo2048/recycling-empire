@@ -21,7 +21,7 @@ Every one carries the test that would show it wrong, and no number on this page 
 
 ---
 
-**Input basis (round-1 F15b, file-level):** the feed concentrations used across these simulations — Cd 1.50 mg/kg, Pb 3.00 mg/kg, Hg 0.05 mg/kg, nicotine 1.5 g/kg (dry-butt basis; visible in the P2 loop outputs and the P4/F2-VSC dilution line) — are **working assumptions with no source** (`ai_inference`, no chain). Against the corpus's own litter-matrix anchor (Dobaradaran 2017: Cd 0.16-0.67 mg/kg) the Cd input sits 2.2-9.4× high; Pb (anchor 0.65-8.63 mg/kg) and Hg (anchor 0.0025-0.0863 mg/kg) fall inside their ranges. Treat all simulated outputs as sensitivity placeholders, not predictions; re-run on a measured feed before any external use.
+**Input basis (round-1 finding F15b, file-level):** the feed concentrations used across these simulations — Cd 1.50 mg/kg, Pb 3.00 mg/kg, Hg 0.05 mg/kg, nicotine 1.5 g/kg (dry-butt basis; visible in the P2 loop outputs and the P4/F2-VSC dilution line) — are **working assumptions with no source** (`ai_inference`, no chain). Against the corpus's own litter-matrix anchor (Dobaradaran 2017: Cd 0.16-0.67 mg/kg) the Cd input sits 2.2-9.4× high; Pb (anchor 0.65-8.63 mg/kg) and Hg (anchor 0.0025-0.0863 mg/kg) fall inside their ranges. Treat all simulated outputs as sensitivity placeholders, not predictions; re-run on a measured feed before any external use.
 
 ## 1. M01-Gate — Dry-Pneumatic + Triboelectric Pre-Fractionation
 
