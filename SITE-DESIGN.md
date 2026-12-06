@@ -306,6 +306,145 @@ least.
 - **The map points at the authority for the rules.** The evidence labels and the stop-conditions
   are defined in each material's charter; the map links to it rather than repeating it.
 
+## 12e. Decision-first dashboard (2026-12-05, v0.20.0)
+
+The dashboard answered "what is this material" before "which route do we try first": the
+one-butt diagram (a 1500 x 2592.89 viewBox, the tallest figure on the site) sat between the
+reading path and the ranking snapshot, so the top three routes began about 3,400 px down the page
+and the three first tests about 3,800 px. That was a priority inversion, not a layout bug, and the
+fix is order.
+
+- **The dashboard order is fixed:** stop-condition banner, last-reviewed status, reading path,
+  **ranking snapshot**, **test first**, shelf stats, the one-butt diagram, collapsed project
+  record. A reader meets the decision content before the longest figure.
+- **A snapshot row links to its route.** Each row's name links to that method's own page
+  (`methods/M-08-...html`), never to the methods index. The page comes from the same page map the
+  method cards read, so the two cannot drift apart.
+- **The safety banner precedes the diagram.** `add_safety_banner()` inserts the "Not a home
+  experiment" banner at the first of {first figure, first `<h2>`} - between the lead paragraph and
+  the figure - instead of after the summary card. This revises round-2's R11 placement; the intent
+  R11 served, framing before the procedure, is strictly better met.
+- **The ranking opens with a decision table.** Four columns (route / what it takes to try /
+  metals-gate status / verdict) precede the scored Table A. No new claim and no new number: every
+  cell is wording already on that route's own page, and Tables A-C, the rubrics and the test-first
+  list are unchanged. The scored table stays as the audit trail inside its `.tblwrap` - the
+  vertical cap stays because the sticky header is why it exists.
+- **A figure's scroll region keeps its contract.** `.figscroll` with `min-width: 1200px` is still
+  the policy (HOUSE-STYLE § 9): the diagram's type must not fall below the prose around it. The
+  open item was *affordance* - a visible hint that the region scrolls - not the medium; it shipped
+  in § 12f.
+
+Source: `materials/cigarette-butts/reviews/design-pass-2026-12-04/`.
+
+## 12f. Figure scroll affordance (2026-12-06, v0.21.0)
+
+The last open item from the 2026-12-04 design pass. A diagram is drawn on a 1500-unit viewBox and
+rendered 1200 px wide, so the column shows only part of it - 728 px at a 1440 px viewport, 333 px
+on a 390 px phone. The region already scrolled, was keyboard focusable and carried an aria-label;
+nothing *visible* said so, and a reader could scroll past a figure believing they had seen it.
+
+- **The frame says it scrolls.** `figure.figwrap::before` prints a standing "Scroll sideways to
+  see the whole diagram →" line above the diagram. It is true at every width on the site, because
+  no content column is 1200 px wide.
+- **The scrollbar does not hide itself.** `scrollbar-width: thin` plus `scrollbar-color`, with the
+  `::-webkit-scrollbar` rules for Chromium and Safari, so the thumb shows the position in the
+  figure instead of appearing only after the first swipe (where the platform hides overlay
+  scrollbars).
+- **No fade edge.** A gradient at the right edge would keep showing "more to the right" after the
+  reader has reached the end - a cue that lies. The hint and the scrollbar are both the scroller's
+  own state, so neither can.
+- **No SVG is touched.** This is page CSS only: the figure gate, the frozen baseline and
+  `measure_figures.py` are unaffected, and no diagram needs re-measuring.
+- **Print still scales the figure to the paper.** The hint is `display: none` under `@media print`
+  and the 1200 px minimum is dropped there, as before.
+- **Mobile, measured.** Seven page types (dashboard, ranking, an M-08 plan page, sources, glossary,
+  playbook, state) at 390 px and 360 px in Chromium: no page scrolls sideways, the header keeps its
+  Search control on screen, the mobile nav chips measure 34 px tall, and the ranking decision table
+  scrolls inside its own `.tblwrap` (498 px of table in a 375 px column) like the scored tables.
+
+## 12g. No link to the page you are on (2026-12-06, v0.21.1)
+
+The last cosmetic residue of the session-30 you-are-here pass, closed after a census found it wider
+than recorded (46 fragment-less self-anchors across the 140 built pages).
+
+- **A code that lives on this page is not a link.** `annotate_codes` used to link a code to its own
+  page even from that page (INV-01, the summary cards, batch-02, M-06). It now emits the same
+  dotted, tooltip-carrying `<span class="cref" tabindex="0">` the INV-01 output streams already
+  used: the definition stays one hover away, the pointless jump goes.
+- **The chrome never links to itself.** The brand, the Playbook and Site design entries and their
+  footer twins render as `<span class="navself" aria-current="page">` on their own page - the same
+  treatment session 30 gave the sidebar's current entry. The current entry keeps its weight and
+  loses only the link affordance, and the ≤560 px rule that hides the Playbook/Site design entries
+  hides the span too, so the header still fits a 390 px phone with Search on screen.
+- **Measured.** Self-anchor census over the built site: 46 before (39 code chips, 7 chrome links),
+  **0 after**; no page gained horizontal overflow at 390 px or 1440 px and the top bar does not
+  overflow at either width.
+
+## 12h. The ranking diagram (2026-12-06, v0.22.0)
+
+The queued figure - "why the top three stop at the same wall" - shipped, and it earned its place:
+the ranking's headline is a *shape* (three routes converging on one unmeasured thing), which prose
+states and a diagram shows in one look.
+
+- **It adds no claim and no number.** Every figure on it is already on the page: Table A's totals
+  (27, 26, 25, 19, 18, 17, 15, 14, 11), M-08's 30.8 MPa at 1 wt%, the leaching band pH 2.5-9.2, the
+  16-EPA PAH screen, and the charter's stop-condition. Its sources line names exactly those, and
+  the six lower chips repeat Table A's own one-line reasons (active FR patent, furnace-lab class,
+  integration untested, operator abandoned, trade secret, pressure plant).
+- **It is measured like the other nine.** 1500-unit viewBox, 21-unit body text, the site tokens, a
+  LEGEND row, `<title>`/`<desc>` with aria wiring; `measure_figures.py` reports no label outside
+  its box, none within 6 units of a connector, none off the canvas, and `figure_gate.py` passes
+  against the baseline entry it wrote (one entry added; no other diagram's entry changed).
+- **Placement:** above "What was scored", after the lead - the lead states the conclusion, the
+  diagram shows it, and the tables below carry the audit trail.
+
+## 12i. Source figures, and the Mermaid verdict (2026-12-06, v0.22.1)
+
+Two firsts this session: the site carries a **reproduced** image from a published paper, and a
+diagram generator was tested and **rejected** on evidence.
+
+- **A reproduced raster is not a drawn figure.** The ten diagrams are ours; an image from a paper
+  is someone else's expression and travels with its licence. Reproduced images live in
+  `materials/<slug>/figures/source/`, the build copies them to `assets/source/<slug>/`, and they
+  are placed with a raw `<figure class="figsrc">` block whose caption states the citation, the
+  licence and "not adapted". They are never measured against the figure baseline: that gate is
+  SVG-only, and "no label outside its box" means nothing for a photograph.
+- **Only licensed sources are reproduced.** M-02 (MDPI, CC BY 4.0) was the one paper on the shelf
+  whose licence allowed it at the time; M-08 (thesis) and M-03 (Elsevier) were not reproduced. The
+  audit that decided it: `materials/cigarette-butts/reviews/pdf-source-visuals-2026-12-06/audit.md`.
+  Since session 43 that audit also records the owner's stated rights basis (internal use) - see
+  § 12j. Reproduction still needs the file in `figures/source/`, and no PDF is in this repository.
+- **Mermaid is not adopted.** The pilot (`tools/figures-pilot/mermaid-2026-12-06/`) found: default
+  labels are `foreignObject` and invisible to the gate; `htmlLabels:false` breaks multi-line labels
+  out of their boxes; the measuring tool crashes on its `<text>` geometry; its colours sit in an
+  embedded stylesheet the token pass cannot fully reach (three non-token colours survive); and it
+  ships no `<title>`/`<desc>`. Sketching only - readers never see Mermaid output.
+- **The one build addition** is a copy step (`figures/source/` -> `assets/source/<slug>/`) and an
+  `<img src>` rewrite to the page's own depth; markdown image paths are written docs-relative.
+
+## 12j. Redrawn result charts (2026-12-06, v0.23.0)
+
+The audit allows three ways to put a source's figure on a page: reproduce it, **redraw it from its
+reported values**, or cite it with no visual. The first needs the file and a rights basis; the second
+needs neither, because the *facts* in a figure are not protected - the expression is. Session 43 used
+the second route for the two sources whose figures could not be reproduced.
+
+- **`m08-dose-results.svg`** (M-08 § 1): compressive strength at 0 / 1 / 2 wt% against the 5-10 MPa
+  load-bearing minimum, the three measured deltas at 1 wt%, and the two safety gates. Every number is
+  on the page already. The dashed band is drawn as a standard and labelled "a limit, not a result".
+- **`m03-liquor-ladder.svg`** (M-03 § 1): the COD ladder at each treatment step, the reuse loop, and
+  the gate that stays shut (the pulp's metals). The reuse card says "declared", because the source's
+  no-effluent outcome is the paper's own claim, not a measurement.
+- **Chart rules, not flow rules.** These are the first diagrams on the site that are not process
+  flows: no connectors (so no clearance distances to keep), `<line>` for the axis and the limit band
+  rather than `<path>`, bars as `<rect>` with their value labels outside the bar. The gate applies
+  unchanged - every label inside a box it belongs to, every box frozen in the baseline - and both
+  were measured with `measure_figures.py` before shipping: 2 new entries, the ten existing entries
+  untouched.
+- **The caption form is fixed:** "Redrawn by this project from the values reported in <citation> -
+  not the published figure", plus the values used, in the diagram's sources line. A redraw is never
+  captioned as adapted, and never as reproduced.
+
 ## 12. Build & deploy
 
 ```

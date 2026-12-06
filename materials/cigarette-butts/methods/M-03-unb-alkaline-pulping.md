@@ -58,6 +58,8 @@ salt build-up is unquantified (row 7).
 8. **Effluent reuse loop (the source's answer to disposal)** — clarified effluent (pH 3) is re-neutralized to pH 7 and reused as cook liquor; **7 cycles demonstrated**; COD rises then **stabilizes from the 5th reuse at ~60,000-60,713 mg/L**; pH stable 8.5-9.2. Declared outcome: no liquid effluent leaves the process. [S2 sec. 3.3, Table 11, fig. 10-11]
 9. **Legal / industrial status** — patent PI 0305004-1 A filed 2003-10-06, granted as BR 0305004 B1 on 2014-11-11, holder UnB; licensed to Poiato Recicla, pilot since March 2016, "some tons" processed, pulp sold to a cardboard factory. [S1 front page; S2 sec. 3.3]
 
+<!--FIG:m03-liquor-ladder-->
+
 `parameter_not_located` overall: pulp yield per kg butts; pulp washing parameters; bleaching; eventual disposal of saturated reuse liquor; sodium balance of the loop.
 
 ## 2. Equipment

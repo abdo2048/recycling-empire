@@ -3,3 +3,9 @@
 # stray .pyc in the tree is junk in the repository.
 __pycache__/
 *.pyc
+
+# Local agent scratch: browser-automation screenshots and the desktop app's
+# workspace marker. Not part of the record - the figures they show are
+# committed as SVGs under materials/<slug>/figures/.
+.playwright-mcp/
+.freebuff/

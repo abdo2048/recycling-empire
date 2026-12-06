@@ -62,6 +62,11 @@ All items from [S1] (full methods text fetched from PMC on 2026-11-24; quotes pr
 
 Rationale stated by the authors: CA is soluble in acetone or ethyl acetate; contaminants (aromatic and heterocyclic amines, carbonylated compounds, phenols, PAHs, NOx/NH3 derivatives) differ in polarity, hence the polarity-graded extraction. No yield percentage, no contaminant-removal efficiency, no solvent-to-solid ratios appear in the paper.
 
+<figure class="figsrc">
+<img src="assets/source/cigarette-butts/defenzo-2020-fig1.jpg" alt="Figure 1 of De Fenzo 2020: unused cellulose acetate on the left and cellulose acetate recovered by this wash on the right, in optical images above and scanning electron micrographs below, each at a 200 micrometre scale bar" width="742" height="590" loading="lazy">
+<figcaption><b>Figure 1, reproduced</b> from De Fenzo, Giordano &amp; Sansone (2020), <i>Materials</i> 13(21):4710, &copy; 2020 by the authors, licensee MDPI, Basel, Switzerland, CC BY 4.0 &mdash; not adapted. Optical (a) and SEM (b) views of unused CA beside CA recovered by the hot-water/ethanol wash: the fibre form survives the wash. The comparison is the authors' own; this site has not measured it.</figcaption>
+</figure>
+
 ## 2. Equipment
 - Hot-water wash vessel with temperature control at 50 °C (stirred tank or water bath), lab scale [S1]
 - Rinse vessels (x3) and ethanol wash vessels (x2)

@@ -15,6 +15,8 @@ and that point is not cost: nobody has measured the metals in what these routes 
 one route with published data through that gate, the brick study, ranks first. The scores
 grade the evidence, not safety.
 
+<!--FIG:ranking-same-wall-->
+
 **What was scored (36 items).**
 
 - **Table A — the nine route-level candidates:** the eight full action plans (M-01..M-08) plus the Phase 4 invention INV-01.
@@ -28,6 +30,25 @@ grade the evidence, not safety.
 2. **No clean/safe/validated claims (charter):** a high evidence score means the SOURCES measured things, never that a product is safe. The team's lab decides.
 
 Material-specific factors: the ranking template allows extra columns from material.yaml — butt-lab has no material.yaml yet, so the six standard factors are used as-is. If a material.yaml appears before migration, append its factors with their own rubrics and re-total.
+
+## Decision table — the nine routes at a glance
+
+This sits above the scored table because the first question is not "what is the score" but
+"which one do we try". Nothing here is new material: every cell restates wording from that
+route's own page or from [the metals gate](metals-gate.html), and no number is added that is not
+already scored below.
+
+| Route | What it takes to try | Metals-gate status | Verdict |
+| --- | --- | --- | --- |
+| M-08 RMIT fired-clay bricks | A bench brick lab: mixer, drying oven, chamber furnace; no solvents, no pressure. Partner lab for the assays | **Passed, fired bricks only** — published leachate and PAH gates | Ranks first: the only route with published metals-gate data, and the most accessible lab program |
+| M-03 UnB alkaline pulping | Caustic soda and acid, a pot or hotplate, a blender, a hand-sheet mold — commodity chemicals only | Pulp metals never measured — on hold | Strongest experimental base plus an expired patent; the pulp is the gated product |
+| M-02 De Fenzo wash + film | Water, ethanol and acetone, beakers, an oven — the cheapest chemistry on the registry | Product metals never measured — on hold | Peer-reviewed product characterization, no blocking patent; no removal-efficiency data |
+| M-01 Mego water wash | Tanks, a pump, a sieve shaker, an oven, a bench mill; the press variant is optional | Product metals never measured — on hold | The most complete patent protocol with no performance numbers; an active French patent blocks commercial use |
+| M-07 whole-butt pyrolysis | A fixed-bed furnace plus product analysis and a scrubber train — instrument-lab class | Char candidacy gated by uncharacterised trace metals; the oil is an assay stream | Numbers confirmed by two sources; today it yields assay streams, not products |
+| INV-01 split-loop refinery | Everything M-01, M-02 and M-03 need, plus partner furnaces and assays — the widest hazard surface of the wet routes | Every product stream conditional on the same measurement | Components proven, integration untested — ranked mid exactly as its falsifier ledger predicts |
+| M-04 Keenat dry thermal | An oven and a grinder are cheap; extrusion plus a designed off-gas capture train are polymer-lab items | Product metals never measured — on hold | The decontamination premise is unmeasured, and the operator abandoned the route on its own lifecycle assessment |
+| M-06 TerraCycle route | Nothing to build — the process core is a trade secret and all reprocessing is contracted out | Outputs are nicotine-bearing by the operator's own end-use restriction | The best logistics record on the registry, and nothing to replicate from public data |
+| M-05 TchaoMegot supercritical carbon dioxide | A certified pressure plant — partner facility only, never a student lab | Product metals never measured — on hold | A granted family with no performance data in any primary document; the broadest active blocking family |
 
 ## Table A — route-level ranking (9 items)
 

@@ -178,7 +178,10 @@ for u, pages in refs.items():
         base = path[len("/recycling-empire/"):] if path.startswith("/recycling-empire/") else path[1:]
         fs = os.path.join("docs", base)
     else:
-        fs = posixpath.normpath(posixpath.join(posixpath.dirname(pages[0]), path))
+        # the page path is os-native ("docs\\index.html" on Windows); it must be
+        # normalised to posix first, or its dirname is one backslash-bearing
+        # component and every relative ref resolves to a non-existent path.
+        fs = posixpath.normpath(posixpath.join(posixpath.dirname(pages[0].replace(os.sep, "/")), path))
     if not os.path.exists(fs):
         local_bad.append((u, pages[0]))
 if local_bad:

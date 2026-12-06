@@ -1,0 +1,20 @@
+flowchart TD
+  A["Characterise the raw feed first<br/>(needs no processing line)"]
+  B{"1 · ICP-MS on the product:<br/>any gate metal above the use-gate?"}
+  C["Stop-condition stays -<br/>the route makes data, not products"]
+  D["Product rows unfreeze"]
+  E{"2 · Sink-pulp sheet trial:<br/>does the sheet hold after the ratio adjustment?"}
+  F["Drop Stage D - fall back to<br/>M-01 + M-02 with a destructor tail"]
+  G["Unified-loop drift test next"]
+  H{"3 · M-08 matrix on local clay:<br/>does it reproduce the sweet spot?"}
+  I["M-08 stays the only route<br/>through the metals gate"]
+  J["Encapsulation pre-tests<br/>enter the queue"]
+  A --> B
+  B -->|"above"| C
+  B -->|"below"| D
+  D --> E
+  E -->|"no"| F
+  E -->|"yes"| G
+  D --> H
+  H -->|"yes"| I
+  H -->|"no"| J

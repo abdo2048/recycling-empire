@@ -12,7 +12,7 @@
  4. Local link sweep: every local href/src in docs/ resolves.
  5. New absolute URLs exist in their repos (GitHub API, token-optional).
  6. Regression: degC residual confined to state/log; no template junk.
- 7. Search index: 855 entries; URL multiset unchanged except the rename.
+ 7. Search index: no URL lost vs HEAD (new sections are allowed and reported).
 """
 
 SCOPE = "standing"
@@ -39,8 +39,16 @@ CODEISH = re.compile(r"(?i)round-1 (?:findings? )?(?:B1-)?F\d+[a-z]?|"
                      r"\b(?:B1-)?F\d+[a-z]?\b|\bSMP-\d+\b|\bFr[12]\b")
 
 
+# A shelf id is an identifier too. A source row opens with the id in backticks
+# (`infonet-2025-tchaomegot-200lh`); its digits name the source, they do not
+# measure anything. Added in session 38, when a shelved source finally got the
+# INDEX row it was missing - without this the new row would read as numeric
+# drift on a file whose numbers did not change at all.
+SHELFID = re.compile(r"(?m)^\| `[a-z0-9][a-z0-9-]*`")
+
+
 def strip_codes(s):
-    return CODEISH.sub(" ", URLISH.sub(" ", s))
+    return SHELFID.sub(" ", CODEISH.sub(" ", URLISH.sub(" ", s)))
 for f, now_name in [(f, f) for f in EDITED[:-1]] + [(EDITED[-1],
     "materials/cigarette-butts/methods/research/2026-11-25-arena/transcripts/obsidian-as-website.md")]:
     head = subprocess.run(["git", "show", f"HEAD:{f}"], capture_output=True, text=True).stdout
@@ -190,7 +198,7 @@ for root, _, fns in os.walk("docs"):
 for u, src in refs.items():
     path, _, frag = u.partition("#")
     fs = (os.path.join("docs", path[len("/recycling-empire/"):] if path.startswith("/recycling-empire/") else path[1:])
-          if path.startswith("/") else posixpath.normpath(posixpath.join(posixpath.dirname(src), path)))
+          if path.startswith("/") else posixpath.normpath(posixpath.join(posixpath.dirname(src.replace(os.sep, "/")), path)))
     if not os.path.exists(fs):
         bad.append((u, src))
 if bad:
@@ -247,14 +255,17 @@ pre_u = sorted(e["u"] for e in pre)
 post_u = sorted(e["u"] for e in post)
 delta_add = [u for u in post_u if u not in pre_u]
 delta_del = [u for u in pre_u if u not in post_u]
-expected_del = "transcripts/obsidian as website" 
-ok7 = (len(post) == len(pre)
-       and all(expected_del in u for u in delta_del)
-       and all("obsidian-as-website" in u for u in delta_add)
-       and len(delta_add) == len(delta_del))
+# Session 38 revised this premise. The session-28 check froze the whole URL set,
+# which also forbade any page from GAINING a section - and a content session does
+# exactly that. What the check is for is drift: a page or a section that
+# disappears, or a URL renamed without its replacement appearing. Additions are
+# therefore allowed and reported; removals still fail.
+ok7 = not delta_del
+if delta_add:
+    print(f"gate7 search-index sections added: {len(delta_add)} e.g. {delta_add[:3]}")
 if not ok7:
-    fails.append(f"search-index URL delta unexpected: +{delta_add[:3]} -{delta_del[:3]} (n={len(post)})")
-print(f"gate7 search index: {len(post)} entries (HEAD {len(pre)}); URL delta = rename only: " + ("OK" if ok7 else "FAIL"))
+    fails.append(f"search-index URLs lost: -{delta_del[:3]} (n={len(post)})")
+print(f"gate7 search index: {len(post)} entries (HEAD {len(pre)}); no URL lost: " + ("OK" if ok7 else "FAIL"))
 
 print()
 if fails:

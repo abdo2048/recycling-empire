@@ -16,9 +16,21 @@
 - **funding / conflicts:** none declared; acknowledgements state Essequadro S.r.l. (eyewear, Ariano Irpino) provided cigarette butts, funded the extraction study, and supported material testing
 - **relevance:** primary experimental source for method M-02 (polarity-graded water/ethanol purification of CA + acetone film casting); the only registry source with full product-quality characterisation
 
+## Licence (captured 2026-12-06, session 42)
+From the PMC record (PMC7659942), verbatim: *"© 2020 by the authors. Licensee MDPI, Basel,
+Switzerland. This article is an open access article distributed under the terms and conditions of the
+Creative Commons Attribution (CC BY) license (http://creativecommons.org/licenses/by/4.0/)."*
+
+That licence allows the site to reproduce a figure **with attribution**, which is what
+`figures/source/defenzo-2020-fig1.jpg` (Figure 1 of the paper, downloaded from the PMC record on
+2026-12-06) does on the M-02 plan page. No other figure from this paper is reproduced.
+
 ## Shelf status
-- `document.pdf` — not yet shelved (download from the PMC PDF link above; operator may add it)
-- `text.md` — not yet present; **operator-supplied PDF conversion preferred** when available
+- `document.pdf` — not shelved; the article is reachable open-access at the PMC and DOI links above,
+  and the PMC PDF endpoint served an HTML interstitial rather than the file on 2026-12-06
+- `text.md` — not present; **operator-supplied PDF conversion preferred** when available
+- `figures/source/defenzo-2020-fig1.jpg` — Figure 1 (optical + SEM, unused vs recovered CA),
+  742x590 JPEG from the PMC record; reproduced on the M-02 page under CC BY 4.0
 - Protocol numbers were captured from the PMC full text on 2026-11-24 and are recorded with quotes in `methods/M-02-defenzo-solvent.md`; the capture below is protocol-level, not the full text.
 
 ## Protocol numbers captured 2026-11-24 (from PMC full text)

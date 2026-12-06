@@ -241,7 +241,10 @@ transforms, so diagram text is never re-glossed). Each diagram: Fraunces for tit
 everything else, the site's CSS variables for colour, a `<title>` + `aria-label`, and marker ids
 suffixed per diagram (`arrD1`, `arrD2`) so two diagrams can sit on one page. The `.figwrap`
 container scrolls horizontally (`min-width: 1200px`) instead of shrinking the type below the size
-of the prose around it - see the arithmetic under **Tokens**.
+of the prose around it - see the arithmetic under **Tokens**. The frame says so out loud: since
+v0.21.0 the figure CSS prints a standing "Scroll sideways to see the whole diagram →" line above
+the diagram and a scrollbar that does not hide itself, so the horizontal scroll is visible before
+the reader swipes. It is a page-CSS change only - no SVG is touched, so no re-measure.
 
 **Tokens:**
 
@@ -280,6 +283,13 @@ browser, so it runs on a machine, not in CI:
     python3 tools/site-builder/figures/redraw_type_scale.py --scale 1.25
     python3 tools/site-builder/gates/measure_figures.py
 
-**Diagrams shipped (nine):** `one-butt-four-parts` (dashboard + problem page),
-`inv01-five-streams` (INV-01), and one per M-plan (M-02 ... M-08). **Queued:** the ranking's
-"why the top three stop at the same wall", if it earns its place.
+**Diagrams shipped (twelve):** `one-butt-four-parts` (dashboard + problem page),
+`inv01-five-streams` (INV-01), one per M-plan (M-02 ... M-08), `ranking-same-wall` on the
+ranking page (session 41) - the queued "why the top three stop at the same wall", which arranges
+Table A's totals around the shared metals gate and introduces no claim and no number the page does
+not already carry - and two **redrawn result charts** (session 43): `m08-dose-results` on M-08 and
+`m03-liquor-ladder` on M-03. The redrawn chart is the route for a source whose figure cannot be
+reproduced: it plots only values the page already quotes, carries no connectors (axes and limit
+bands are `<line>`, bars are `<rect>` with their labels outside), and its sources line reads
+"Redrawn by this project from the values reported in <citation> - not the published figure". The
+gate and the baseline apply to it exactly as to a flow diagram.
