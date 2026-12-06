@@ -17,12 +17,22 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 os.chdir(REPO)
 fails = []
 NUM = re.compile(r"\d+(?:\.\d+)?")
+# A route or citation code is an identifier, not data - the same rule session 28's
+# gate applies: "M-08", "INV-01", "C-16", "P5" and "S3" name things, their digits
+# are not measurements. Session 38 added a decision table that names each route
+# once more, which otherwise reads as numeric drift in a file whose numbers did
+# not change at all.
+CODE = re.compile(r"(?i)\b(?:INV|M|C)-\d+\b|\b(?:SMP|B1-F)\d+\b|\bS\d+\b|\bP\d+\b")
+
+
+def strip_codes(s):
+    return CODE.sub(" ", s)
 
 # 1. numeric set-equality on edited files
 for f in ["materials/cigarette-butts/metals-gate.md", "materials/cigarette-butts/ranking.md"]:
     head = subprocess.run(["git", "show", f"HEAD:{f}"], capture_output=True, text=True).stdout
     now = open(f, encoding="utf-8").read()
-    if sorted(NUM.findall(head)) != sorted(NUM.findall(now)):
+    if sorted(NUM.findall(strip_codes(head))) != sorted(NUM.findall(strip_codes(now))):
         fails.append(f"numeric drift in {f}")
 print("gate1 numeric set-equality on metals-gate.md + ranking.md: OK" if not fails else "gate1 FAIL")
 

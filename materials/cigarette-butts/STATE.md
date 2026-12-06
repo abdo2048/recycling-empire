@@ -1,9 +1,152 @@
 # STATE — cigarette-butts (materials/cigarette-butts/ in recycling-empire; migrated from butt-lab 2026-11-26)
-Updated: 2026-12-03 (session 37) | Phase: 6 complete + Phase 7 (site v0.19.0; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.19.0
+Updated: 2026-12-06 (session 43) | Phase: 6 complete + Phase 7 (site v0.23.0; desk hunt b Wayback re-run >=2026-12-16 pending) | Version: v0.23.0
 
 ## In flight right now
 
-Session 37 (this session) - site v0.19.0 - the type-scale redraw, every word unchanged: the nine
+Session 43 (this session) - site v0.23.0 - the two redrawn result charts, and the owner's rights
+decision recorded. (a) The queue's remaining visual route for the two sources that could not be
+reproduced was always open and needed nobody's permission: redraw the FACTS, because the values in a
+figure are not protected and its expression is. M-08 gained figures/m08-dose-results.svg at the end of
+section 1: compressive strength at 0 / 1 / 2 wt% (48.6 / 30.8 / 27.2 MPa) against the 5-10 MPa
+load-bearing minimum, the three measured deltas the page already quotes (conductivity 0.463 -> 0.393
+W/mK, furnace energy 6.85 -> 6.30 kWh measured, dry density 2114 -> 1983 kg/m3), the 10 wt% Gen-1
+collapse to 3 MPa, and the two safety gates in a strip. M-03 gained figures/m03-liquor-ladder.svg at
+the same place: the COD ladder at each treatment step (29,986 -> 23,959 after HCl to pH 3 -> 10,015
+after chitosan 0.80 g/L at pH 9), the 7-cycle reuse loop (whose card says 'declared', because the
+no-effluent outcome is the paper's claim, not a measurement), and the gate that stays shut, the
+pulp's unmeasured metals. Both plot only values their page already quotes: no new claim, no new
+number, no new label. Both carry the audit's redrawn caption form verbatim in their sources lines
+('Redrawn by this project from the values reported in ... - not the published figure', plus the
+values used), and both are measured, not eyeballed: measure_figures.py reports every label inside
+its box, clear of every connector and on the canvas, and the baseline gained exactly 2 entries with
+the ten existing entries byte-identical (the session-41 trap - a bulk run on a machine without Inter
+and Fraunces rewrites all of them with fallback-font metrics). figure_gate.py: 12 diagrams, ALL
+FIGURE GATES PASS. (b) The owner stated the rights basis directly: internal working document, PDFs
+obtained from public pages or through the owner's own EKB institutional account, so licence
+clearance is not what gates a reproduction here. Recorded in
+reviews/pdf-source-visuals-2026-12-06/audit.md (the Reproduced row now points at it, and the session
+43 outcome records one caution: the built site is served publicly by GitHub Pages). It reproduced
+nothing new this session, because no PDF is in the working tree - a reproduction still needs the
+file placed in figures/source/ first. (c) Desktop + mobile review pass: 14 page types at 1440, 390
+and 360 px - no page scrolls sideways at any width, the header keeps the Search control on screen
+(51-54 px tall), the rail measures 230 px on desktop and 350 px at 390. What the pass discovered:
+the M-02 raster reports naturalWidth 0 on a probe that never scrolled to it, which is the build's
+loading='lazy' behaviour, not a broken path (the src resolves at the right depth and the file serves
+200 image/jpeg, 135,553 bytes); the hidden label-definition spans overflow their scroll container
+by design and never widen the page; and the two new charts put their first two value labels beyond
+the 728 px column, so the standing 'scroll sideways' line is doing real work on them too. Verified:
+build, session_check.py (all gates), figure_gate.py (12 diagrams), measure_figures.py output, and
+1:1 plus in-page screenshots of both new charts. Not done: the INV-01 'wobbled' wording (owner /
+reviewer), the desk hunt due 2026-12-16, and the owner-side butt-lab restore.
+
+Session 42 (previous session) - site v0.22.1 - the first reproduced source figure, and the Mermaid
+pilot's verdict. (a) M-02's Figure 1 (MDPI Materials 13(21):4710, CC BY 4.0) is reproduced on the
+M-02 plan page at the end of section 1: optical and SEM micrographs of unused versus recovered CA,
+taken from the open-access PMC record into figures/source/defenzo-2020-fig1.jpg, copied by the
+build to assets/source/cigarette-butts/, with a reproduced caption (authors, article, licence,
+"not adapted"). The licence sentence is now in that source's SOURCE.md under a Licence heading.
+Build plumbing added: a figures/source/ -> assets/source/<slug>/ copy step and an <img src>
+rewrite to the page's own depth; the figure gate is SVG-only and untouched. (b) Only M-02 may be
+reproduced: M-08 (RMIT thesis) and M-03 (Elsevier) still need written permission, recorded in
+reviews/pdf-source-visuals-2026-12-06/audit.md. (c) The Mermaid pilot was run and REJECTED on
+measured evidence - default labels are foreignObject (10/10, invisible to the gate);
+htmlLabels:false makes them <text> but breaks multi-line labels out of their boxes (a <br/> renders
+glued; the first label sits above its own box); measure_figures.py CRASHES on its geometry
+(ZeroDivisionError at line 152 on zero-area <text>, still after stripping 16 empty ones); theme
+variables leave three non-token colours and 12/18 px type behind; no <title>/<desc> and a doubled
+role. Artifacts + reasoning: tools/figures-pilot/mermaid-2026-12-06/. No Mermaid output ships and
+the test-first list stays prose. TRAP for the next session: do not "fix" that ZeroDivisionError to
+let Mermaid output through - the crash is the guardrail, and the pilot's brief was to test the tool,
+not to change the contract that protects the ten drawn diagrams. Verified: build + session_check.py
+(all gates), the shipped image served 200 image/jpeg through the local preview, and the M-02 page
+looked at with the figure in place.
+
+Session 41 (previous session) - site v0.22.0 - the ranking diagram and the PDF-visual permission audit,
+no research content changed. (a) The queue's optional figure shipped as
+figures/ranking-same-wall.svg, above "What was scored" on the ranking page: three cards for M-08
+(27), M-03 (26) and M-02 (25) carrying each route's equipment line and evidence line as the page
+already states them, three connectors into one gate band (Cd, Pb, As, Hg uncharacterised in the
+product = the route is on hold), then the one published pass (M-08 fired bricks, leachate pH
+2.5-9.2 + the 16-EPA PAH screen) beside the two that stay on hold, and a strip of the other six
+totals with Table A's own one-line reasons. No claim and no number is introduced - every figure on
+the diagram is already on the page and its sources line names them. Measured by
+measure_figures.py (64 labels, 16 boxes, no label outside its box or the canvas, none within 6
+units of a connector); the figure gate passes with 10 diagrams and the baseline gained exactly one
+entry. TRAP FOUND: running measure_figures.py over the whole figures/ directory on this machine
+rewrites all ten entries with fallback-font metrics and reports false "label leaves its box"
+failures for the nine existing diagrams - so the new entry was merged alone and the committed
+entries were left as they were; do not bulk-regenerate the baseline from a machine without Inter
+and Fraunces installed. (b) Item 11 started and stopped at its permission check, recorded at
+reviews/pdf-source-visuals-2026-12-06/audit.md: M-08 (RMIT thesis) and M-03 (Teixeira 2017,
+Elsevier) may not be reproduced without written permission, M-02 (MDPI Materials, CC BY) may be
+reproduced once its licence line and file are captured, and redrawing from reported values is open
+for all three. Nothing was reproduced; the files live outside this repository. Verified: build +
+session_check.py (all gates), the figure gate alone, and a rendered look at the new diagram.
+
+Session 40 (previous session) - site v0.21.1 - the session-30 nav-polish residue closed, no research
+content changed: a census of fragment-less self-anchors over the 140 built pages found the residue
+wider than the session-30 note recorded - 46 links took the reader to the page they were already
+on, 39 of them code chips (`class="cref"`) and 7 chrome links. Every page that cites its own code
+(INV-01 9, the summary cards 24, batch-02 2, M-06 2) linked to itself; annotate_codes now emits
+the dotted, tooltip-carrying `<span class="cref" tabindex="0">` the INV-01 streams already used
+whenever the code's page is the current page, so the definition is still one hover away and only
+the jump goes. The chrome had the same problem on three pages: the home brand, and the Playbook
+(3) and Site design (3) entries with their footer twins. `drop_chrome_self_links` now converts a
+self-link inside the `<header class="top">` and `<footer>` blocks into `<span class="navself"
+aria-current="page">`, the treatment session 30 gave the sidebar's current entry; CSS keeps the
+current entry's weight and drops only the link affordance, and the <=560px rule that hides the
+Playbook/Site design entries hides the span too, so the header still fits a 390px phone. Census
+after: 0. Verified: build + session_check.py (all seven gates, including the session-30 gate3
+census), the census script before and after, and a 390px/1440px probe of the three chrome pages
+(no sideways scroll, the top bar does not overflow, Search stays on screen). Not tested: a real
+phone (Chromium emulation), and no visual review of the three chrome pages beyond those numbers.
+
+Session 39 (previous session) - site v0.21.0 - the figure scroll affordance, plus a mobile pass, no
+research content changed: session 38 left one accepted item open. The nine diagrams are drawn on a
+1500-unit viewBox and the page renders them 1200 px wide, so the column always shows only part of
+the width - 728 px at a 1440 px viewport, 333 px on a 390 px phone - and although the region
+scrolled, was keyboard focusable and carried an aria-label, nothing visible said so: a reader could
+scroll past a figure believing they had seen it. The fix is page CSS only (style.css,
+figure.figwrap): a standing "Scroll sideways to see the whole diagram →" line above every figure
+frame, and a scrollbar that does not hide itself (scrollbar-width/scrollbar-color plus the
+::-webkit-scrollbar rules) instead of an overlay thumb that appears only after the first swipe. No
+SVG was touched, so the figure gate, its frozen baseline and measure_figures.py are unaffected and
+nothing was re-measured. There is deliberately no fade edge: a gradient would keep promising
+content after the reader had reached the end, which is a cue that lies. The hint is hidden in
+print, where the figure already scales to the paper. The mobile pass measured seven page types
+(dashboard, ranking, M-08 plan page, sources index, glossary, playbook, state) at 390 px and
+360 px in Chromium: no page scrolls sideways at either width (document width = client width), the
+header keeps its Search control on screen, the collapsed mobile nav chips measure 34 px tall, and
+the ranking decision table scrolls inside its own .tblwrap (498 px of table in a 375 px column)
+exactly like the scored tables. Verified: build + session_check.py (every gate), the ::before
+content and the thin scrollbar read back from the live page at 390 px and 1440 px, and a 390 px
+screenshot of the M-08 figure frame. Not tested: a real phone (Chromium emulation only), and
+Firefox/Safari rendering of the styled scrollbar.
+
+Session 38 (previous session) - site v0.20.0 - the decision-first dashboard, no research content
+changed: the 2026-12-04 design pass (an external design/visual critique of the deployed site,
+recorded at reviews/design-pass-2026-12-04/) found that the dashboard answered "what is this
+material" before "which route do we try first". The one-butt diagram (1500 x 2592.89 viewBox, the
+tallest figure on the site) sat between the reading path and the ranking snapshot, so the top three
+routes began ~3,400 px down the page and the three first tests ~3,800 px. The dashboard now leads
+with the snapshot, then the test-first list, then the shelf stats, and the figure closes it; each
+snapshot row links to its own route page instead of the methods index. The "Not a home experiment"
+banner now lands before the figure on every plan page (add_safety_banner inserts at the first of
+{first figure, first h2}) instead of after the summary card - R11's intent one step earlier, as an
+owner arbitration recorded in the review folder. ranking.md gained a four-column decision table
+above the scored one (route / what it takes to try / metals-gate status / verdict): no new claim,
+no new number, Tables A-C and the test-first list untouched. The pass also closed a bookkeeping gap
+it found: sources/INDEX.md was missing the row for infonet-2025-tchaomegot-200lh (folder and
+SOURCE.md existed; the builder's INDEX-vs-folders union made the sources page print 130 while the
+front card printed 129) - INDEX is now 130 rows and the two agree. Two of the pass's own headline
+findings were withdrawn, with the record corrected in findings.md rather than implemented: "all
+nine figures are clipped" (they are intentional, focusable, labelled .figscroll regions with
+min-width 1200px per HOUSE-STYLE section 9 - the real defect is affordance) and the Mermaid
+replacement recommendation (valid only for a NEW utility diagram). Queued: the figure affordance
+CSS, the Mermaid pilot, permission-checked PDF source visuals. Verified: build + session_check.py
+(every gate), and the dashboard order and INDEX count read back from docs/.
+
+Session 37 (previous session) - site v0.19.0 - the type-scale redraw, every word unchanged: the nine
 diagrams were drawn with 17-19 unit body text and the page rendered them at 900 px, so a diagram's
 body reached the reader at 11-14 px - smaller than the 16 px prose around it. The body is now 21
 units on the same 1500-unit viewBox and the page renders at 1200 px (scale 0.8), so it reaches the
@@ -147,26 +290,82 @@ art does not change the active-family legal picture. INDEX 125 -> 130; session28
 PASS after rebuild; search-index delta = the 5 new source pages only.
 
 Open queue, in order: (1) desk hunt (b) rerun_task1.sh on/after 2026-12-16.
-(2) optional ranking diagram ("why the top three stop at the same wall") per house-style § 9 —
-pending owner/reviewer call. (3) INV-01 falsifier-4 ledger row update — its settle action (the
+(2) DONE 2026-12-06 - session 41: the ranking diagram shipped as figures/ranking-same-wall.svg
+(measured, gated, no new claim or number; SITE-DESIGN § 12h). (3) INV-01 falsifier-4 ledger row update — its settle action (the
 desk calculation) now lives in icp-ms-plan § 3; the row's status word should move from "wobbled"
 when the owner/reviewer pass next opens INV-01. (4) the 12 butt-lab text.md conversions exist
 nowhere public — an owner-side restore into butt-lab would re-enable direct text.md links; the
 folder links already cover provenance. (5) LOG ordering hygiene: session-26/27 entries sit at
 the bottom of LOG.md out of chronological order (append-only record left verbatim; session 28's
-entry restores top placement). (6) nav polish (session-30 census): annotate_codes still renders
-fragment-less cref self-anchors when a page cites its own code (INV-01 ×2, batch-02 ×2, M-06,
-cards) and root chrome self-links remain (playbook ×2, site-design ×2, home brand) — cosmetic;
-the own-page cref could drop its anchor like the session-30 sidebar treatment. (7) DONE 2026-12-03 - session 36: the round-3
+entry restores top placement). (6) DONE 2026-12-06 - session 40: the self-anchors are closed, and the census found more than the
+session-30 note recorded (46, not 11) - a page citing its own code now emits a tooltip span, and the
+chrome renders the current entry as an aria-current span (home brand, playbook, site-design);
+census 46 -> 0 across 140 pages. (7) DONE 2026-12-03 - session 36: the round-3
 figure review's findings are applied - M-04's gate box fixed, the figure gate now measures the
 boxes (with a shipped measurement tool), the figures render at 1200px so their type matches the
 prose, one-butt gained its LEGEND row, the family-code gate reads the diagrams, and the
 reviewer's rulebook is committed. (8) DONE 2026-12-03 - session 37: the type-scale redraw is done. The body text
 now reaches the reader at 16.8px (21 units at the 1200px render), the redraw is a shipped tool,
 and every word in the nine diagrams is unchanged. What it cost: the diagrams are 50-80% taller,
-so they scroll further down the page.
+so they scroll further down the page. Queued by the 2026-12-04 design pass (see
+reviews/design-pass-2026-12-04/accepted.md): (9) DONE 2026-12-06 - session 39: the figure scroll affordance shipped, CSS only - a standing
+"Scroll sideways to see the whole diagram" line above every figure frame plus a scrollbar that does
+not hide itself (no SVG edited, no re-measure); (10) DONE 2026-12-06 - session 42: the Mermaid utility-diagram pilot ran and was REJECTED on
+measured evidence (foreignObject labels invisible to the gate; htmlLabels:false breaks multi-line
+labels out of their boxes; the measuring tool crashes on its <text> geometry; partial token
+substitution; no <title>/<desc>). Artifacts and reasoning:
+tools/figures-pilot/mermaid-2026-12-06/. No Mermaid output ships. (11) DONE 2026-12-06 - sessions 42 + 43: the PDF source visuals went as far as the evidence allows.
+The permission audit is at reviews/pdf-source-visuals-2026-12-06/audit.md; M-02's Figure 1 is
+reproduced under CC BY 4.0 with a reproduced caption (licence sentence in its SOURCE.md); and the
+two sources that could not be reproduced (M-08 RMIT thesis, M-03 Teixeira 2017 / Elsevier) now carry
+REDRAWN charts of the values their pages already quote - figures/m08-dose-results.svg and
+figures/m03-liquor-ladder.svg, measured and gated. The owner's internal-use rights basis is recorded
+in the same audit, so a future session may reproduce from a shelf PDF without tracing a licence - but
+the file must be placed in figures/source/ first, because no PDF is in this repository.
 
 ## Done
+
+- 2026-12-06 (session 43): **The two redrawn result charts + the owner's rights decision - site
+  v0.23.0 (no research content changed).** M-08 and M-03 each gained a chart redrawn from the values
+  their page already quotes - strength against dose and the measured deltas for M-08, the COD ladder
+  and the unmeasured-pulp gate for M-03 - with the audit's redrawn caption form in the sources line.
+  Measured, gated, 2 new baseline entries; 12 diagrams pass. The owner's internal-use rights basis is
+  recorded in the PDF-visual audit, which reproduced nothing new because no PDF is in the repo.
+
+- 2026-12-06 (session 42): **The first licensed source figure + the Mermaid verdict - site v0.22.1.**
+  M-02's Figure 1 reproduced under CC BY 4.0 with a reproduced caption (the one paper on the shelf
+  whose licence allows it); the build gained a source-figure copy step and an <img> path rewrite.
+  Mermaid piloted and rejected on measured evidence; nothing generated by it ships.
+
+- 2026-12-06 (session 41): **The ranking diagram + the PDF-visual permission audit - site v0.22.0
+  (no research content changed).** figures/ranking-same-wall.svg shows why M-08, M-03 and M-02 stop
+  at the same metals gate and why the other six rank lower; measured, gated, no new claim or number.
+  reviews/pdf-source-visuals-2026-12-06/audit.md records that two of the three sources may not be
+  reproduced and one may, pending its licence line and file; nothing was reproduced.
+
+- 2026-12-06 (session 40): **Chrome and code self-links closed - site v0.21.1 (no research content
+  changed).** A census found 46 fragment-less self-anchors across the 140 built pages (39 code chips,
+  7 chrome links); a page citing its own code now gets the tooltip span instead of an anchor, and
+  the brand / Playbook / Site design entries render as `aria-current` spans on their own page, with
+  the mobile header behaving exactly as before. Census after: 0.
+
+- 2026-12-06 (session 39): **The figure scroll affordance shipped, plus a mobile pass - site
+  v0.21.0 (no research content changed).** Every figure frame now says it scrolls: a standing
+  "Scroll sideways to see the whole diagram" line above the diagram and a scrollbar that does not
+  hide itself (CSS only; no SVG edited, no re-measure; no fade edge, because a gradient keeps
+  promising content after the end). The 390 px / 360 px pass over seven page types found no page
+  scrolling sideways and no layout defect.
+
+- 2026-12-05 (session 38): **Decision-first dashboard - site v0.20.0 (no research content
+  changed).** Dashboard order is reading path -> ranking snapshot -> test first -> shelf stats ->
+  one-butt figure; snapshot rows link to their own route pages; the safety banner precedes the
+  figure on every plan page; ranking.md gained a four-column decision table above the scored
+  table; sources/INDEX.md regained its missing row (129 -> 130), and one gate's identifier rule now
+  recognises a backticked shelf id. Reviewed at reviews/design-pass-2026-12-04/. Five gate repairs
+  were forced by the change and are recorded in LOG.md: route/citation codes are stripped as
+  identifiers before the plan gate's numeric comparison; the three search-index gates now fail on a
+  LOST url and allow a new section; and the two link sweeps normalise the page path to posix before
+  resolving a relative ref (on Windows 310 of 318 refs looked broken; 0 after the fix).
 
 - 2026-12-03 (session 37): **The type-scale redraw - site v0.19.0 (no research content
   changed).** The diagrams' body text now reaches the reader at 16.8 px, level with the prose. The

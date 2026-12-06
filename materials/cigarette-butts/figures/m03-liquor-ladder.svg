@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1440" role="img" aria-describedby="m03-liquor-ladder-desc" aria-label="Chart: M-03 dark cooking liquor - COD falls from 29,986 mg/L to 23,959 after acidification to pH 3 and to 10,015 after chitosan coagulation, while the pulp's metals stay unmeasured" font-family="Inter, sans-serif">
+  <title>M-03: the dark liquor, measured at each treatment step</title>
+  <desc id="m03-liquor-ladder-desc">A results chart redrawn from Teixeira et al. 2017. The cooking liquor starts at COD 29,986 mg/L with nicotine 35.4 g/L and six metals below the Brazilian discharge limits. Acidification to pH 3 removes 20.1 percent of the COD, leaving 23,959 mg/L; chitosan at 0.80 g/L and pH 9 removes 66.6 percent, leaving 10,015 mg/L. The reuse loop runs seven cycles and plateaus near 60,000 mg/L from the fifth. The metals were measured in the liquor only, never in the pulp, which is the plan's row 8 gate.</desc>
+
+  <text x="40" y="62.92" font-size="25" font-weight="700" letter-spacing="3.75" fill="#0E7C4A">M-03 · UNB / TEIXEIRA 2017 · THE DARK LIQUOR, STEP BY STEP</text>
+  <text x="40" y="135.42" font-size="46" font-weight="700" font-family="Fraunces, Georgia, serif" fill="#1F2A24">What each treatment removes from the liquor</text>
+  <text x="40" y="200" font-size="29" fill="#5C6B62">Thirty-five cooks of dark liquor: COD 29,986 mg/L, nicotine 35.4 g/L, and a BOD/COD of 0.3 —</text>
+  <text x="40" y="240" font-size="29" fill="#5C6B62">chemical treatment, not biology, is what the load needs. The paper's own answer is acid to</text>
+  <text x="40" y="280" font-size="29" fill="#5C6B62">pH 3, then chitosan coagulation. The ladder below is the COD the tables measure at each step;</text>
+  <text x="40" y="320" font-size="29" fill="#5C6B62">the gate that stays shut is the pulp's metals, never assayed.</text>
+
+  <!-- COD ladder -->
+  <rect x="40" y="400" width="1420" height="470" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+  <text x="64" y="444" font-size="24" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">COD left in the liquor after each step · mg/L</text>
+  <line x1="340" y1="458" x2="340" y2="800" stroke="#E5E2D9" stroke-width="2"/>
+
+  <rect x="340" y="470" width="899.6" height="76" rx="8" fill="#E7F2EC" stroke="#0E7C4A" stroke-width="1.5"/>
+  <text x="320" y="500" font-size="21" text-anchor="end" fill="#1F2A24">raw cook liquor</text>
+  <text x="320" y="530" font-size="19" text-anchor="end" fill="#5C6B62">35 cooks, Tables 5–7</text>
+  <text x="1254" y="517" font-size="26" font-weight="700" fill="#1F2A24">29,986</text>
+
+  <rect x="340" y="590" width="718.8" height="76" rx="8" fill="#E7F2EC" stroke="#0E7C4A" stroke-width="1.5"/>
+  <text x="320" y="620" font-size="21" text-anchor="end" fill="#1F2A24">after HCl to pH 3</text>
+  <text x="320" y="650" font-size="19" text-anchor="end" fill="#5C6B62">−20.1% COD</text>
+  <text x="1073" y="637" font-size="26" font-weight="700" fill="#1F2A24">23,959</text>
+
+  <rect x="340" y="710" width="300.5" height="76" rx="8" fill="#E7F2EC" stroke="#0E7C4A" stroke-width="1.5"/>
+  <text x="320" y="740" font-size="21" text-anchor="end" fill="#1F2A24">then chitosan 0.80 g/L</text>
+  <text x="320" y="770" font-size="19" text-anchor="end" fill="#5C6B62">pH 9 · −66.6% COD</text>
+  <text x="654" y="757" font-size="26" font-weight="700" fill="#1F2A24">10,015</text>
+
+  <!-- the gate that stays shut -->
+  <rect x="40" y="910" width="700" height="290" rx="14" fill="#FDF3E7" stroke="#9A5B14" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="64" y="952" font-size="19" font-weight="700" letter-spacing="1.88" fill="#9A5B14">THE GATE THAT STAYS SHUT · ROW 8</text>
+  <text x="64" y="990" font-size="26" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">The pulp's metals were never measured</text>
+  <text x="64" y="1032" font-size="21" fill="#1F2A24">Metals were assayed in the liquor only: As 0.04,</text>
+  <text x="64" y="1066" font-size="21" fill="#1F2A24">Cr 0.01 mg/L; Cd, Ni, Pb, Se not detected.</text>
+  <text x="64" y="1100" font-size="21" fill="#1F2A24">The solid a customer would touch has no assay —</text>
+  <text x="64" y="1134" font-size="21" fill="#5C6B62">product-facing work is on hold.</text>
+
+  <!-- the reuse loop -->
+  <rect x="780" y="910" width="680" height="290" rx="14" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+  <text x="804" y="952" font-size="19" font-weight="700" letter-spacing="1.88" fill="#5C6B62">THE REUSE LOOP · TABLE 11</text>
+  <text x="804" y="990" font-size="26" font-weight="600" font-family="Fraunces, Georgia, serif" fill="#1F2A24">Seven cycles demonstrated</text>
+  <text x="804" y="1030" font-size="21" fill="#1F2A24">clarified liquor re-neutralized to pH 7 and reused</text>
+  <text x="804" y="1064" font-size="21" fill="#1F2A24">as cook liquor; COD rises, then holds from the</text>
+  <text x="804" y="1098" font-size="21" fill="#1F2A24">5th reuse at ~60,000–60,713 mg/L</text>
+  <text x="804" y="1132" font-size="21" fill="#1F2A24">declared: no liquid effluent leaves the process</text>
+  <text x="804" y="1166" font-size="21" fill="#5C6B62">nicotine: not detected after coagulation</text>
+
+  <!-- legend -->
+  <text x="40" y="1270" font-size="19" font-weight="700" letter-spacing="1.88" fill="#5C6B62">LEGEND</text>
+  <rect x="127.12" y="1252" width="20" height="20" rx="5" fill="#E7F2EC" stroke="#0E7C4A" stroke-width="1.5"/>
+  <text x="157.12" y="1270" font-size="21" fill="#1F2A24">COD measured in the source's tables</text>
+  <rect x="578.09" y="1252" width="20" height="20" rx="5" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+  <text x="608.09" y="1270" font-size="21" fill="#1F2A24">a step of the paper's train</text>
+  <rect x="925.54" y="1252" width="20" height="20" rx="5" fill="#FDF3E7" stroke="#9A5B14" stroke-width="1.5"/>
+  <text x="955.54" y="1270" font-size="21" fill="#1F2A24">the metals gate (row 8)</text>
+
+  <!-- sources line -->
+  <line x1="40" y1="1310" x2="1460" y2="1310" stroke="#E5E2D9" stroke-width="1"/>
+  <text x="40" y="1350" font-size="24" fill="#1F2A24"><tspan font-weight="700">Redrawn by this project from the values reported in Teixeira et al. 2017 — not the published figure.</tspan></text>
+  <text x="40" y="1382" font-size="24" fill="#1F2A24">Waste Management 60:140–150: raw-liquor COD and nicotine Tables 5–7, the acid and chitosan steps Tables 8–10, the</text>
+  <text x="40" y="1414" font-size="24" fill="#1F2A24">7-cycle plateau Table 11 and fig. 11. Any figure is only worth what its source measured.</text>
+</svg>

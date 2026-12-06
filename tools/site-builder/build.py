@@ -610,9 +610,17 @@ def annotate_codes(html, mat, from_doc, streams=None):
                     tip = f"{code} \u2014 {cname}. {kind}"
                 # codemap page paths are docs-root-relative; cref links may be
                 # emitted from ANY page depth, so convert to page-relative here
-                # (same conversion rewrite_links applies to markdown links)
-                payload = (f'<a class="cref" href="{esc(url_for(from_doc, info[2]))}" '
-                           f'data-tip="{esc(tip)}">{code}</a>')
+                # (same conversion rewrite_links applies to markdown links).
+                # Session 40 (session-30 census residue): a page that cites its
+                # OWN code no longer links to itself - the same treatment session
+                # 30 gave the sidebar's current entry. The dotted underline and
+                # the tooltip stay; only the pointless anchor goes.
+                if posixpath.normpath(info[2]) == posixpath.normpath(from_doc):
+                    payload = (f'<span class="cref" tabindex="0" data-tip="{esc(tip)}">'
+                               f'{code}</span>')
+                else:
+                    payload = (f'<a class="cref" href="{esc(url_for(from_doc, info[2]))}" '
+                               f'data-tip="{esc(tip)}">{code}</a>')
             elif code in TERM_TIPS and code not in seen:
                 seen.add(code)
                 payload = (f'<span class="gloss" tabindex="0" data-tip="{esc(TERM_TIPS[code])}">'
@@ -1097,7 +1105,17 @@ class Material:
             else:
                 href2 = r[1]
             return f'<a{attrs}href="{esc(href2)}"'
-        return re.sub(r'<a([^>]*)href="([^"]+)"', sub, html)
+        html = re.sub(r'<a([^>]*)href="([^"]+)"', sub, html)
+
+        # a reproduced source figure (a raster under figures/source/, shipped to
+        # assets/source/<material>/) is written docs-relative in the markdown and
+        # has to be relative to the page that shows it (session 42)
+        def sub_img(m):
+            attrs, src = m.group(1), m.group(2)
+            if re.match(r"^(?:[a-z][a-z0-9+.-]*:|/|#)", src):
+                return m.group(0)
+            return f'<img{attrs}src="{esc(posixpath.relpath(src, posixpath.dirname(from_doc)))}"'
+        return re.sub(r'<img([^>]*?)src="([^"]+)"', sub_img, html)
 
 
 def article(out_rel, mat, src_rel, title=None, kicker=None, pager=None, sub=None, kind="explanation"):
@@ -1207,12 +1225,18 @@ SAFETY_BANNER = (
 
 
 def add_safety_banner(d):
-    """R11: safety framing must arrive before the procedure. Insert the
-    three-line banner immediately after the summary-card section (i.e. before
-    the page's second h2); the full safety section itself stays as-is."""
+    """R11 (revised session 38): safety framing must arrive before the procedure -
+    and before the diagram that depicts it. Insert the three-line banner at the
+    FIRST of {the first figure, the first h2}. On a plan page that lands between
+    the lead paragraph and the figure; R11 originally said "after the summary
+    card", which on M-08 put the banner after the lead, the full-height figure
+    and the summary card - about 3,200 px down the page. The full safety section
+    itself stays as-is. Owner arbitration:
+    reviews/design-pass-2026-12-04/accepted.md."""
     body = d.get("body", "")
-    heads = [m.start() for m in re.finditer(r"<h2[ >]", body)]
-    if len(heads) < 2:
+    anchors = [m.start() for m in re.finditer(r"<h2[ >]", body)]
+    anchors += [m.start() for m in re.finditer(r'<figure class="figwrap">', body)]
+    if not anchors:
         return d
     anchor = None
     for m in re.finditer(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', body):
@@ -1224,7 +1248,8 @@ def add_safety_banner(d):
     else:
         safetyref = "The full safety notes appear in a section below."
     banner = SAFETY_BANNER.format(safetyref=safetyref)
-    d["body"] = body[:heads[1]] + banner + body[heads[1]:]
+    cut = min(anchors)
+    d["body"] = body[:cut] + banner + body[cut:]
     return d
 
 
@@ -1347,10 +1372,25 @@ def build_material(mat):
             f'<div class="stat"><b>{counts["inventions"]}</b><span>{"invention" if counts["inventions"] == 1 else "inventions"}</span></div>'
             f'<div class="stat"><b>{counts["cards"]}</b><span>summary cards</span></div></div></section>')
 
+    # session 38: each snapshot row links to its own route page, not the index.
+    # The map is derived from the page map, so it cannot drift from the method
+    # cards (both read the same source of truth).
+    route_href = {}
+    for _doc, _out in mat.pages.items():
+        _m = re.match(r"methods/(M-\d+)", _doc) or re.match(r"inventions/(INV-\d+)", _doc)
+        if _m:
+            route_href[_m.group(1)] = url_for(base + "/index.html", _out)
+
     snap = ""
     if tableA:
-        rows = "".join(f'<tr><td class="rk">{esc(t["rank"])}</td><td><a href="methods/index.html">{inline_md(t["name"])}</a></td>'
-                       f'<td class="tot">{esc(t["total"])}</td><td class="note">{inline_md(t["note"][:150])}</td></tr>' for t in tableA[:3])
+        def snap_row(t):
+            name = inline_md(t["name"])
+            href = route_href.get(str(t["name"]).split(" ")[0])
+            cell = f'<a href="{href}">{name}</a>' if href else f'<a href="methods/index.html">{name}</a>'
+            return (f'<tr><td class="rk">{esc(t["rank"])}</td><td>{cell}</td>'
+                    f'<td class="tot">{esc(t["total"])}</td>'
+                    f'<td class="note">{inline_md(t["note"][:150])}</td></tr>')
+        rows = "".join(snap_row(t) for t in tableA[:3])
         snap = (f'<section class="panel"><h2>Ranking snapshot</h2><table class="tbl"><thead><tr><th>#</th><th>Route</th><th>Total</th><th>Why</th></tr></thead>'
                 f'<tbody>{rows}</tbody></table><p class="more"><a href="ranking.html">Full six-factor table, all 36 items, rubrics and the test-first list →</a></p></section>')
 
@@ -1425,8 +1465,12 @@ def build_material(mat):
                   'measure, and where the desk study\'s evidence stops. The previous/next trail '
                   'at the foot of each page follows this same order.</p></section>')
 
-    # change set F: the four-parts diagram sits between the routes and the
-    # collapsed section browser (dashboard placement per the reviewer's spec)
+    # session 38 (owner decision, reviews/design-pass-2026-12-04/accepted.md):
+    # the four-parts diagram used to sit between the reading path and the shelf
+    # stats, which pushed the ranking snapshot and the test-first list about
+    # 3.3k px down the page. It now closes the dashboard, after the decision
+    # content (snapshot, test-first), so a reader meets the top three routes
+    # before the tallest figure on the site.
     fig1 = ""
     _f1 = os.path.join(A, "figures", "one-butt-four-parts.svg")
     if os.path.exists(_f1):
@@ -1440,10 +1484,10 @@ def build_material(mat):
     dash_body = f"""{banner}
 <div class="readstatus"><span><b>Last reviewed</b> {esc(last_reviewed)}</span><span><b>Status</b> {esc(mat.status_reviewed)}</span></div>
 {routes}
-{fig1}
-{stat}
 {snap}
 {tprev}
+{stat}
+{fig1}
 <details class="metadisc dashdisc"><summary>Project record &amp; document metadata</summary>
 <div class="idcard">
   <div class="idrow"><span>Site version</span><b>{esc(str(version))}</b></div>
@@ -1810,6 +1854,48 @@ def label_defs(body):
     return body + '<div class="sr">' + defs + "</div>"
 
 
+# ---------------------------------------------------- chrome self-links (session 40)
+
+CHROME_A_RE = re.compile(r'<a\b([^>]*?)href="([^"]+)"([^>]*)>(.*?)</a>', re.S)
+
+
+def _href_target(href, docpath):
+    """Resolve a chrome href to a docs-relative path, or None when it is not
+    resolvable (external, fragment-only, mailto)."""
+    if href.startswith(("http", "mailto:", "data:", "#")) or "#" in href:
+        return None
+    return (href.lstrip("/") if href.startswith("/")
+            else posixpath.normpath(posixpath.join(posixpath.dirname(docpath), href)))
+
+
+def drop_chrome_self_links(html, docpath):
+    """Session 40 (session-30 census residue): the site chrome never links to the
+    page it is on. The brand, the Playbook/Site design entries and their footer
+    twins pointed at themselves on their own page; they now render as a span with
+    aria-current="page", exactly like the sidebar's current entry (session 30).
+    Only the <header class="top"> and <footer> blocks are touched - the article
+    body's own links are the corpus's business."""
+    def fix_block(block):
+        def repl(m):
+            pre, href, post, text = m.group(1), m.group(2), m.group(3), m.group(4)
+            # chrome hrefs carry no entities, so no unescape is needed here
+            if _href_target(href, docpath) != docpath:
+                return m.group(0)
+            attrs = pre + post
+            cm = re.search(r'class="([^"]*)"', attrs)
+            klass = (cm.group(1).strip() + " navself") if cm else "navself"
+            attrs = re.sub(r'\s*class="[^"]*"', "", attrs).strip()
+            tail = (" " + attrs) if attrs else ""
+            return f'<span class="{klass}"{tail} aria-current="page">{text}</span>'
+        return CHROME_A_RE.sub(repl, block)
+
+    html = re.sub(r'(<header class="top">)(.*?)(</header>)',
+                  lambda m: m.group(1) + fix_block(m.group(2)) + m.group(3), html, flags=re.S)
+    html = re.sub(r'(<footer\b[^>]*>)(.*?)(</footer>)',
+                  lambda m: m.group(1) + fix_block(m.group(2)) + m.group(3), html, flags=re.S)
+    return html
+
+
 def write_page(docpath, data, mat):
     full = os.path.join(DOCS, docpath.replace("/", os.sep))
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -1909,6 +1995,7 @@ def write_page(docpath, data, mat):
         docsub=docsub, root=root, crumbs=cb,
         sidebar=sidebar, maincls=maincls, h1block=h1block,
         meta_html=data.get("meta_html", ""), body=data["body"], toc=data.get("toc", ""), pager=data.get("pager", ""))
+    body = drop_chrome_self_links(body, docpath)
     with open(full, "w", encoding="utf-8") as f:
         f.write(body)
 
@@ -2064,6 +2151,17 @@ def main():
     for f in os.listdir(a_src):
         if f != "search-index.json":
             shutil.copy2(os.path.join(a_src, f), os.path.join(adir, f))
+    # reproduced source figures (session 42): a material's figures/source/ holds
+    # rasters that are reproduced under their own licence, not drawn here; they
+    # ship per material and are never touched by the figure gate (SVG only)
+    for _m in MATS:
+        _srcdir = os.path.join(_m.abs, "figures", "source")
+        if not os.path.isdir(_srcdir):
+            continue
+        _dstdir = os.path.join(adir, "source", _m.slug)
+        os.makedirs(_dstdir, exist_ok=True)
+        for f in os.listdir(_srcdir):
+            shutil.copy2(os.path.join(_srcdir, f), os.path.join(_dstdir, f))
     open(os.path.join(DOCS, ".nojekyll"), "w").close()
 
     icon = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Recycling Empire">'

@@ -9,7 +9,7 @@
      (24 such pages at session 30).
   3. Reader-path stop pages: no fragment-less self-anchor outside the recorded
      cref allowlist; prints the residual cosmetic census.
-  4. Search index: URL multiset identical to HEAD (nav-only change).
+  4. Search index: no URL lost vs HEAD (new sections are allowed and reported).
   5. Regressions: degC confined to state/log; no template junk.
 """
 
@@ -106,11 +106,15 @@ pre = json.loads(subprocess.run(["git", "show", "HEAD:docs/assets/search-index.j
                                 capture_output=True, text=True).stdout)
 post = json.load(open("docs/assets/search-index.json", encoding="utf-8"))
 pu, qu = sorted(e["u"] for e in pre), sorted(e["u"] for e in post)
-if pu != qu:
-    fails.append(f"search-index URL multiset changed: +{sorted(set(qu) - set(pu))[:3]} "
-                 f"-{sorted(set(pu) - set(qu))[:3]}")
-print(f"gate4 search index {len(pre)} -> {len(post)} entries, URL multiset unchanged: "
-      + ("OK" if pu == qu else "FAIL"))
+added, lost = sorted(set(qu) - set(pu)), sorted(set(pu) - set(qu))
+# Session 38: a new section is allowed (a content session adds one); a LOST URL is
+# not. Strict equality forbade any new heading anywhere on the site.
+if added:
+    print(f"gate4 search-index sections added: {len(added)} e.g. {added[:3]}")
+if lost:
+    fails.append(f"search-index URLs lost: -{lost[:3]}")
+print(f"gate4 search index {len(pre)} -> {len(post)} entries, no URL lost: "
+      + ("OK" if not lost else "FAIL"))
 
 # ---- 5. regressions ----------------------------------------------------------------
 deg = [os.path.join(r, fn) for r, _, fns in os.walk("docs") for fn in fns

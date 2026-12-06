@@ -35,6 +35,7 @@
 | `hudina-wo2026074041a2` | [2 MB](<hudina-wo2026074041a2/document.pdf>) | [text.md](<hudina-wo2026074041a2/text.md>) | 5 |
 | `ineris-2017-megots` | [11.4 MB](<ineris-2017-megots/document.pdf>) | [text.md](<ineris-2017-megots/text.md>) | 50 |
 | `ineris-2018-megots` | [3 MB](<ineris-2018-megots/document.pdf>) | [text.md](<ineris-2018-megots/text.md>) | 15 |
+| `infonet-2025-tchaomegot-200lh` | — (snippet-verified; see SOURCE.md) | — | — |
 | `inpi-bopi-2018-46` | [9.5 MB](<inpi-bopi-2018-46/document.pdf>) | — | 0 |
 | `inpi-fr3066128-b1-record` | [52 KB](<inpi-fr3066128-b1-record/document.pdf>) | [text.md](<inpi-fr3066128-b1-record/text.md>) | 1 |
 | `jin-2019-iop` | [825 KB](<jin-2019-iop/document.pdf>) | [text.md](<jin-2019-iop/text.md>) | 15 |

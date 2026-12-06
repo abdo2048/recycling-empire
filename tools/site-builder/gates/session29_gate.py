@@ -4,7 +4,8 @@
  1. M-05 additive-only: HEAD numeric multiset is a subset of the new one.
  2. Built pages: 5 new source pages render; M-05 carries the prior-art block;
     sources index shows the new rows + count; no template junk.
- 3. Search-index delta: additions only, confined to the 5 new pages.
+ 3. Search-index delta: no URL lost; new PAGES confined to the 5 new pages
+    (new sections on existing pages are allowed and reported).
  4. Session-28 gate still passes (regression).
 """
 
@@ -79,10 +80,15 @@ new = post_u - pre_u
 allowed_new = {f"materials/cigarette-butts/sources/{s}.html" for s in NEW}
 if gone:
     fails.append(f"search index lost URLs: {sorted(gone)[:4]}")
-if new and not set(x.split("#")[0] for x in new) <= allowed_new:
-    fails.append(f"search index additions outside the 5 new pages: {sorted(new)[:6]}")
-print(f"gate3 search index {len(pre)} -> {len(post)} entries; additions confined to 5 new pages: "
-      + ("OK" if not [x for x in fails if 'search index' in x] else "FAIL"))
+# Session 38: a new SECTION on an existing page is allowed (a content session adds
+# one); a new PAGE outside the five verified source pages is not.
+new_pages = {x for x in new if "#" not in x}
+if not new_pages <= allowed_new:
+    fails.append(f"search index new pages outside the 5 sources: {sorted(new_pages - allowed_new)[:6]}")
+if new - new_pages:
+    print(f"gate3 new sections on existing pages (allowed): {sorted(new - new_pages)[:4]}")
+print(f"gate3 search index {len(pre)} -> {len(post)} entries; no URL lost, new pages confined to the 5 sources: "
+      + ("OK" if not [x for x in fails if "search index" in x] else "FAIL"))
 
 # ---- 4. session-28 gate regression ---------------------------------------------
 r = subprocess.run([sys.executable, "tools/site-builder/gates/session28_gate.py"],

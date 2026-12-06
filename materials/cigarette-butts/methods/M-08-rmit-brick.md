@@ -67,6 +67,8 @@ here). [S1][S2]
 10. **Microbiology + odor**: two pilot bacteriological studies, 10 common bacteria screened, various sterilisation methods compared (whole vs pre-shredded CB addition); odor/VOC chapter: VOCs quantified with charcoal sorbent tubes during mixing/compaction/firing; UVC light confirmed to alter/reduce odor-generating pollutant gases. [S1 Ch.7-8]
 11. **Scale claim** [S1, repeated across chapters]: incorporating 1% CBs into 2.5% of world brick production would eliminate the CB litter problem. `ai_inference`: this is an absorption-capacity claim, not an implementation plan — collection logistics (the M-06 lesson) is the unsolved half.
 
+<!--FIG:m08-dose-results-->
+
 `parameter_not_located` across [S1]: industrial-scale trial (all work is lab-scale bricks); long-term durability/weathering of CB bricks; cost of the CB supply chain to the brickyard; disinfection method details in Ch.4 ("disinfected" without full protocol — Ch.7 sterilisation studies are the partial answer).
 
 ## 2. Equipment
